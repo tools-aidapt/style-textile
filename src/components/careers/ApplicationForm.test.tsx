@@ -179,4 +179,30 @@ describe("ApplicationForm submit", () => {
     expect(await screen.findByText(/You have already applied/i)).toBeInTheDocument();
     expect(screen.queryByText(/Application received/i)).not.toBeInTheDocument();
   });
+
+  it("sends one application however many times the button is pressed", async () => {
+    // A send that has not answered yet, so every extra press lands mid-send
+    let answer: (r: Response) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(new Promise<Response>((r) => (answer = r))));
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
+    const user = userEvent.setup({ delay: null });
+    render(<ApplicationForm position={position} />);
+
+    await fillForm(user);
+    await user.upload(screen.getByLabelText(/^Resume/i), new File(["cv"], "cv.pdf", { type: "application/pdf" }));
+    await user.upload(
+      screen.getByLabelText(/^Passport-size photo/i),
+      new File(["img"], "photo.png", { type: "image/png" }),
+    );
+    now.mockReturnValue(60_000);
+    const button = screen.getByRole("button", { name: /submit application/i });
+    await user.dblClick(button);
+    await user.click(button);
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+
+    answer(new Response(JSON.stringify({ ok: true, duplicate: false }), { status: 200 }));
+    expect(await screen.findByText(/Application received/i)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    now.mockRestore();
+  });
 });

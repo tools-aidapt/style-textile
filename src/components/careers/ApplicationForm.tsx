@@ -33,8 +33,13 @@ import type { Position } from "./position";
 /** How long a genuine application takes to fill in, at the absolute fastest. */
 const MIN_FILL_MS = 4000;
 
-/** Uploads are two files; generous, but not indefinite. */
-const SUBMIT_TIMEOUT_MS = 60_000;
+/**
+ * Uploads are two files, and WF-02 screens the CV before it answers, which
+ * took up to 104 seconds under load on 2026-12-14. At 60 seconds the form gave
+ * up while the application was still going through, told the candidate to try
+ * again, and the retry became a second card. Generous, but not indefinite.
+ */
+const SUBMIT_TIMEOUT_MS = 120_000;
 
 const digitsOf = (value: string) => value.replace(/\D/g, "");
 
@@ -294,6 +299,12 @@ export const ApplicationForm = ({
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  /**
+   * Set the moment a send starts, before React re-renders the disabled button.
+   * State alone left a gap: a double click or Enter plus click landed two
+   * sends, and each one became its own card in ClickUp.
+   */
+  const sendingRef = useRef(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   /** WF-02 found an application from this email for this role already. */
   const [alreadyApplied, setAlreadyApplied] = useState(false);
@@ -382,6 +393,8 @@ export const ApplicationForm = ({
       return;
     }
 
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setIsSubmitting(true);
     try {
       const formData = new FormData();
@@ -465,6 +478,7 @@ export const ApplicationForm = ({
           : "We couldn't submit your application. Check your connection and try again.",
       );
     } finally {
+      sendingRef.current = false;
       setIsSubmitting(false);
     }
   };
