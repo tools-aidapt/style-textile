@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Briefcase, RotateCcw, RotateCw, Search, Users, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -20,10 +20,10 @@ const ALL = "all";
 
 /** A filter dropdown at rest: bordered like the search beside it, warming on hover. */
 const TRIGGER =
-  "h-11 rounded-lg border-mist-200 bg-white text-body-sm shadow-xs transition-[border-color,background-color,box-shadow] duration-fast hover:border-teal-200 hover:bg-teal-50/40 focus:ring-2 focus:ring-teal-100";
+  "h-12 rounded-lg border-input bg-white text-body-sm shadow-xs transition-[border-color,background-color,box-shadow] duration-fast hover:border-navy-200 hover:bg-navy-50/40 focus:ring-2 focus:ring-navy-100";
 
 /** A dropdown holding a choice says so — the filter is on. */
-const TRIGGER_ACTIVE = "border-teal-300 bg-teal-50 font-medium text-teal-800";
+const TRIGGER_ACTIVE = "border-navy-300 bg-navy-50 font-medium text-navy-800";
 
 /**
  * Skeletons, not a spinner — the page keeps its shape while data lands.
@@ -36,21 +36,21 @@ const LoadingGrid = () => (
     {[0, 1, 2, 3, 4, 5].map((i) => (
       <div
         key={i}
-        className="flex min-h-[19rem] flex-col rounded-lg border border-mist-200 bg-white p-6 shadow-sm"
+        className="flex min-h-[19rem] flex-col rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
       >
-        <div className="h-3 w-16 rounded-sm bg-mist-50" />
-        <div className="mt-3 h-5 w-3/4 rounded-sm bg-mist-100" />
-        <div className="mt-3 h-4 w-1/2 rounded-sm bg-mist-50" />
+        <div className="h-3 w-16 rounded-sm bg-neutral-50" />
+        <div className="mt-3 h-5 w-3/4 rounded-sm bg-neutral-100" />
+        <div className="mt-3 h-4 w-1/2 rounded-sm bg-neutral-50" />
         <div className="mt-4 flex gap-2">
-          <div className="h-7 w-24 rounded-pill bg-mist-50" />
-          <div className="h-7 w-20 rounded-pill bg-mist-50" />
+          <div className="h-7 w-24 rounded-pill bg-neutral-50" />
+          <div className="h-7 w-20 rounded-pill bg-neutral-50" />
         </div>
         <div className="mt-5 space-y-2.5">
-          <div className="h-4 w-full rounded-sm bg-mist-50" />
-          <div className="h-4 w-2/3 rounded-sm bg-mist-50" />
+          <div className="h-4 w-full rounded-sm bg-neutral-50" />
+          <div className="h-4 w-2/3 rounded-sm bg-neutral-50" />
         </div>
-        <div className="mt-auto border-t border-mist-100 pt-4">
-          <div className="h-4 w-20 rounded-sm bg-mist-50" />
+        <div className="mt-auto border-t border-neutral-100 pt-4">
+          <div className="h-4 w-20 rounded-sm bg-neutral-50" />
         </div>
       </div>
     ))}
@@ -63,6 +63,21 @@ const LoadingGrid = () => (
  * Filtering is client-side over the positions already fetched — no extra
  * requests, and the webhook stays a plain read-only endpoint.
  */
+const NARROW = "(max-width: 639px)";
+
+/** True on a phone, where the long search hint would be clipped. */
+const useNarrow = () =>
+  useSyncExternalStore(
+    (notify) => {
+      if (typeof window.matchMedia !== "function") return () => undefined;
+      const media = window.matchMedia(NARROW);
+      media.addEventListener("change", notify);
+      return () => media.removeEventListener("change", notify);
+    },
+    () => typeof window.matchMedia === "function" && window.matchMedia(NARROW).matches,
+    () => false,
+  );
+
 export const PositionsBoard = ({
   positions,
   isLoading,
@@ -74,6 +89,7 @@ export const PositionsBoard = ({
   isUnavailable: boolean;
   onRetry: () => void;
 }) => {
+  const narrow = useNarrow();
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState<string>(ALL);
   const [positionType, setPositionType] = useState<string>(ALL);
@@ -131,11 +147,11 @@ export const PositionsBoard = ({
 
   const count = (
     <p
-      className="shrink-0 text-body-sm text-steel-600"
+      className="shrink-0 text-body-sm text-neutral-600"
       role="status"
       aria-live="polite"
     >
-      <span className="font-mono font-medium tabular-nums text-ink-900">{visible.length}</span>{" "}
+      <span className="font-medium tabular-nums text-neutral-900">{visible.length}</span>{" "}
       {visible.length === 1 ? "role" : "roles"}
       {isFiltered ? ` of ${positions.length}` : ""}
     </p>
@@ -143,15 +159,15 @@ export const PositionsBoard = ({
 
   return (
     <PageShell trail={<SectionLabel>Careers</SectionLabel>} mainClassName="pb-16">
-      {/* A medium tile on the light flow gradient — cropped, grain-welded, and
-          hairlined so its edge reads against white. The vertical rhythm is
+      {/* A flat navy hero with white Montserrat type. The vertical rhythm is
           tighter on a phone: this used to fill the viewport and push every
-          role, the thing the page is for, below the fold. */}
-      <section className="surface-flow-light has-grain mt-6 overflow-hidden rounded-xl border border-frost-200 [--grain-strength:0.5] lg:mt-8">
-        <div className="relative z-raised px-6 py-7 sm:px-10 sm:py-9">
-          <Eyebrow className="text-teal-700">Careers at KENAFRIC</Eyebrow>
-          <h1 className="mt-2.5 text-h3 font-extrabold tracking-tight text-ink-900">Open roles</h1>
-          <p className="mt-3 text-body text-steel-700">
+          role, the thing the page is for, below the fold. Red text is never
+          set on navy, so the eyebrow here is a light navy tint. */}
+      <section className="mt-6 overflow-hidden rounded-2xl bg-navy-500 shadow-brand lg:mt-8">
+        <div className="px-6 py-8 sm:px-10 sm:py-10">
+          <Eyebrow className="text-navy-200">Careers at KENAFRIC</Eyebrow>
+          <h1 className="mt-2.5 text-h3 font-extrabold tracking-tight text-white sm:text-h2">Open roles</h1>
+          <p className="mt-3 max-w-[52ch] text-body-lg text-navy-100">
             Browse live positions across Kenafric and apply online.
           </p>
         </div>
@@ -173,7 +189,7 @@ export const PositionsBoard = ({
           <div className="flex items-center gap-3">
             <div className="group/search relative min-w-0 flex-1">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-500 transition-colors duration-fast group-focus-within/search:text-teal-600"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500 transition-colors duration-fast group-focus-within/search:text-navy-600"
                 aria-hidden="true"
               />
               <Input
@@ -181,9 +197,12 @@ export const PositionsBoard = ({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by title, company or department"
+                placeholder={narrow ? "Search roles" : "Search by title, company or department"}
                 aria-label="Search roles"
-                className="h-11 rounded-lg border-mist-200 bg-white pl-10 pr-16 shadow-xs transition-[border-color,box-shadow] duration-fast hover:border-teal-200 focus-visible:border-teal-300 focus-visible:ring-2 focus-visible:ring-teal-100"
+                className={cn(
+                  "h-12 rounded-lg border-input bg-white pl-10 shadow-xs transition-[border-color,box-shadow] duration-fast hover:border-navy-200 focus-visible:border-navy-300 focus-visible:ring-2 focus-visible:ring-navy-100",
+                  query ? "pr-10" : "pr-3 sm:pr-16",
+                )}
               />
               {/* Clearing a search by selecting the text and deleting it is
                   work the control should do */}
@@ -192,13 +211,13 @@ export const PositionsBoard = ({
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="press absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-steel-500 hover:bg-mist-50 hover:text-ink-900"
+                  className="press absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               ) : (
                 // The keyboard way in, said where the eye already is
-                <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-sm border border-mist-200 bg-mist-50 px-1.5 font-mono text-caption text-steel-500 sm:block">
+                <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-sm border border-neutral-200 bg-neutral-50 px-1.5 text-caption text-neutral-500 sm:block">
                   /
                 </kbd>
               )}
@@ -266,14 +285,14 @@ export const PositionsBoard = ({
               ) : null}
 
               {isFiltered ? (
-                <Button variant="ghost" onClick={clearFilters} className="h-11 text-steel-600 hover:text-ink-900">
+                <Button variant="ghost" onClick={clearFilters} className="h-11 text-neutral-600 hover:text-neutral-900">
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   Reset
                 </Button>
               ) : null}
             </div>
 
-            <div className="ml-auto hidden shrink-0 rounded-pill bg-teal-50 px-3.5 py-1.5 sm:block">
+            <div className="ml-auto hidden shrink-0 rounded-pill bg-navy-50 px-3.5 py-1.5 sm:block">
               {count}
             </div>
           </div>

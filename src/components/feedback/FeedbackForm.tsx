@@ -47,7 +47,7 @@ const Panel = ({
 }) => (
   <section
     className={cn(
-      "overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm",
+      "overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm",
       className,
     )}
   >
@@ -188,8 +188,8 @@ export const FeedbackForm = ({
           ))}
         </dl>
 
-        <p className="measure mt-5 flex gap-2.5 text-[0.8125rem] leading-5 text-steel-600">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+        <p className="measure mt-5 flex gap-2.5 text-[0.8125rem] leading-5 text-neutral-600">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
           <span>{voice.privacyNote}</span>
         </p>
       </Panel>
@@ -205,10 +205,10 @@ export const FeedbackForm = ({
        * said — this app does not invent the wording.
        */}
       {context.warning ? (
-        <Panel className="border-ember-200 bg-ember-50/40">
-          <p className="measure flex gap-2.5 text-body-sm text-ink-900">
+        <Panel className="border-error/30 bg-error-surface/40">
+          <p className="measure flex gap-2.5 text-body-sm text-neutral-900">
             <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+              className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
               aria-hidden="true"
             />
             <span>{context.warning}</span>
@@ -219,19 +219,19 @@ export const FeedbackForm = ({
       {/* Dev only. A gap the person filling this in cannot act on, and a
           survey that apologises for itself gets abandoned. */}
       {import.meta.env.DEV && withheld.length ? (
-        <Panel className="border-ember-200 bg-ember-50/40">
-          <p className="text-body-sm font-semibold text-ink-900">
+        <Panel className="border-error/30 bg-error-surface/40">
+          <p className="text-body-sm font-semibold text-neutral-900">
             {withheld.length} question{withheld.length === 1 ? "" : "s"} withheld in this build
           </p>
-          <p className="measure mt-1.5 text-[0.8125rem] leading-5 text-steel-700">
+          <p className="measure mt-1.5 text-[0.8125rem] leading-5 text-neutral-700">
             Their ClickUp field ids are incomplete, so they are not asked — an answer that
             cannot be stored must not be collected. Complete the ids in
-            <span className="font-mono"> src/feedback/candidateReview.ts</span> and they appear.
+            <span className=""> src/feedback/candidateReview.ts</span> and they appear.
           </p>
           <ul className="mt-3 space-y-1.5">
             {withheld.map((question) => (
-              <li key={question.id} className="text-[0.8125rem] leading-5 text-steel-700">
-                <span className="font-mono text-caption text-ember-500">{question.id}…</span>{" "}
+              <li key={question.id} className="text-[0.8125rem] leading-5 text-neutral-700">
+                <span className="text-caption text-error-text">{question.id}…</span>{" "}
                 {question.label}
               </li>
             ))}
@@ -244,7 +244,7 @@ export const FeedbackForm = ({
           <Eyebrow>Section {section.ordinal}</Eyebrow>
           <SectionHeading className="mt-2">{section.title}</SectionHeading>
           {section.intro ? (
-            <p className="measure mt-2 text-body-sm text-steel-600">{section.intro}</p>
+            <p className="measure mt-2 text-body-sm text-neutral-600">{section.intro}</p>
           ) : null}
 
           <div className="mt-6 space-y-7">
@@ -328,22 +328,22 @@ export const FeedbackForm = ({
             screen reader user has no other way to notice */}
         <div aria-live="polite">
           {attempted && missing.length ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">
+                <p className="text-body-sm font-semibold text-neutral-900">
                   {copy.incompleteHeading(missing.length)}
                 </p>
-                <p className="mt-1 text-[0.8125rem] leading-5 text-steel-700">
+                <p className="mt-1 text-[0.8125rem] leading-5 text-neutral-700">
                   {copy.incompleteBody}
                 </p>
                 <button
                   type="button"
                   onClick={() => focusQuestion(missing[0])}
-                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-teal-700 underline underline-offset-4"
+                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-navy-500 underline underline-offset-4"
                 >
                   {copy.incompleteJump}
                 </button>
@@ -352,10 +352,10 @@ export const FeedbackForm = ({
           ) : null}
 
           {looseIssues.length ? (
-            <div className="mb-5 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <ul className="space-y-1.5">
                 {looseIssues.map((issue, index) => (
-                  <li key={index} className="text-body-sm text-ink-900">
+                  <li key={index} className="text-body-sm text-neutral-900">
                     {issue.message}
                   </li>
                 ))}
@@ -364,14 +364,14 @@ export const FeedbackForm = ({
           ) : null}
 
           {state.status === "failed" ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">{copy.failedHeading}</p>
-                <p className="mt-1 measure text-[0.8125rem] leading-5 text-steel-700">
+                <p className="text-body-sm font-semibold text-neutral-900">{copy.failedHeading}</p>
+                <p className="mt-1 measure text-[0.8125rem] leading-5 text-neutral-700">
                   {state.message}
                 </p>
               </div>
@@ -380,7 +380,7 @@ export const FeedbackForm = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-caption tabular-nums text-steel-600">
+          <p className="text-caption tabular-nums text-neutral-600">
             {copy.progress(answered, asked)}
           </p>
           {/*
@@ -395,7 +395,7 @@ export const FeedbackForm = ({
           </Button>
         </div>
 
-        <p className="mt-3 text-caption text-steel-500">{copy.requiredNote}</p>
+        <p className="mt-3 text-caption text-neutral-500">{copy.requiredNote}</p>
       </Panel>
     </form>
   );

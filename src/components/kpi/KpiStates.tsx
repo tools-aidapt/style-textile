@@ -23,8 +23,8 @@ const Shell = ({
   <div
     className={
       tone === "sweep"
-        ? "surface-sweep-light overflow-hidden rounded-lg border border-frost-200"
-        : "overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm"
+        ? "surface-sweep-light overflow-hidden rounded-lg border border-neutral-100"
+        : "overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
     }
   >
     <div className="relative z-raised px-5 py-10 text-center sm:p-12">{children}</div>
@@ -33,18 +33,18 @@ const Shell = ({
 
 export const KpiLoading = () => (
   <div className="space-y-4" aria-busy="true" aria-label="Loading the KPI form">
-    <div className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-      <div className="h-4 w-40 rounded-sm bg-mist-100" />
-      <div className="mt-3 h-4 w-56 rounded-sm bg-mist-50" />
+    <div className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="h-4 w-40 rounded-sm bg-neutral-100" />
+      <div className="mt-3 h-4 w-56 rounded-sm bg-neutral-50" />
     </div>
     {[0, 1].map((block) => (
-      <div key={block} className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-        <div className="h-4 w-44 rounded-sm bg-mist-100" />
+      <div key={block} className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="h-4 w-44 rounded-sm bg-neutral-100" />
         <div className="mt-6 space-y-5">
           {[0, 1, 2].map((row) => (
             <div key={row}>
-              <div className="h-3.5 w-3/4 rounded-sm bg-mist-50" />
-              <div className="mt-2.5 h-11 w-full rounded-md bg-mist-50" />
+              <div className="h-3.5 w-3/4 rounded-sm bg-neutral-50" />
+              <div className="mt-2.5 h-11 w-full rounded-md bg-neutral-50" />
             </div>
           ))}
         </div>
@@ -129,11 +129,11 @@ export const KpiDeadEnd = ({
 
   return (
     <Shell>
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mist-50">
-        <Icon className="h-6 w-6 text-steel-600" aria-hidden="true" />
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-50">
+        <Icon className="h-6 w-6 text-neutral-600" aria-hidden="true" />
       </div>
-      <h1 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">{shown.heading}</h1>
-      <p className="measure mx-auto mt-3 text-body text-steel-600">{body}</p>
+      <h1 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">{shown.heading}</h1>
+      <p className="measure mx-auto mt-3 text-body text-neutral-600">{body}</p>
       {shown.retry ? (
         <div className="mt-8">
           <Button type="button" variant="secondary" onClick={onRetry}>
@@ -156,11 +156,11 @@ export const KpiDeadEnd = ({
  */
 export const KpiAlreadySubmitted = ({ body }: { body: string }) => (
   <Shell tone="sweep">
-    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-      <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+      <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
     </div>
-    <h1 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">{copy.alreadyHeading}</h1>
-    <p className="measure mx-auto mt-3 text-body text-steel-700">{body}</p>
+    <h1 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">{copy.alreadyHeading}</h1>
+    <p className="measure mx-auto mt-3 text-body text-neutral-700">{body}</p>
   </Shell>
 );
 
@@ -183,15 +183,15 @@ export const KpiSubmitted = ({
   detail?: string | null;
 }) => (
   <Shell tone="sweep">
-    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-      <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+      <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
     </div>
-    <h1 className="mt-6 text-h3 font-bold tracking-snug text-ink-900" role="status">
+    <h1 className="mt-6 text-h3 font-bold tracking-snug text-neutral-900" role="status">
       {heading}
     </h1>
-    <p className="measure mx-auto mt-3 text-body text-steel-700">{body}</p>
+    <p className="measure mx-auto mt-3 text-body text-neutral-700">{body}</p>
     {detail ? (
-      <p className="measure mx-auto mt-2 font-mono text-body-sm tabular-nums text-steel-700">{detail}</p>
+      <p className="measure mx-auto mt-2 text-body-sm tabular-nums text-neutral-700">{detail}</p>
     ) : null}
   </Shell>
 );
@@ -204,19 +204,19 @@ export const KpiSubmitted = ({
  * page that was never wired up.
  */
 export const KpiSampleBanner = () => (
-  <div className="flex gap-3 rounded-lg border border-ember-200 bg-ember-50/50 p-4">
-    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
+  <div className="flex gap-3 rounded-lg border border-warning/40 bg-warning-surface p-4">
+    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-text" aria-hidden="true" />
     <div className="min-w-0">
-      <p className="text-body-sm font-semibold text-ink-900">{copy.sampleHeading}</p>
-      <p className="measure mt-1 text-[0.8125rem] leading-5 text-steel-700">{copy.sampleBody}</p>
+      <p className="text-body-sm font-semibold text-neutral-900">{copy.sampleHeading}</p>
+      <p className="measure mt-1 text-[0.8125rem] leading-5 text-neutral-700">{copy.sampleBody}</p>
     </div>
   </div>
 );
 
 /** An operational warning the endpoint asked for — TEST_MODE, so far. */
 export const KpiWarningBanner = ({ warning }: { warning: string }) => (
-  <div className="flex gap-3 rounded-lg border border-ember-200 bg-ember-50/40 p-4">
-    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
-    <p className="measure text-body-sm text-ink-900">{warning}</p>
+  <div className="flex gap-3 rounded-lg border border-warning/40 bg-warning-surface p-4">
+    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-text" aria-hidden="true" />
+    <p className="measure text-body-sm text-neutral-900">{warning}</p>
   </div>
 );

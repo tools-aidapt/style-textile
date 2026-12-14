@@ -1,22 +1,20 @@
 /* ============================================================
-   Aidapt careers — theme entry point
+   Kenafric careers and HR forms: theme entry point
    ------------------------------------------------------------
-   The Aidapt design system is the source of truth for tokens and
-   the four self-hosted families. The shadcn HSL contract below is
-   REMAPPED onto those anchors, so every primitive (button, input,
-   card, dialog, badge) inherits the brand without being rewritten.
+   The Kenafric design system is the source of truth (src/brand).
+   Navy #2B388A leads, red #E9262A is the accent and the call to
+   action. Montserrat sets headings, Inter sets everything else.
 
-   Anchors are locked — never edit a hex here. Change the token.
-
-   Cascade: the design system ships unlayered element rules (h1
-   sizes, focus ring, links). Imported into its own `aidapt` layer
-   they stay overridable by Tailwind utilities, which is what lets
-   components size their own headings.
+   The shadcn HSL contract below is REMAPPED onto those values, so
+   every primitive (button, input, card, dialog, badge) inherits
+   the brand without being rewritten.
    ============================================================ */
 
-@layer aidapt, base, components, utilities;
+@import "./brand/fonts.css";
+@import "./brand/tokens.css" layer(brand);
+@import "./brand/motion.css" layer(brand);
 
-@import "./aidapt/styles.css" layer(aidapt);
+@layer brand, base, components, utilities;
 
 @tailwind base;
 @tailwind components;
@@ -24,138 +22,122 @@
 
 @layer base {
   :root {
-    /* --- shadcn contract, expressed in Aidapt anchors ---------
-       HSL triplets (the form shadcn's utilities expect) converted
-       from the locked hexes noted alongside. */
+    /* --- shadcn contract, in Kenafric values (HSL triplets) --- */
+    --background: 0 0% 100%;
+    --foreground: 214 37% 7%; /* ink #0C121A */
 
-    --background: 0 0% 100%; /* white — lead with white */
-    --foreground: 200 55% 9%; /* Ink #0A1A22 */
-
-    --card: 0 0% 100%; /* white surface */
-    --card-foreground: 200 55% 9%; /* Ink */
+    --card: 0 0% 100%;
+    --card-foreground: 214 37% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 200 55% 9%;
+    --popover-foreground: 214 37% 7%;
 
-    /* Water is the hero. Ink label on teal — never white. */
-    --primary: 177 82% 36%; /* Aidapt Teal #11A8A0 */
-    --primary-foreground: 200 55% 9%; /* Ink */
+    --primary: 232 52% 35%; /* navy #2B388A */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 192 16% 94%; /* Mist Grey #EDF1F2 */
-    --secondary-foreground: 200 55% 9%;
+    --secondary: 216 20% 95%; /* neutral 50 #F0F2F5 */
+    --secondary-foreground: 214 37% 7%;
 
-    --muted: 192 16% 94%; /* Mist Grey */
-    --muted-foreground: 197 12% 40%; /* Steel #5A6B72 */
+    --muted: 216 20% 95%;
+    --muted-foreground: 217 7% 37%; /* neutral 600 #595E66 */
 
-    --accent: 173 94% 93%; /* teal-50 — the faint wash */
-    --accent-foreground: 200 55% 9%;
+    --accent: 229 48% 95%; /* navy 50 #EEF0F9 */
+    --accent-foreground: 232 56% 26%; /* navy 700 */
 
-    --destructive: 8 72% 47%; /* error-600 #CE3A22 */
+    --destructive: 3 71% 41%; /* error #B3261E, never the brand red */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 196 12% 82%; /* Mist 200 — the hairline */
-    --input: 196 12% 82%;
-    --ring: 177 82% 36%; /* teal focus ring */
+    --border: 210 12% 90%; /* neutral 100 hairline #E2E5E8 */
+    --input: 216 7% 57%; /* neutral 300 #8A9099, 3.2:1 on white */
+    --ring: 232 52% 35%; /* navy focus ring */
 
     /* 12px cards; buttons and inputs land on 8px via calc() */
     --radius: 0.75rem;
 
-    --sidebar-background: 192 16% 94%;
-    --sidebar-foreground: 200 55% 9%;
-    --sidebar-primary: 177 82% 36%;
-    --sidebar-primary-foreground: 200 55% 9%;
-    --sidebar-accent: 173 94% 93%;
-    --sidebar-accent-foreground: 200 55% 9%;
-    --sidebar-border: 196 12% 82%;
-    --sidebar-ring: 177 82% 36%;
-
-    /* The design system's own --ring is a complete box-shadow
-       value; shadcn's is a bare triplet. Both are needed, so the
-       brand ring keeps a separate name. */
-    --ring-brand: 0 0 0 3px
-      color-mix(in oklch, var(--teal-400) 45%, transparent);
-  }
-
-  /* Deep Flow ground. Mirrors the design system's own
-     [data-theme="dark"] scope so both switches agree. */
-  .dark,
-  [data-theme="dark"] {
-    --background: 199 82% 13%; /* Deep Flow #062A3B */
-    --foreground: 0 0% 100%;
-
-    --card: 199 74% 15%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 199 74% 15%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 177 82% 36%;
-    --primary-foreground: 200 55% 9%;
-
-    --secondary: 199 65% 20%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 199 65% 20%;
-    --muted-foreground: 203 60% 82%;
-
-    --accent: 199 65% 20%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 8 72% 47%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 199 40% 26%;
-    --input: 199 40% 26%;
-    --ring: 190 73% 55%; /* cyan ring in dark */
-
-    --ring-brand: 0 0 0 3px
-      color-mix(in oklch, var(--cyan-300) 50%, transparent);
+    --sidebar-background: 216 20% 95%;
+    --sidebar-foreground: 214 37% 7%;
+    --sidebar-primary: 232 52% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 229 48% 95%;
+    --sidebar-accent-foreground: 232 56% 26%;
+    --sidebar-border: 210 12% 90%;
+    --sidebar-ring: 232 52% 35%;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     @apply bg-background text-foreground;
+    margin: 0;
     font-family: var(--font-sans);
     font-size: var(--fs-body);
     line-height: var(--lh-normal);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Headlines are Manrope; each view sets its own size */
+  /* Headings are Montserrat 700/800; each view sets its own size */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
+    margin: 0;
     font-family: var(--font-display);
     text-wrap: balance;
   }
 
-  /* Focus is always visible, never removed */
-  :focus-visible {
-    outline: none;
-    box-shadow: var(--ring-brand);
+  p {
+    margin: 0;
+    text-wrap: pretty;
   }
 
-  /* The focus ring is a box-shadow, and a box-shadow is clipped by
-     an ancestor's overflow: hidden. Accordion triggers and card
-     interiors sit inside clipping surfaces, so their ring was
-     being cut off — an outline is not clipped, and paints the
-     same 3px teal. */
+  :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+
+  /* No double-tap-zoom wait and no grey tap flash on touch devices */
+  :where(button, [role="button"], a, label, summary, input, select, textarea) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--navy-100);
+    color: var(--neutral-900);
+  }
+
+  /* Focus is always visible, never removed: a 2px navy ring. An outline is
+     not clipped by an ancestor's overflow the way a box-shadow is. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Inside a clipping surface (accordion triggers, card interiors) the ring
+     sits just inside the edge so it is not cut off. */
   :focus-visible:where(.ring-outline, .ring-outline *) {
-    box-shadow: none;
-    outline: 3px solid var(--teal-400);
-    outline-offset: -3px;
+    outline-offset: -2px;
+  }
+
+  /* On a navy ground a navy ring is invisible, so it goes white. */
+  :focus-visible:where(.on-navy, .on-navy *) {
+    outline-color: #fff;
   }
 
   /* tailwindcss-animate drives the shadcn overlays with its own
      keyframes and its own durations, so zeroing --dur-* did not
      reach them: a viewer who asked for reduced motion still got
-     the zoom and the slide. Enter and exit collapse to the
-     crossfade the tokens keep for exactly this case. */
+     the zoom and the slide. Enter and exit collapse to a crossfade. */
   @media (prefers-reduced-motion: reduce) {
     .animate-in,
     .animate-out {
@@ -171,113 +153,62 @@
 }
 
 @layer utilities {
-  /* ---- Gradient surfaces (locked recipes, always cropped) ----
-     Hero moments only. Pair with .has-grain — shipped by the
-     design system — so large ramps never band. */
-  .surface-flow-dark {
-    background-color: var(--deepflow-900);
-    background-image: var(--grad-flow-dark);
-  }
-
-  .surface-flow-light {
-    background-image: var(--grad-light);
-  }
-
-  /* The diagonal sweep — the system's workhorse gradient, at panel strength.
-     Frost into white, so a tile earns colour without competing with the copy. */
-  .surface-sweep-light {
-    background-image: var(--grad-sweep-light);
-  }
-
-  /* Reading measure — body copy caps at ~66ch */
+  /* Reading measure: body copy caps at ~66ch */
   .measure {
     max-width: var(--measure);
   }
 
-  /* Press feedback lands on pointer-down and springs home on
-     release. For the surfaces the primitives don't cover. */
+  /* Press feedback lands on pointer-down and settles on release. */
   .press {
     transition:
       var(--transition-colors),
-      transform var(--dur-spring) var(--ease-spring),
+      transform var(--dur-fast) var(--ease-standard),
       box-shadow var(--dur-base) var(--ease-standard);
   }
 
   .press:active:not(:disabled) {
-    transform: translateY(1px) scale(0.995);
+    transform: translateY(1px);
     transition:
       var(--transition-colors),
       transform var(--dur-press) var(--ease-press);
   }
 
-  /* ---- Floating chrome -------------------------------------
-     The design system's .ads-material-* classes put their bright
-     edge on the TOP, which is right for a bottom toolbar and
-     wrong for a page header: the lit edge landed off-screen and
-     content met the nav on a hard line. These carry the edge on
-     the side the content actually arrives from. */
+  /* ---- Flat surfaces -------------------------------------------
+     No gradients. A landmark tile is a flat navy 50 ground with a
+     3px navy bar on its top edge; a band inside a form is flat tint. */
+  .surface-flow-light {
+    background-color: var(--navy-50);
+    box-shadow: inset 0 3px 0 var(--navy-500);
+  }
 
-  /* Top nav. Content scrolls beneath a regular material. */
+  .surface-sweep-light {
+    background-color: var(--neutral-50);
+  }
+
+  /* ---- Page chrome ------------------------------------------
+     The header is solid Kenafric navy with the reverse logo. */
   .chrome-top {
-    background: var(--material-regular-bg);
-    -webkit-backdrop-filter: blur(var(--material-blur-regular))
-      saturate(var(--material-saturate));
-    backdrop-filter: blur(var(--material-blur-regular))
-      saturate(var(--material-saturate));
-    border-bottom: 1px solid var(--border-default);
+    background: var(--navy-500);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
   }
 
-  /* A secondary bar docking under the nav — thinner, so two
-     materials sit in a hierarchy rather than competing. Never
-     stack two of the same weight. */
+  /* A secondary bar docking under the header. */
   .chrome-sub {
-    background: var(--material-thick-bg);
-    -webkit-backdrop-filter: blur(var(--material-blur-thin))
-      saturate(var(--material-saturate));
-    backdrop-filter: blur(var(--material-blur-thin))
-      saturate(var(--material-saturate));
-    border-bottom: 1px solid var(--border-default);
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  /* A control that floats over content — the apply bar, the
-     preview toggle. Bigger surfaces read thicker, so this pairs
-     a thick fill with the deeper shadow. */
+  /* A control that floats over content: the apply bar. */
   .chrome-float {
-    background: var(--material-thick-bg);
-    -webkit-backdrop-filter: blur(var(--material-blur-thick))
-      saturate(var(--material-saturate));
-    backdrop-filter: blur(var(--material-blur-thick))
-      saturate(var(--material-saturate));
-    border: 1px solid var(--border-default);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-lg);
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    .chrome-top,
-    .chrome-sub,
-    .chrome-float {
-      background: var(--surface-card);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
-
-  /* A spring-driven element settles instantly under reduced
-     motion, which would hard-cut its opacity as well as its
-     travel. Reduced motion means no vestibular movement, not no
-     feedback, so opacity is handed back to CSS for a crossfade —
-     --dur-fade is deliberately not zeroed for exactly this. */
-  @media (prefers-reduced-motion: reduce) {
-    .motion-crossfade {
-      transition: opacity var(--dur-fade) linear;
-    }
-  }
-
-  /* ---- Hit area --------------------------------------------
-     A 26px-tall text button is a fine mouse target and a poor
-     finger one. This grows the *hit* area to 44px without
-     changing a single pixel of layout, so a quiet inline
-     control stays quiet. */
+  /* ---- Hit area ---------------------------------------------
+     Grows the *hit* area to 44px without changing a pixel of
+     layout, so a quiet inline control stays quiet. */
   .tap-44 {
     position: relative;
   }
@@ -291,19 +222,13 @@
     transform: translateY(-50%);
   }
 
-  /* ---- Dense form ------------------------------------------
-     The shared control spec is 44px tall with 16px type, sized
-     for the candidate application form: eight fields, often on a
-     phone, where a generous target is the whole point. The
-     requisition is thirty fields laid out three across on a
-     desk, and at that spec the page became a scroll long enough
-     to lose the thread of. This steps the controls down one
-     notch — 40px, 14px type — for that form only, so the shared
-     primitives keep the bigger targets everywhere else.
-
-     Textareas keep only a min-height: `autoGrow` writes an
-     inline height per keystroke, and a fixed height here would
-     fight it. */
+  /* ---- Dense form --------------------------------------------
+     Controls are 48px with 16px type (the Kenafric lg control),
+     sized for the candidate form on a phone. The requisition is
+     thirty fields laid out three across on a desk, so it steps
+     down to the 40px console size with 14px type. Textareas keep
+     only a min-height: `autoGrow` writes an inline height per
+     keystroke. */
   .form-dense input:not([type="checkbox"]):not([type="radio"]),
   .form-dense [role="combobox"] {
     height: 2.5rem;
@@ -320,26 +245,13 @@
     min-height: 4.25rem;
   }
 
-  /* A hairline that fades out — quieter than a full-width rule */
-  .rule-fade {
-    height: 1px;
-    background-image: linear-gradient(
-      to right,
-      var(--border-default),
-      transparent
-    );
-  }
-
-  /* ---- Scrollbar ---------------------------------------------
-     A light Water-led gradient rather than the flat grey platform
-     default — frost into teal, the system's own cool ramp, never
-     run to full saturation so it stays a quiet track rather than a
-     third accent colour on the page. Applied page-wide; any inner
-     scrolling surface (the people pickers' option lists, the
-     mobile step sheet) inherits it for free. */
+  /* ---- Scrollbar ----------------------------------------------
+     Quiet neutral track and thumb; any inner scrolling surface
+     (the people pickers' option lists, the mobile step sheet)
+     inherits it. */
   html {
     scrollbar-width: thin;
-    scrollbar-color: var(--frost-300) transparent;
+    scrollbar-color: var(--neutral-200) transparent;
   }
 
   ::-webkit-scrollbar {
@@ -352,31 +264,22 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background-image: linear-gradient(
-      180deg,
-      var(--frost-200),
-      var(--teal-300)
-    );
+    background-color: var(--neutral-200);
     border-radius: var(--radius-pill);
     border: 2px solid transparent;
     background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-image: linear-gradient(
-      180deg,
-      var(--frost-300),
-      var(--teal-400)
-    );
+    background-color: var(--neutral-300);
   }
 
   @media (prefers-contrast: more) {
     ::-webkit-scrollbar-thumb {
-      background-image: none;
-      background-color: var(--steel-600);
+      background-color: var(--neutral-600);
     }
     html {
-      scrollbar-color: var(--steel-600) transparent;
+      scrollbar-color: var(--neutral-600) transparent;
     }
   }
 }

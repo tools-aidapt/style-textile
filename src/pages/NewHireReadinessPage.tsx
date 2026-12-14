@@ -50,16 +50,16 @@ const NewHireReadinessPage = () => {
       mainClassName="pb-20"
     >
       <div className="mx-auto w-full max-w-form">
-        <section className="surface-flow-light has-grain mt-5 overflow-hidden rounded-lg border border-frost-200 [--grain-strength:0.5]">
-          <div className="relative z-raised px-5 py-4 sm:px-6 sm:py-5">
-            <p className="text-overline font-semibold uppercase text-steel-600">
+        <section className="surface-flow-light mt-5 overflow-hidden rounded-lg border border-neutral-100">
+          <div className="px-5 py-4 sm:px-6 sm:py-5">
+            <p className="text-overline font-semibold uppercase text-red-600">
               {spec.voice.eyebrow}
             </p>
-            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-ink-900">
+            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-neutral-900">
               {spec.title}
             </h1>
             {context && !context.alreadySubmitted ? (
-              <p className="measure mt-1.5 text-caption text-steel-700">{spec.intro}</p>
+              <p className="measure mt-1.5 text-caption text-neutral-700">{spec.intro}</p>
             ) : null}
           </div>
         </section>

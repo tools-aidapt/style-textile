@@ -28,7 +28,7 @@ const GoodExample = () => (
       rx="27"
       ry="34"
       fill="none"
-      stroke="#11A8A0"
+      stroke="#2B388A"
       strokeWidth="1.6"
       strokeDasharray="4 3"
     />
@@ -57,10 +57,10 @@ export const PhotoGuidance = () => (
         <li key={item.title} className="flex gap-2.5 text-[0.8125rem] leading-5">
           <span
             aria-hidden="true"
-            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-circle bg-teal-400"
+            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-circle bg-navy-500"
           />
-          <span className="text-steel-700">
-            <span className="font-semibold text-ink-900">{item.title}</span> — {item.body}
+          <span className="text-neutral-700">
+            <span className="font-semibold text-neutral-900">{item.title}</span> — {item.body}
           </span>
         </li>
       ))}
@@ -72,7 +72,7 @@ export const PhotoGuidance = () => (
         { label: "Not like this", Example: BadExample, good: false },
       ].map(({ label, Example, good }) => (
         <figure key={label} className="space-y-1.5">
-          <div className="aspect-square overflow-hidden rounded-md border border-mist-200">
+          <div className="aspect-square overflow-hidden rounded-md border border-neutral-200">
             <Example />
           </div>
           <figcaption className="flex items-center gap-1.5 text-caption font-medium">
@@ -80,17 +80,17 @@ export const PhotoGuidance = () => (
               aria-hidden="true"
               className={
                 good
-                  ? "flex h-4 w-4 items-center justify-center rounded-circle bg-teal-50"
-                  : "flex h-4 w-4 items-center justify-center rounded-circle bg-ember-50"
+                  ? "flex h-4 w-4 items-center justify-center rounded-circle bg-navy-50"
+                  : "flex h-4 w-4 items-center justify-center rounded-circle bg-error-surface"
               }
             >
               {good ? (
-                <Check className="h-2.5 w-2.5 text-teal-400" strokeWidth={3} />
+                <Check className="h-2.5 w-2.5 text-navy-500" strokeWidth={3} />
               ) : (
-                <X className="h-2.5 w-2.5 text-ember-500" strokeWidth={3} />
+                <X className="h-2.5 w-2.5 text-error-text" strokeWidth={3} />
               )}
             </span>
-            <span className={good ? "text-teal-700" : "text-steel-700"}>{label}</span>
+            <span className={good ? "text-navy-500" : "text-neutral-700"}>{label}</span>
           </figcaption>
         </figure>
       ))}

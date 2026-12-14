@@ -82,17 +82,17 @@ const ApplyPage = () => {
       trail={<SectionLabel>Careers</SectionLabel>}
       mainClassName="pb-16"
     >
-      <section className="surface-sweep-light mt-6 overflow-hidden rounded-xl border border-frost-200 lg:mt-8">
+      <section className="surface-sweep-light mt-6 overflow-hidden rounded-xl border border-neutral-100 lg:mt-8">
         <div className="flex flex-col gap-3 px-6 py-6 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className="text-overline font-semibold uppercase tracking-wider text-teal-700">
+            <p className="text-overline font-semibold uppercase text-red-600">
               Applying for
             </p>
-            <h1 className="mt-1.5 text-balance text-h3 font-extrabold tracking-tight text-ink-900">
+            <h1 className="mt-1.5 text-balance text-h3 font-extrabold tracking-tight text-neutral-900">
               {position.name}
             </h1>
             {position.company ? (
-              <p className="mt-1 text-body-sm text-steel-600">{position.company}</p>
+              <p className="mt-1 text-body-sm text-neutral-600">{position.company}</p>
             ) : null}
           </div>
           {position.applicationDeadline ? (

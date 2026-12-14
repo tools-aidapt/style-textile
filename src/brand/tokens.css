@@ -1,0 +1,102 @@
+/* Kenafric Beverages & Bottling design tokens v1.0.0 (2026-12-14).
+   Source: the "Kenafric design system" page. Navy leads, red is the accent. */
+:root {
+  --navy-50: #EEF0F9;
+  --navy-100: #DDE1F2;
+  --navy-200: #BAC1E4;
+  --navy-300: #8F98CF;
+  --navy-400: #5A66B0;
+  --navy-500: #2B388A;
+  --navy-600: #25307A;
+  --navy-700: #1D2766;
+  --navy-800: #161E52;
+  --navy-900: #0F153B;
+  --red-50: #FDECEC;
+  --red-100: #FBD5D6;
+  --red-200: #F6AAAC;
+  --red-300: #F07C7F;
+  --red-400: #EC5155;
+  --red-500: #E9262A;
+  --red-600: #C81E22;
+  --red-700: #A1181B;
+  --red-800: #7A1215;
+  --red-900: #520C0E;
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F0F2F5;
+  --neutral-100: #E2E5E8;
+  --neutral-200: #C9CED4;
+  --neutral-300: #8A9099;
+  --neutral-500: #6B717B;
+  --neutral-600: #595E66;
+  --neutral-700: #36373B;
+  --neutral-800: #141B24;
+  --neutral-900: #0C121A;
+
+  --status-success: #008558;
+  --status-success-surface: #D8FFEF;
+  --status-success-text: #006940;
+  --status-warning: #D98A1E;
+  --status-warning-surface: #FFF1D6;
+  --status-warning-text: #823C00;
+  --status-error: #B3261E;
+  --status-error-surface: #FFE8DE;
+  --status-error-text: #9C0800;
+  --status-info: #2B388A;
+  --status-info-surface: #EEF0F9;
+  --status-info-text: #1D2766;
+
+  --bg-base: #FFFFFF;
+  --bg-subtle: #F0F2F5;
+  --surface-card: #FFFFFF;
+  --surface-inverse: #0F153B;
+  --text-primary: #0C121A;
+  --text-secondary: #595E66;
+  --text-tertiary: #6B717B;
+  --text-inverse: #FFFFFF;
+  --text-brand: #2B388A;
+  --text-eyebrow: #C81E22;
+  --border-subtle: #E2E5E8;
+  --border-default: #C9CED4;
+  --border-input: #8A9099;
+  --focus-ring: #2B388A;
+  --action-primary: #2B388A;
+  --action-primary-hover: #1D2766;
+  --action-consumer: #E9262A;
+  --action-consumer-pressed: #C81E22;
+
+  --font-display: Montserrat, system-ui, -apple-system, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(12,18,26,0.06);
+  --shadow-sm: 0 1px 2px rgba(12,18,26,0.06), 0 2px 6px rgba(12,18,26,0.06);
+  --shadow-md: 0 2px 4px rgba(12,18,26,0.05), 0 6px 16px rgba(12,18,26,0.09);
+  --shadow-lg: 0 4px 8px rgba(12,18,26,0.06), 0 16px 32px rgba(12,18,26,0.12);
+  --shadow-brand: 0 8px 28px rgba(43,56,138,0.28);
+  --shadow-cta: 0 6px 18px rgba(233,38,42,0.28);
+
+  --size-control-sm: 32px;
+  --size-control-md: 36px;
+  --size-control-lg: 48px;
+  --size-touch-min: 44px;
+
+  /* Layout helpers the app's own CSS reads */
+  --measure: 66ch;
+  --fs-body: 16px;
+  --lh-normal: 1.5;
+  --ring-brand: 0 0 0 3px rgba(43, 56, 138, 0.35);
+  --text-vibrant: var(--neutral-900);
+  --scrim-modal: color-mix(in oklch, var(--navy-900) 55%, transparent);
+  --material-regular-bg: color-mix(in srgb, #fff 94%, transparent);
+  --material-thick-bg: color-mix(in srgb, #fff 94%, transparent);
+  --material-blur-regular: 12px;
+  --material-blur-thin: 8px;
+  --material-blur-thick: 16px;
+  --material-saturate: 120%;
+}

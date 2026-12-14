@@ -154,16 +154,16 @@ export const PassportPhoto = ({
 
   if (satisfied) {
     return (
-      <div className="flex items-start gap-3 rounded-md border border-frost-200 bg-frost-50/60 p-3.5">
+      <div className="flex items-start gap-3 rounded-md border border-neutral-100 bg-navy-50/60 p-3.5">
         <span
           aria-hidden="true"
-          className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white ring-1 ring-teal-100"
+          className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white ring-1 ring-navy-100"
         >
-          <Check className="h-3.5 w-3.5 text-teal-400" strokeWidth={3} />
+          <Check className="h-3.5 w-3.5 text-navy-500" strokeWidth={3} />
         </span>
         <div>
-          <p className="text-body-sm font-medium text-ink-900">Passport photo</p>
-          <p className="mt-0.5 text-[0.8125rem] text-teal-700">Already on file</p>
+          <p className="text-body-sm font-medium text-neutral-900">Passport photo</p>
+          <p className="mt-0.5 text-[0.8125rem] text-navy-500">Already on file</p>
         </div>
       </div>
     );
@@ -200,14 +200,14 @@ export const PassportPhoto = ({
       />
 
       {landscape && !settled ? (
-        <p className="rounded-md border border-sand-200 bg-warmmist-50 px-3 py-2 text-[0.8125rem] text-ink-900">
+        <p className="rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-[0.8125rem] text-neutral-900">
           Hold your phone upright before you take it.
         </p>
       ) : null}
 
       {rejection ? (
-        <p role="alert" className="flex gap-2 text-[0.8125rem] leading-5 text-ink-900">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
+        <p role="alert" className="flex gap-2 text-[0.8125rem] leading-5 text-neutral-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-error-text" aria-hidden="true" />
           <span>{rejection}</span>
         </p>
       ) : null}
@@ -230,14 +230,14 @@ export const PassportPhoto = ({
             variant="ghost"
             onClick={() => fileRef.current?.click()}
             disabled={working}
-            className="text-teal-700"
+            className="text-navy-500"
           >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
             {copy.photoChooseFile}
           </Button>
           {working ? (
-            <p className="flex items-center gap-2 text-body-sm text-steel-700">
-              <Loader2 className="h-4 w-4 animate-spin text-teal-400" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-body-sm text-neutral-700">
+              <Loader2 className="h-4 w-4 animate-spin text-navy-500" aria-hidden="true" />
               Checking the photo
             </p>
           ) : null}
@@ -248,12 +248,12 @@ export const PassportPhoto = ({
       {source && crop && !settled ? (
         <div className="space-y-4">
           <CropFrame source={source} crop={crop} onChange={setCrop} />
-          <p className="text-caption text-steel-600">{copy.photoCropHint}</p>
+          <p className="text-caption text-neutral-600">{copy.photoCropHint}</p>
 
           {blocked.length > 0 ? (
-            <div role="alert" className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-3 py-2.5">
+            <div role="alert" className="rounded-md border-l-2 border-error bg-error-surface px-3 py-2.5">
               {blocked.map((check) => (
-                <p key={check.code} className="text-[0.8125rem] leading-5 text-ink-900">
+                <p key={check.code} className="text-[0.8125rem] leading-5 text-neutral-900">
                   {check.message}
                 </p>
               ))}
@@ -261,11 +261,11 @@ export const PassportPhoto = ({
           ) : null}
 
           {warnings.length > 0 ? (
-            <div className="space-y-2 rounded-md border border-sand-200 bg-warmmist-50 px-3 py-2.5">
+            <div className="space-y-2 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2.5">
               {warnings.map((check) => (
-                <p key={check.code} className="flex gap-2 text-[0.8125rem] leading-5 text-ink-900">
+                <p key={check.code} className="flex gap-2 text-[0.8125rem] leading-5 text-neutral-900">
                   <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                     aria-hidden="true"
                   />
                   <span>{check.message}</span>
@@ -288,7 +288,7 @@ export const PassportPhoto = ({
               )}
               {warnings.length > 0 ? copy.photoUseAnyway : "Use this photo"}
             </Button>
-            <Button type="button" variant="ghost" onClick={restart} className="text-teal-700">
+            <Button type="button" variant="ghost" onClick={restart} className="text-navy-500">
               <RotateCw className="h-4 w-4" aria-hidden="true" />
               {copy.photoRetake}
             </Button>
@@ -307,20 +307,20 @@ export const PassportPhoto = ({
               alt="Your passport photo"
               width={150}
               height={150}
-              className="h-[150px] w-[150px] rounded-md border border-mist-200 object-cover"
+              className="h-[150px] w-[150px] rounded-md border border-neutral-200 object-cover"
             />
           ) : (
-            <div className="flex h-[150px] w-[150px] items-center justify-center rounded-md border border-mist-200 bg-mist-50">
-              <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+            <div className="flex h-[150px] w-[150px] items-center justify-center rounded-md border border-neutral-200 bg-neutral-50">
+              <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
             </div>
           )}
           <div className="min-w-0 space-y-1.5">
-            <p className="text-body-sm text-steel-700">{copy.photoOutputNote}</p>
-            <p className="break-all font-mono text-caption text-ink-900">{entry.output.filename}</p>
-            <p className="font-mono text-caption tabular-nums text-steel-600">
+            <p className="text-body-sm text-neutral-700">{copy.photoOutputNote}</p>
+            <p className="break-all text-caption text-neutral-900">{entry.output.filename}</p>
+            <p className="text-caption tabular-nums text-neutral-600">
               {sizeSummary(entry.output)}
             </p>
-            <Button type="button" variant="ghost" size="sm" onClick={restart} className="text-teal-700">
+            <Button type="button" variant="ghost" size="sm" onClick={restart} className="text-navy-500">
               <RotateCw className="h-4 w-4" aria-hidden="true" />
               Take a different photo
             </Button>

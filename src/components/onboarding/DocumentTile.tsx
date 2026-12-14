@@ -45,8 +45,8 @@ const StageWord = ({ entry }: { entry: DocumentEntry }) => {
         ? "Converting"
         : "Making it smaller";
   return (
-    <p className="flex items-center gap-2 text-body-sm text-steel-700">
-      <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-400" aria-hidden="true" />
+    <p className="flex items-center gap-2 text-body-sm text-neutral-700">
+      <Loader2 className="h-4 w-4 shrink-0 animate-spin text-navy-500" aria-hidden="true" />
       {word}
       {/* Said out loud, because the wait is long enough to wonder about */}
       <span className="sr-only">, please wait</span>
@@ -56,15 +56,15 @@ const StageWord = ({ entry }: { entry: DocumentEntry }) => {
 
 /** §8.5 — kept, removable, and offering three things that actually work. */
 const TooLarge = ({ bytes }: { bytes?: number }) => (
-  <div className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-3 py-2.5">
-    <p className="text-body-sm font-semibold text-ink-900">
+  <div className="rounded-md border-l-2 border-error bg-error-surface px-3 py-2.5">
+    <p className="text-body-sm font-semibold text-neutral-900">
       {copy.tooLargeHeading(formatSize(bytes ?? LIMITS.documentBytes))}
     </p>
-    <p className="mt-1 text-[0.8125rem] leading-5 text-steel-700">{copy.tooLargeBody}</p>
+    <p className="mt-1 text-[0.8125rem] leading-5 text-neutral-700">{copy.tooLargeBody}</p>
     <ul className="mt-2 space-y-1">
       {copy.tooLargeOptions.map((option, index) => (
-        <li key={option} className="flex gap-2 text-[0.8125rem] leading-5 text-steel-700">
-          <span aria-hidden="true" className="text-teal-400">
+        <li key={option} className="flex gap-2 text-[0.8125rem] leading-5 text-neutral-700">
+          <span aria-hidden="true" className="text-navy-500">
             ·
           </span>
           <span>
@@ -74,7 +74,7 @@ const TooLarge = ({ bytes }: { bytes?: number }) => (
                 {" — "}
                 <a
                   href={`mailto:${HR_EMAIL}`}
-                  className="font-medium text-teal-700 underline underline-offset-4"
+                  className="font-medium text-navy-500 underline underline-offset-4"
                 >
                   {HR_EMAIL}
                 </a>
@@ -127,18 +127,18 @@ export const DocumentTile = ({
     return (
       <li
         id={documentTileId(spec.key)}
-        className="scroll-mt-24 rounded-md border border-frost-200 bg-frost-50/60 p-3.5"
+        className="scroll-mt-24 rounded-md border border-neutral-100 bg-navy-50/60 p-3.5"
       >
         <div className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white ring-1 ring-teal-100"
+            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white ring-1 ring-navy-100"
           >
-            <Check className="h-3.5 w-3.5 text-teal-400" strokeWidth={3} />
+            <Check className="h-3.5 w-3.5 text-navy-500" strokeWidth={3} />
           </span>
           <div className="min-w-0">
-            <p className="text-body-sm font-medium text-ink-900">{spec.label}</p>
-            <p className="mt-0.5 text-[0.8125rem] text-teal-700">Already on file</p>
+            <p className="text-body-sm font-medium text-neutral-900">{spec.label}</p>
+            <p className="mt-0.5 text-[0.8125rem] text-navy-500">Already on file</p>
           </div>
         </div>
       </li>
@@ -152,24 +152,24 @@ export const DocumentTile = ({
       id={documentTileId(spec.key)}
       className={cn(
         "scroll-mt-24 rounded-md border bg-white p-3.5",
-        entry.phase === "ready" ? "border-teal-200" : "border-mist-200",
-        entry.phase === "rejected" && "border-l-2 border-l-ember-300",
+        entry.phase === "ready" ? "border-navy-200" : "border-neutral-200",
+        entry.phase === "rejected" && "border-l-2 border-l-error",
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-body-sm font-medium text-ink-900">
+          <p className="text-body-sm font-medium text-neutral-900">
             {spec.label}
             {required ? (
-              <span className="ml-1 text-ember-500" aria-hidden="true">
+              <span className="ml-1 text-error-text" aria-hidden="true">
                 *
               </span>
             ) : (
-              <span className="ml-2 text-caption font-normal text-steel-500">Optional</span>
+              <span className="ml-2 text-caption font-normal text-neutral-500">Optional</span>
             )}
           </p>
           {overrideNote ?? spec.note ? (
-            <p className="measure mt-0.5 text-[0.8125rem] leading-5 text-steel-600">
+            <p className="measure mt-0.5 text-[0.8125rem] leading-5 text-neutral-600">
               {overrideNote ?? spec.note}
             </p>
           ) : null}
@@ -178,9 +178,9 @@ export const DocumentTile = ({
         {entry.phase === "ready" ? (
           <span
             aria-hidden="true"
-            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-teal-50"
+            className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-navy-50"
           >
-            <Check className="h-3.5 w-3.5 text-teal-400" strokeWidth={3} />
+            <Check className="h-3.5 w-3.5 text-navy-500" strokeWidth={3} />
           </span>
         ) : null}
       </div>
@@ -191,12 +191,12 @@ export const DocumentTile = ({
           {entry.sources.map((source, index) => (
             <li
               key={source.id}
-              className="flex items-center gap-2 rounded-sm bg-mist-50/70 py-1 pl-2 pr-1"
+              className="flex items-center gap-2 rounded-sm bg-neutral-50/70 py-1 pl-2 pr-1"
             >
-              <span className="w-12 shrink-0 font-mono text-caption text-steel-500">
+              <span className="w-12 shrink-0 text-caption text-neutral-500">
                 {spec.slotLabels?.[index] ?? `${index + 1}`}
               </span>
-              <span className="min-w-0 flex-1 truncate text-[0.8125rem] text-ink-900">
+              <span className="min-w-0 flex-1 truncate text-[0.8125rem] text-neutral-900">
                 {source.name}
               </span>
               {/* Buttons rather than a drag handle: HTML5 drag does not work
@@ -205,7 +205,7 @@ export const DocumentTile = ({
                 type="button"
                 onClick={() => onMoveSource(source.id, -1)}
                 disabled={index === 0 || busy}
-                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-steel-500 hover:bg-white disabled:text-steel-200 disabled:hover:bg-transparent"
+                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-neutral-500 hover:bg-white disabled:text-neutral-200 disabled:hover:bg-transparent"
                 aria-label={`Move ${source.name} earlier`}
               >
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -214,7 +214,7 @@ export const DocumentTile = ({
                 type="button"
                 onClick={() => onMoveSource(source.id, 1)}
                 disabled={index === entry.sources.length - 1 || busy}
-                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-steel-500 hover:bg-white disabled:text-steel-200 disabled:hover:bg-transparent"
+                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-neutral-500 hover:bg-white disabled:text-neutral-200 disabled:hover:bg-transparent"
                 aria-label={`Move ${source.name} later`}
               >
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -223,7 +223,7 @@ export const DocumentTile = ({
                 type="button"
                 onClick={() => onRemoveSource(source.id)}
                 disabled={busy}
-                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-steel-500 hover:bg-ember-50 hover:text-ember-500 disabled:text-steel-200"
+                className="press flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-neutral-500 hover:bg-error-surface hover:text-error-text disabled:text-neutral-200"
                 aria-label={`Remove ${source.name}`}
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -239,20 +239,20 @@ export const DocumentTile = ({
 
         {entry.phase === "ready" && entry.output ? (
           <div className="flex items-start gap-2">
-            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
             <div className="min-w-0">
               {/* Honest about its working: the "was" line is what stops people
                   emailing HR to ask whether anything actually happened */}
-              <p className="break-all font-mono text-caption text-ink-900">
+              <p className="break-all text-caption text-neutral-900">
                 {entry.output.filename}
               </p>
-              <p className="mt-0.5 font-mono text-caption tabular-nums text-steel-600">
+              <p className="mt-0.5 text-caption tabular-nums text-neutral-600">
                 {sizeSummary(entry.output)} · ready to send
               </p>
               {/* Read back off the disk from a previous sitting. Worth saying,
                   because the pages cannot be reordered without adding it again */}
               {entry.restored ? (
-                <p className="mt-0.5 text-caption text-steel-500">
+                <p className="mt-0.5 text-caption text-neutral-500">
                   Kept from last time. Add it again if you want to change it.
                 </p>
               ) : null}
@@ -265,14 +265,14 @@ export const DocumentTile = ({
         ) : null}
 
         {entry.phase === "rejected" && entry.error?.code !== "still-too-large" ? (
-          <p role="alert" className="flex gap-2 text-[0.8125rem] leading-5 text-ink-900">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
+          <p role="alert" className="flex gap-2 text-[0.8125rem] leading-5 text-neutral-900">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-error-text" aria-hidden="true" />
             <span>{entry.error?.message}</span>
           </p>
         ) : null}
 
         {entry.advisories.map((advisory) => (
-          <p key={advisory.code} className="text-[0.8125rem] leading-5 text-steel-600">
+          <p key={advisory.code} className="text-[0.8125rem] leading-5 text-neutral-600">
             {advisory.message}
           </p>
         ))}
@@ -308,7 +308,7 @@ export const DocumentTile = ({
             variant="ghost"
             size="sm"
             onClick={() => inputRef.current?.click()}
-            className="text-teal-700"
+            className="text-navy-500"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add another
@@ -321,7 +321,7 @@ export const DocumentTile = ({
             variant="ghost"
             size="sm"
             onClick={() => inputRef.current?.click()}
-            className="text-teal-700"
+            className="text-navy-500"
           >
             Replace
           </Button>
@@ -340,7 +340,7 @@ export const DocumentTile = ({
             variant="ghost"
             size="sm"
             onClick={onClear}
-            className="text-steel-600"
+            className="text-neutral-600"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Remove
@@ -351,7 +351,7 @@ export const DocumentTile = ({
           <button
             type="button"
             onClick={() => setShowNote(true)}
-            className="press tap-44 ml-auto inline-flex min-h-9 items-center text-caption font-medium text-teal-700 hover:underline"
+            className="press tap-44 ml-auto inline-flex min-h-9 items-center text-caption font-medium text-navy-500 hover:underline"
           >
             {copy.addNote}
           </button>

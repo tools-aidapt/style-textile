@@ -160,7 +160,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
       <Panel>
         <Eyebrow>{copy.define.sectionTitle}</Eyebrow>
         <SectionHeading className="mt-2">{copy.define.title}</SectionHeading>
-        <p className="measure mt-2 text-body-sm text-steel-600">{copy.define.sectionIntro}</p>
+        <p className="measure mt-2 text-body-sm text-neutral-600">{copy.define.sectionIntro}</p>
 
         <ol className="mt-6 space-y-4">
           {rows.map((row, index) => {
@@ -170,10 +170,10 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
             return (
               <li
                 key={row.id}
-                className="rounded-lg border border-mist-200 bg-white p-4 sm:p-5"
+                className="rounded-lg border border-neutral-200 bg-white p-4 sm:p-5"
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <p className="text-body-sm font-semibold text-ink-900">
+                  <p className="text-body-sm font-semibold text-neutral-900">
                     {copy.define.rowHeading(index + 1)}
                   </p>
                   {/*
@@ -186,7 +186,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
                       type="button"
                       onClick={() => removeRow(row)}
                       aria-label={copy.define.removeRowLabel(index + 1)}
-                      className="press tap-44 inline-flex items-center gap-1.5 rounded-sm text-caption font-medium text-steel-600 hover:text-ember-500"
+                      className="press tap-44 inline-flex items-center gap-1.5 rounded-sm text-caption font-medium text-neutral-600 hover:text-error-text"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       {copy.define.removeRow}
@@ -224,7 +224,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
                         // Only in the last stretch, where it is a warning
                         // rather than an instruction to write to length
                         kpiLength > MAX_KPI_LENGTH - 25 ? (
-                          <span className="font-mono text-caption tabular-nums text-steel-500">
+                          <span className="text-caption tabular-nums text-neutral-500">
                             {MAX_KPI_LENGTH - kpiLength} left
                           </span>
                         ) : null
@@ -340,7 +340,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
             {copy.define.addRow}
           </Button>
           {rows.length >= MAX_KPIS ? (
-            <p className="text-caption text-steel-600">{copy.define.atMax}</p>
+            <p className="text-caption text-neutral-600">{copy.define.atMax}</p>
           ) : null}
         </div>
       </Panel>
@@ -358,8 +358,8 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
           <Eyebrow>{copy.define.weightHeading}</Eyebrow>
           <p
             className={cn(
-              "font-mono text-h5 font-semibold tabular-nums",
-              ready ? "text-teal-700" : "text-ink-900",
+              "text-h5 font-semibold tabular-nums",
+              ready ? "text-navy-500" : "text-neutral-900",
             )}
             aria-live="polite"
           >
@@ -367,18 +367,18 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
           </p>
         </div>
 
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-mist-100">
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-100">
           <div
             className={cn(
               "h-full rounded-full transition-[width] duration-normal",
-              delta > 0 ? "bg-ember-500" : ready ? "bg-teal-400" : "bg-steel-300",
+              delta > 0 ? "bg-error" : ready ? "bg-navy-500" : "bg-neutral-300",
             )}
             style={{ width: `${Math.min(Math.abs(total), WEIGHT_TOTAL)}%` }}
             aria-hidden="true"
           />
         </div>
 
-        <p className="mt-2 text-body-sm text-steel-700">
+        <p className="mt-2 text-body-sm text-neutral-700">
           {ready
             ? copy.define.weightExact
             : delta < 0
@@ -392,22 +392,22 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
             screen reader user has no other way to notice */}
         <div aria-live="polite">
           {attempted && missing.length ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">
+                <p className="text-body-sm font-semibold text-neutral-900">
                   {copy.incompleteHeading(missing.length)}
                 </p>
-                <p className="mt-1 text-[0.8125rem] leading-5 text-steel-700">
+                <p className="mt-1 text-[0.8125rem] leading-5 text-neutral-700">
                   {copy.incompleteBody}
                 </p>
                 <button
                   type="button"
                   onClick={() => focusKey(missing[0])}
-                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-teal-700 underline underline-offset-4"
+                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-navy-500 underline underline-offset-4"
                 >
                   {copy.incompleteJump}
                 </button>
@@ -416,10 +416,10 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
           ) : null}
 
           {looseIssues.length ? (
-            <div className="mb-5 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <ul className="space-y-1.5">
                 {looseIssues.map((issue, index) => (
-                  <li key={index} className="text-body-sm text-ink-900">
+                  <li key={index} className="text-body-sm text-neutral-900">
                     {issue.message}
                   </li>
                 ))}
@@ -428,14 +428,14 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
           ) : null}
 
           {state.status === "failed" ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">{copy.failedHeading}</p>
-                <p className="measure mt-1 text-[0.8125rem] leading-5 text-steel-700">
+                <p className="text-body-sm font-semibold text-neutral-900">{copy.failedHeading}</p>
+                <p className="measure mt-1 text-[0.8125rem] leading-5 text-neutral-700">
                   {state.message}
                 </p>
               </div>
@@ -444,7 +444,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-caption tabular-nums text-steel-600">
+          <p className="text-caption tabular-nums text-neutral-600">
             {rows.length} KPIs · {copy.define.weightTotal(total)}
           </p>
           {/*
@@ -459,7 +459,7 @@ export const DefineForm = ({ token, context }: { token: string; context: KpiCont
           </Button>
         </div>
 
-        <p className="mt-3 text-caption text-steel-500">
+        <p className="mt-3 text-caption text-neutral-500">
           {ready ? copy.requiredNote : copy.define.submitBlocked}
         </p>
       </Panel>

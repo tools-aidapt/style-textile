@@ -58,21 +58,21 @@ const CandidateReviewPage = () => {
       mainClassName="pb-20"
     >
       <div className="mx-auto w-full max-w-form">
-        {/* The one landmark gradient: cropped, Water-led, grain-welded and
+        {/* The one landmark tile: flat navy 50 with a navy top bar, and
             deliberately shallow — every row it takes is a row of the form
             pushed below the fold on a 360px screen. */}
-        <section className="surface-flow-light has-grain mt-5 overflow-hidden rounded-lg border border-frost-200 [--grain-strength:0.5]">
-          <div className="relative z-raised px-5 py-4 sm:px-6 sm:py-5">
-            <p className="text-overline font-semibold uppercase text-steel-600">
+        <section className="surface-flow-light mt-5 overflow-hidden rounded-lg border border-neutral-100">
+          <div className="px-5 py-4 sm:px-6 sm:py-5">
+            <p className="text-overline font-semibold uppercase text-red-600">
               {copy.pageEyebrow}
             </p>
-            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-ink-900">
+            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-neutral-900">
               {CANDIDATE_REVIEW.title}
             </h1>
             {/* The intro is only true once we know the form will open. On a
                 dead end it would promise three minutes and then refuse. */}
             {context && !context.alreadySubmitted ? (
-              <p className="measure mt-1.5 text-caption text-steel-700">
+              <p className="measure mt-1.5 text-caption text-neutral-700">
                 {CANDIDATE_REVIEW.intro}
               </p>
             ) : null}

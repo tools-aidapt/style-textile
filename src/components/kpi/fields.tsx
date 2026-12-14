@@ -13,8 +13,8 @@ import { RATING_ANCHORS, RATINGS, controlDomId, datalistId } from "@/kpi/schema"
  *
  * - Label above, help BELOW the control, so every control in a row starts
  *   level whatever the help says.
- * - An error is never colour alone — an Ember message under the field, a 2px
- *   Ember keyline down the control, plus `aria-invalid` and `aria-describedby`.
+ * - An error is never colour alone — an error message under the field, a 2px
+ *   error keyline down the control, plus `aria-invalid` and `aria-describedby`.
  * - 44px targets, and one column on a phone.
  *
  * A control is addressed by `k-<row>-<name>`, because a row is identified by
@@ -27,9 +27,9 @@ const describedBy = (id: string, hasHelp: boolean, hasError: boolean) =>
   [hasHelp ? `${id}-help` : null, hasError ? `${id}-error` : null].filter(Boolean).join(" ") ||
   undefined;
 
-/** The 2px Ember keyline that marks an errored control. */
+/** The 2px error keyline that marks an errored control. */
 const errorKeyline = (error?: string) =>
-  error ? "border-l-2 border-l-ember-300 pl-[calc(0.75rem-1px)]" : undefined;
+  error ? "border-l-2 border-l-error pl-[calc(0.75rem-1px)]" : undefined;
 
 export const FieldShell = ({
   id,
@@ -66,11 +66,11 @@ export const FieldShell = ({
         <LabelTag
           id={`${id}-label`}
           {...(as === "label" ? { htmlFor: id } : {})}
-          className="text-caption font-medium text-ink-900"
+          className="text-caption font-medium text-neutral-900"
         >
           {label}
           {required ? (
-            <span className="ml-1 text-ember-500" aria-hidden="true">
+            <span className="ml-1 text-error-text" aria-hidden="true">
               *
             </span>
           ) : null}
@@ -81,13 +81,13 @@ export const FieldShell = ({
       {children}
 
       {help ? (
-        <p id={`${id}-help`} className="measure text-[0.75rem] leading-4 text-steel-600">
+        <p id={`${id}-help`} className="measure text-[0.75rem] leading-4 text-neutral-600">
           {help}
         </p>
       ) : null}
 
       {error ? (
-        <p id={`${id}-error`} className="text-[0.75rem] font-medium leading-4 text-ember-500">
+        <p id={`${id}-error`} className="text-[0.75rem] font-medium leading-4 text-error-text">
           {error}
         </p>
       ) : null}
@@ -231,11 +231,11 @@ export const NumberField = ({
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, !!help, !!error)}
-          className={cn("font-mono tabular-nums", unit && "pr-16", errorKeyline(error))}
+          className={cn("tabular-nums", unit && "pr-16", errorKeyline(error))}
         />
         {unit ? (
           <span
-            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-caption text-steel-600"
+            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-caption text-neutral-600"
             // The unit is part of the label's meaning, and the label already
             // carries it; announced here as well it is the same word twice
             aria-hidden="true"
@@ -348,11 +348,11 @@ export const ChoiceField = ({
                 key={option}
                 className={cn(
                   "press tap-44 flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md border bg-white p-3 text-body-sm",
-                  "focus-within:ring-[3px] focus-within:ring-teal-200",
+                  "focus-within:ring-[3px] focus-within:ring-navy-200",
                   checked
-                    ? "border-teal-400 bg-teal-50/50"
-                    : "border-mist-200 hover:border-mist-300",
-                  error && "border-l-2 border-l-ember-300",
+                    ? "border-navy-500 bg-navy-50/50"
+                    : "border-neutral-200 hover:border-neutral-300",
+                  error && "border-l-2 border-l-error",
                 )}
               >
                 <input
@@ -367,12 +367,12 @@ export const ChoiceField = ({
                   aria-hidden="true"
                   className={cn(
                     "flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-circle border transition-colors duration-fast",
-                    checked ? "border-teal-400 bg-teal-400" : "border-mist-300 bg-white",
+                    checked ? "border-navy-500 bg-navy-500" : "border-neutral-300 bg-white",
                   )}
                 >
-                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-ink-900" /> : null}
+                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-white" /> : null}
                 </span>
-                <span className="text-ink-900">{option}</span>
+                <span className="text-neutral-900">{option}</span>
               </label>
             );
           })}
@@ -421,7 +421,7 @@ export const RatingField = ({
       aria-describedby={describedBy(id, !!help, !!error)}
     >
       <FieldShell id={id} label={label} help={help} error={error} required as="group">
-        <div className={cn("max-w-xs", error && "border-l-2 border-l-ember-300 pl-3")}>
+        <div className={cn("max-w-xs", error && "border-l-2 border-l-error pl-3")}>
           <div className="flex gap-1.5">
             {RATINGS.map((rating) => {
               const checked = value === String(rating);
@@ -430,11 +430,11 @@ export const RatingField = ({
                   key={rating}
                   className={cn(
                     "press tap-44 flex h-11 flex-1 cursor-pointer items-center justify-center rounded-md border bg-white",
-                    "font-mono text-body-sm tabular-nums transition-colors duration-fast",
-                    "focus-within:ring-[3px] focus-within:ring-teal-200",
+                    "text-body-sm tabular-nums transition-colors duration-fast",
+                    "focus-within:ring-[3px] focus-within:ring-navy-200",
                     checked
-                      ? "border-teal-400 bg-teal-400 font-semibold text-ink-900"
-                      : "border-mist-200 text-steel-700 hover:border-mist-300",
+                      ? "border-navy-500 bg-navy-500 font-semibold text-white"
+                      : "border-neutral-200 text-neutral-700 hover:border-neutral-300",
                   )}
                 >
                   <input
@@ -453,7 +453,7 @@ export const RatingField = ({
           </div>
 
           <p
-            className="mt-1.5 text-caption text-steel-600"
+            className="mt-1.5 text-caption text-neutral-600"
             // Already in the chosen radio's accessible name
             aria-hidden="true"
           >
@@ -484,8 +484,8 @@ export const PrefilledFact = ({
   if (!value) return null;
   return (
     <div className="min-w-0">
-      <dt className="text-caption text-steel-600">{label}</dt>
-      <dd className="mt-0.5 break-words text-body-sm font-medium text-ink-900">{value}</dd>
+      <dt className="text-caption text-neutral-600">{label}</dt>
+      <dd className="mt-0.5 break-words text-body-sm font-medium text-neutral-900">{value}</dd>
     </div>
   );
 };

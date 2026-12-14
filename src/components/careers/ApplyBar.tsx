@@ -75,8 +75,8 @@ export const ApplyBar = ({
         <p className="hidden min-w-0 truncate text-body-sm font-medium text-[color:var(--text-vibrant)] sm:block">
           {roleName}
         </p>
-        <span className="hidden h-5 w-px shrink-0 bg-mist-200 sm:block" aria-hidden="true" />
-        <Button asChild className="group shrink-0 rounded-pill">
+        <span className="hidden h-5 w-px shrink-0 bg-neutral-200 sm:block" aria-hidden="true" />
+        <Button asChild variant="cta" className="group shrink-0 rounded-pill">
           <Link to={to}>
             Apply now
             <ArrowRight

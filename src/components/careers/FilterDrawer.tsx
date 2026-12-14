@@ -44,7 +44,7 @@ const Group = ({
   onChange: (value: string) => void;
 }) => (
   <fieldset>
-    <legend className="text-overline font-semibold uppercase tracking-wider text-steel-600">
+    <legend className="text-overline font-semibold uppercase text-neutral-600">
       {title}
     </legend>
     <div className="mt-2 -mx-2">
@@ -58,12 +58,12 @@ const Group = ({
             aria-pressed={selected}
             className={cn(
               "press flex min-h-11 w-full items-center justify-between gap-3 rounded-md px-2 text-left text-body",
-              selected ? "font-medium text-ink-900" : "text-steel-700",
+              selected ? "font-medium text-neutral-900" : "text-neutral-700",
             )}
           >
             <span className="min-w-0 truncate">{option === ALL ? allLabel : option}</span>
             {selected ? (
-              <Check className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+              <Check className="h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
             ) : null}
           </button>
         );
@@ -94,11 +94,13 @@ export const FilterDrawer = ({
 }) => (
   <Drawer>
     <DrawerTrigger asChild>
-      <Button variant="secondary" className="shrink-0">
+      <Button variant="secondary" className="shrink-0 px-3 sm:px-5" aria-label="Filters">
         <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-        Filters
+        {/* The label drops on the narrowest phones so the search field keeps
+            room for its own hint. The aria-label above still names the button. */}
+        <span className="hidden min-[400px]:inline">Filters</span>
         {activeCount > 0 ? (
-          <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-teal-400 px-1.5 font-mono text-caption font-medium tabular-nums text-ink-900">
+          <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-navy-500 px-1.5 text-caption font-medium tabular-nums text-white">
             {activeCount}
           </span>
         ) : null}
@@ -107,10 +109,10 @@ export const FilterDrawer = ({
 
     <DrawerContent className="max-h-[85vh]">
       <div className="overflow-y-auto px-6 pb-2 pt-4">
-        <DrawerTitle className="text-h5 font-bold tracking-snug text-ink-900">
+        <DrawerTitle className="text-h5 font-bold tracking-snug text-neutral-900">
           Filter roles
         </DrawerTitle>
-        <DrawerDescription className="mt-1 text-body-sm text-steel-600">
+        <DrawerDescription className="mt-1 text-body-sm text-neutral-600">
           Narrow the board by department or position type.
         </DrawerDescription>
 
@@ -139,7 +141,7 @@ export const FilterDrawer = ({
       {/* The action bar is the one opaque layer in here: a material over a
           material loses its edge, and this has to stay legible while the
           options scroll beneath it. */}
-      <div className="flex items-center gap-3 border-t border-mist-100 bg-white p-4">
+      <div className="flex items-center gap-3 border-t border-neutral-100 bg-white p-4">
         <Button
           type="button"
           variant="ghost"

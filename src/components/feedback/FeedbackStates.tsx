@@ -23,8 +23,8 @@ const Shell = ({
   <div
     className={
       tone === "sweep"
-        ? "surface-sweep-light overflow-hidden rounded-lg border border-frost-200"
-        : "overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm"
+        ? "surface-sweep-light overflow-hidden rounded-lg border border-neutral-100"
+        : "overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
     }
   >
     <div className="relative z-raised p-6 sm:p-8">{children}</div>
@@ -33,18 +33,18 @@ const Shell = ({
 
 export const FeedbackLoading = () => (
   <div className="space-y-4" aria-busy="true" aria-label="Loading the feedback form">
-    <div className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-      <div className="h-4 w-40 rounded-sm bg-mist-100" />
-      <div className="mt-3 h-4 w-56 rounded-sm bg-mist-50" />
+    <div className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="h-4 w-40 rounded-sm bg-neutral-100" />
+      <div className="mt-3 h-4 w-56 rounded-sm bg-neutral-50" />
     </div>
     {[0, 1].map((section) => (
-      <div key={section} className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-        <div className="h-4 w-44 rounded-sm bg-mist-100" />
+      <div key={section} className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="h-4 w-44 rounded-sm bg-neutral-100" />
         <div className="mt-6 space-y-5">
           {[0, 1, 2].map((row) => (
             <div key={row}>
-              <div className="h-3.5 w-3/4 rounded-sm bg-mist-50" />
-              <div className="mt-2.5 h-8 w-48 rounded-md bg-mist-50" />
+              <div className="h-3.5 w-3/4 rounded-sm bg-neutral-50" />
+              <div className="mt-2.5 h-8 w-48 rounded-md bg-neutral-50" />
             </div>
           ))}
         </div>
@@ -128,11 +128,11 @@ export const FeedbackDeadEnd = ({
 
   return (
     <Shell>
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-mist-50">
-        <Icon className="h-6 w-6 text-steel-600" aria-hidden="true" />
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-50">
+        <Icon className="h-6 w-6 text-neutral-600" aria-hidden="true" />
       </div>
-      <h1 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">{shown.heading}</h1>
-      <p className="measure mt-3 text-body text-steel-600">{body}</p>
+      <h1 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">{shown.heading}</h1>
+      <p className="measure mt-3 text-body text-neutral-600">{body}</p>
       {shown.retry ? (
         <div className="mt-8">
           <Button type="button" variant="secondary" onClick={onRetry}>
@@ -159,11 +159,11 @@ export const FeedbackAlreadySubmitted = ({
   voice?: FeedbackVoice;
 }) => (
   <Shell tone="sweep">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-      <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+      <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
     </div>
-    <h1 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">{copy.alreadyHeading}</h1>
-    <p className="measure mt-3 text-body text-steel-700">{voice.alreadyBody}</p>
+    <h1 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">{copy.alreadyHeading}</h1>
+    <p className="measure mt-3 text-body text-neutral-700">{voice.alreadyBody}</p>
   </Shell>
 );
 
@@ -183,15 +183,15 @@ export const FeedbackSubmitted = ({
   voice?: FeedbackVoice;
 }) => (
   <Shell tone="sweep">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-      <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+      <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
     </div>
-    <h1 className="mt-6 text-h3 font-bold tracking-snug text-ink-900" role="status">
+    <h1 className="mt-6 text-h3 font-bold tracking-snug text-neutral-900" role="status">
       {copy.successHeading}
     </h1>
-    <p className="measure mt-3 text-body text-steel-700">{voice.successBody}</p>
+    <p className="measure mt-3 text-body text-neutral-700">{voice.successBody}</p>
     {rating !== null ? (
-      <p className="measure mt-2 text-body text-steel-700">{voice.successRating(rating)}</p>
+      <p className="measure mt-2 text-body text-neutral-700">{voice.successRating(rating)}</p>
     ) : null}
   </Shell>
 );

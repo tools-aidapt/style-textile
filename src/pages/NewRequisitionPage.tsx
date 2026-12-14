@@ -47,16 +47,16 @@ const NewRequisitionPage = () => {
           step's own fields still sit on the measure the three-column grid was
           designed for. */}
       <div className="flex min-h-0 flex-1 flex-col">
-        {/* The one landmark gradient on the page: cropped, Water-led,
-            grain-welded. Deliberately shallow and fixed in place — it is a
+        {/* The one landmark tile on the page: flat navy 50 with a navy
+            top bar. Deliberately shallow and fixed in place — it is a
             signpost above the wizard, not something that eats into the
             section's own room to breathe. */}
-        <section className="surface-flow-light has-grain mt-4 shrink-0 overflow-hidden rounded-lg border border-frost-200 [--grain-strength:0.5]">
-          <div className="relative z-raised flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-6">
-            <h1 className="text-h6 font-extrabold tracking-tight text-ink-900 sm:text-h5">
+        <section className="surface-flow-light mt-4 shrink-0 overflow-hidden rounded-lg border border-neutral-100">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-6">
+            <h1 className="text-h6 font-extrabold tracking-tight text-neutral-900 sm:text-h5">
               Raise a new job requisition
             </h1>
-            <p className="text-caption text-steel-700">
+            <p className="text-caption text-neutral-700">
               Kenafric Group · Recruitment — a step at a time, saved as you go
             </p>
           </div>

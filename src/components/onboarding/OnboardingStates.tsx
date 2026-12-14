@@ -18,8 +18,8 @@ const Shell = ({
   <div
     className={
       tone === "sweep"
-        ? "surface-sweep-light overflow-hidden rounded-lg border border-frost-200"
-        : "overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm"
+        ? "surface-sweep-light overflow-hidden rounded-lg border border-neutral-100"
+        : "overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
     }
   >
     <div className="relative z-10 p-6 sm:p-8">{children}</div>
@@ -28,16 +28,16 @@ const Shell = ({
 
 export const OnboardingLoading = () => (
   <div className="space-y-4" aria-busy="true" aria-label="Loading your onboarding form">
-    <div className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-      <div className="h-5 w-48 rounded-sm bg-mist-100" />
-      <div className="mt-3 h-4 w-64 rounded-sm bg-mist-50" />
+    <div className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="h-5 w-48 rounded-sm bg-neutral-100" />
+      <div className="mt-3 h-4 w-64 rounded-sm bg-neutral-50" />
     </div>
     {[0, 1].map((index) => (
-      <div key={index} className="rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-        <div className="h-4 w-32 rounded-sm bg-mist-100" />
+      <div key={index} className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="h-4 w-32 rounded-sm bg-neutral-100" />
         <div className="mt-5 space-y-3">
-          <div className="h-11 rounded-md bg-mist-50" />
-          <div className="h-11 rounded-md bg-mist-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
         </div>
       </div>
     ))}
@@ -74,15 +74,15 @@ export const OnboardingDeadEnd = ({
 
   return (
     <Shell>
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-mist-50">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-50">
         {fault === "unknown" ? (
-          <Clock className="h-6 w-6 text-steel-600" aria-hidden="true" />
+          <Clock className="h-6 w-6 text-neutral-600" aria-hidden="true" />
         ) : (
-          <AlertTriangle className="h-6 w-6 text-steel-600" aria-hidden="true" />
+          <AlertTriangle className="h-6 w-6 text-neutral-600" aria-hidden="true" />
         )}
       </div>
-      <h1 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">{shown.heading}</h1>
-      <p className="measure mt-3 text-body text-steel-600">{shown.body}</p>
+      <h1 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">{shown.heading}</h1>
+      <p className="measure mt-3 text-body text-neutral-600">{shown.body}</p>
       {shown.retry ? (
         <div className="mt-8">
           <Button type="button" variant="secondary" onClick={onRetry}>
@@ -116,31 +116,31 @@ export const OnboardingSubmitted = ({
 
   return (
     <Shell tone="sweep">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-        <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+        <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
       </div>
-      <h1 className="mt-6 text-h3 font-bold tracking-snug text-ink-900" role="status">
+      <h1 className="mt-6 text-h3 font-bold tracking-snug text-neutral-900" role="status">
         {copy.successHeading}
       </h1>
-      <p className="measure mt-3 text-body text-steel-700">{copy.successBody(personalEmail)}</p>
-      <p className="measure mt-2 text-body text-steel-700">
+      <p className="measure mt-3 text-body text-neutral-700">{copy.successBody(personalEmail)}</p>
+      <p className="measure mt-2 text-body text-neutral-700">
         {joining ? copy.successStart(joining) : copy.successStartUnknown}
       </p>
 
       <div className="mt-8">
-        <p className="text-overline font-semibold uppercase text-steel-600">
+        <p className="text-overline font-semibold uppercase text-red-600">
           {copy.successReceived}
         </p>
-        <ul className="mt-2 divide-y divide-mist-100">
+        <ul className="mt-2 divide-y divide-neutral-100">
           {documents.map((document) => (
             <li
               key={document.documentKey}
               className="flex items-baseline justify-between gap-4 py-2"
             >
-              <span className="min-w-0 text-body-sm text-ink-900">
+              <span className="min-w-0 text-body-sm text-neutral-900">
                 {documentSpec(document.documentKey).label}
               </span>
-              <span className="shrink-0 font-mono text-caption tabular-nums text-steel-600">
+              <span className="shrink-0 text-caption tabular-nums text-neutral-600">
                 {formatSize(document.bytes)}
               </span>
             </li>

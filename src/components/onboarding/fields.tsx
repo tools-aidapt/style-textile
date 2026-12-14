@@ -13,7 +13,7 @@ import { DIAL_CODES, dialFor } from "@/onboarding/dialCodes";
  * Same rules as the requisition form's: labels and help come from the field
  * spec rather than the call site, help sits BELOW the control so every control
  * in a row starts at the same height, and an error is never colour alone — an
- * Ember message under the field, a 2px Ember keyline down the control, plus
+ * error message under the field, a 2px error keyline down the control, plus
  * `aria-invalid` and `aria-describedby` on the input.
  *
  * Unlike that form, this one is one column. It is filled on a phone, held in
@@ -25,9 +25,9 @@ const describedBy = (key: FieldKey, hasHelp: boolean, hasError: boolean) =>
     .filter(Boolean)
     .join(" ") || undefined;
 
-/** The 2px Ember keyline that marks an errored control. */
+/** The 2px error keyline that marks an errored control. */
 const errorKeyline = (error?: string) =>
-  error ? "border-l-2 border-l-ember-300 pl-[calc(0.75rem-1px)]" : undefined;
+  error ? "border-l-2 border-l-error pl-[calc(0.75rem-1px)]" : undefined;
 
 export const FieldShell = ({
   fieldKey,
@@ -63,18 +63,18 @@ export const FieldShell = ({
       <LabelTag
         id={`${id}-label`}
         {...(as === "label" ? { htmlFor: labelFor ?? id } : {})}
-        className="flex items-baseline gap-2 text-body-sm font-medium text-ink-900"
+        className="flex items-baseline gap-2 text-body-sm font-medium text-neutral-900"
       >
         <span>
           {spec.label}
           {spec.required ? (
-            <span className="ml-1 text-ember-500" aria-hidden="true">
+            <span className="ml-1 text-error-text" aria-hidden="true">
               *
             </span>
           ) : null}
         </span>
         {spec.ref ? (
-          <span className="font-mono text-caption font-normal text-steel-500" aria-hidden="true">
+          <span className="text-caption font-normal text-neutral-500" aria-hidden="true">
             {spec.ref}
           </span>
         ) : null}
@@ -83,7 +83,7 @@ export const FieldShell = ({
       {children}
 
       {spec.help ? (
-        <p id={`${id}-help`} className="measure text-[0.8125rem] leading-5 text-steel-600">
+        <p id={`${id}-help`} className="measure text-[0.8125rem] leading-5 text-neutral-600">
           {spec.help}
         </p>
       ) : null}
@@ -91,7 +91,7 @@ export const FieldShell = ({
       {error ? (
         <p
           id={`${id}-error`}
-          className="text-[0.8125rem] font-medium leading-5 text-ember-500"
+          className="text-[0.8125rem] font-medium leading-5 text-error-text"
         >
           {error}
         </p>
@@ -163,7 +163,7 @@ export const TextField = ({
           <button
             type="button"
             onClick={() => setRevealed((current) => !current)}
-            className="press tap-44 absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-steel-500 hover:bg-mist-50 hover:text-ink-900"
+            className="press tap-44 absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900"
             aria-label={revealed ? "Hide the account number" : "Show the account number"}
           >
             {revealed ? (
@@ -259,8 +259,8 @@ export const RadioField = ({
                 key={option}
                 className={cn(
                   "press tap-44 flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md border bg-white p-3 text-body-sm",
-                  checked ? "border-teal-400 bg-teal-50/50" : "border-mist-200 hover:border-mist-300",
-                  error && "border-l-2 border-l-ember-300",
+                  checked ? "border-navy-500 bg-navy-50/50" : "border-neutral-200 hover:border-neutral-300",
+                  error && "border-l-2 border-l-error",
                 )}
               >
                 <input
@@ -276,12 +276,12 @@ export const RadioField = ({
                   aria-hidden="true"
                   className={cn(
                     "flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-circle border transition-colors duration-fast",
-                    checked ? "border-teal-400 bg-teal-400" : "border-mist-300 bg-white",
+                    checked ? "border-navy-500 bg-navy-500" : "border-neutral-300 bg-white",
                   )}
                 >
-                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-ink-900" /> : null}
+                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-white" /> : null}
                 </span>
-                <span className="text-ink-900">{option}</span>
+                <span className="text-neutral-900">{option}</span>
               </label>
             );
           })}
@@ -312,7 +312,7 @@ export const NoteField = ({
   max: number;
 }) => (
   <div className="space-y-1.5">
-    <Label htmlFor={id} className="text-caption font-medium text-ink-900">
+    <Label htmlFor={id} className="text-caption font-medium text-neutral-900">
       {label}
     </Label>
     <Textarea
@@ -324,7 +324,7 @@ export const NoteField = ({
       onChange={(event) => onChange(event.target.value)}
       className="text-body-sm"
     />
-    <p className="text-right font-mono text-caption tabular-nums text-steel-500">
+    <p className="text-right text-caption tabular-nums text-neutral-500">
       {value.length}/{max}
     </p>
   </div>
@@ -379,9 +379,9 @@ export const PhoneField = ({
             onChange={(event) => onCountryChange(event.target.value)}
             aria-label="Country code"
             className={cn(
-              "h-11 w-[6.5rem] appearance-none rounded-md border border-mist-200 bg-white pl-3 pr-7 text-body-sm text-ink-900",
-              "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-teal-200",
-              error && "border-l-2 border-l-ember-300",
+              "h-12 w-[6.5rem] appearance-none rounded-md border border-input bg-white pl-3 pr-7 text-body-sm text-neutral-900",
+              "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-navy-200",
+              error && "border-l-2 border-l-error",
             )}
           >
             {DIAL_CODES.map((option) => (
@@ -393,7 +393,7 @@ export const PhoneField = ({
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-500"
+            className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
             aria-hidden="true"
           />
         </div>
@@ -416,7 +416,7 @@ export const PhoneField = ({
       {/* What will actually be stored, so a wrong country is visible before
           submit rather than after a payslip goes to the wrong number */}
       {dial && value.trim() ? (
-        <p className="font-mono text-caption tabular-nums text-steel-500">
+        <p className="text-caption tabular-nums text-neutral-500">
           Saved as {dial}
           {value.replace(/[^\d]/g, "").replace(/^0+/, "")}
         </p>

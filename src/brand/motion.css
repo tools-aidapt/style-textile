@@ -1,5 +1,5 @@
 /* ============================================================
-   Aidapt — Motion
+   Kenafric — Motion
    ------------------------------------------------------------
    "Motion has meaning — it carries the eye forward, never
    decorates." Movement follows the chevron: left → right.
@@ -13,8 +13,7 @@
      ~0.8 = slight bounce, only after a gesture with momentum)
      and RESPONSE (seconds to reach target; not a duration).
    · Reduced motion = gentle crossfade, never dead silence.
-   JS engine: window.AidaptMotion (components/motion/Motion.jsx)
-   reads the --spring-* tokens below.
+   The --spring-* tokens below are the spring parameters.
    ============================================================ */
 
 :root {

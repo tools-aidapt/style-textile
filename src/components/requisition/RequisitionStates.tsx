@@ -16,8 +16,8 @@ const Shell = ({
   <div
     className={
       tone === "sweep"
-        ? "surface-sweep-light overflow-hidden rounded-lg border border-frost-200"
-        : "overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm"
+        ? "surface-sweep-light overflow-hidden rounded-lg border border-neutral-100"
+        : "overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
     }
   >
     <div className="relative z-10 p-6 sm:p-10">{children}</div>
@@ -30,18 +30,18 @@ const humanKey = (key: string): string =>
 
 export const RequisitionLoading = () => (
   <div className="space-y-4" aria-busy="true" aria-label="Loading the requisition form">
-    <div className="h-32 rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-      <div className="h-5 w-56 rounded-sm bg-mist-100" />
-      <div className="mt-3 h-4 w-80 rounded-sm bg-mist-50" />
+    <div className="h-32 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="h-5 w-56 rounded-sm bg-neutral-100" />
+      <div className="mt-3 h-4 w-80 rounded-sm bg-neutral-50" />
     </div>
     {[0, 1, 2].map((i) => (
-      <div key={i} className="h-56 rounded-lg border border-mist-200 bg-white p-6 shadow-sm">
-        <div className="h-4 w-40 rounded-sm bg-mist-100" />
+      <div key={i} className="h-56 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+        <div className="h-4 w-40 rounded-sm bg-neutral-100" />
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="h-11 rounded-md bg-mist-50" />
-          <div className="h-11 rounded-md bg-mist-50" />
-          <div className="h-11 rounded-md bg-mist-50" />
-          <div className="h-11 rounded-md bg-mist-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
+          <div className="h-11 rounded-md bg-neutral-50" />
         </div>
       </div>
     ))}
@@ -64,13 +64,13 @@ export const SchemaFaultNotice = ({
   onRetry: () => void;
 }) => (
   <Shell>
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ember-50">
-      <AlertTriangle className="h-6 w-6 text-ember-500" aria-hidden="true" />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-error-surface">
+      <AlertTriangle className="h-6 w-6 text-error-text" aria-hidden="true" />
     </div>
-    <h2 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">
+    <h2 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">
       The requisition form can't open yet
     </h2>
-    <p className="measure mt-3 text-body text-steel-600">
+    <p className="measure mt-3 text-body text-neutral-600">
       The ClickUp workspace is missing fields this form writes to. Submitting now would drop those
       answers silently, so the form stays closed until they exist. Send this list to whoever is
       building the Positions list.
@@ -78,11 +78,11 @@ export const SchemaFaultNotice = ({
 
     {fault.missing.length > 0 ? (
       <div className="mt-6">
-        <p className="text-overline font-semibold uppercase text-steel-600">Fields not found</p>
+        <p className="text-overline font-semibold uppercase text-red-600">Fields not found</p>
         <ul className="mt-2 space-y-1">
           {fault.missing.map((key) => (
-            <li key={key} className="text-body-sm text-ink-900">
-              <span className="font-mono text-caption text-steel-500">{key}</span> — {humanKey(key)}
+            <li key={key} className="text-body-sm text-neutral-900">
+              <span className="text-caption text-neutral-500">{key}</span> — {humanKey(key)}
             </li>
           ))}
         </ul>
@@ -91,11 +91,11 @@ export const SchemaFaultNotice = ({
 
     {fault.optionless.length > 0 ? (
       <div className="mt-6">
-        <p className="text-overline font-semibold uppercase text-steel-600">Fields with no options</p>
+        <p className="text-overline font-semibold uppercase text-red-600">Fields with no options</p>
         <ul className="mt-2 space-y-1">
           {fault.optionless.map((key) => (
-            <li key={key} className="text-body-sm text-ink-900">
-              <span className="font-mono text-caption text-steel-500">{key}</span> — {humanKey(key)}
+            <li key={key} className="text-body-sm text-neutral-900">
+              <span className="text-caption text-neutral-500">{key}</span> — {humanKey(key)}
             </li>
           ))}
         </ul>
@@ -120,13 +120,13 @@ export const SchemaUnavailable = ({
   onRetry: () => void;
 }) => (
   <Shell>
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-mist-50">
-      <AlertTriangle className="h-6 w-6 text-steel-600" aria-hidden="true" />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-50">
+      <AlertTriangle className="h-6 w-6 text-neutral-600" aria-hidden="true" />
     </div>
-    <h2 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">
+    <h2 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">
       {isUnconfigured ? "This form isn't connected yet" : "We can't reach the workspace"}
     </h2>
-    <p className="measure mt-3 text-body text-steel-600">
+    <p className="measure mt-3 text-body text-neutral-600">
       {isUnconfigured
         ? "VITE_REQUISITION_SCHEMA_URL is not set, so the form has no option lists to draw. That is a deployment fault rather than something you can fix from here."
         : "The service that serves the company, department and location lists didn't answer. Your draft is safe. Try again in a moment."}
@@ -156,12 +156,12 @@ export const RequisitionSubmitted = ({
   onRaiseAnother: () => void;
 }) => (
   <Shell tone="sweep">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-      <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+      <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
     </div>
-    <h2 className="mt-6 text-h3 font-bold tracking-snug text-ink-900">Requisition submitted</h2>
-    <p className="measure mt-3 text-body text-steel-700">
-      <span className="font-medium text-ink-900">{jobTitle}</span> is with HR.
+    <h2 className="mt-6 text-h3 font-bold tracking-snug text-neutral-900">Requisition submitted</h2>
+    <p className="measure mt-3 text-body text-neutral-700">
+      <span className="font-medium text-neutral-900">{jobTitle}</span> is with HR.
       {receipt.duplicate ? " We already had this one, so nothing was raised twice." : ""}
     </p>
 
@@ -172,10 +172,10 @@ export const RequisitionSubmitted = ({
         "The Director approves, and the role goes live.",
       ].map((step, index) => (
         <li key={step} className="flex gap-3">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white font-mono text-caption font-medium text-teal-700 ring-1 ring-teal-100">
+          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-white text-caption font-medium text-navy-500 ring-1 ring-navy-100">
             {index + 1}
           </span>
-          <span className="text-body-sm text-ink-900">{step}</span>
+          <span className="text-body-sm text-neutral-900">{step}</span>
         </li>
       ))}
     </ol>
@@ -187,14 +187,14 @@ export const RequisitionSubmitted = ({
         {receipt.advisories.map((advisory) => (
           <li
             key={advisory.code}
-            className="flex gap-2 rounded-md border border-sand-200 bg-warmmist-50 px-4 py-3 text-body-sm text-ink-900"
+            className="flex gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-4 py-3 text-body-sm text-neutral-900"
           >
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember-500" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-error-text" aria-hidden="true" />
             <span>
               {advisory.message}{" "}
               {advisory.taskUrl ? (
                 <a
-                  className="font-medium text-teal-700 underline underline-offset-4"
+                  className="font-medium text-navy-500 underline underline-offset-4"
                   href={advisory.taskUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -209,9 +209,9 @@ export const RequisitionSubmitted = ({
     ) : null}
 
     {receipt.reference || receipt.taskId ? (
-      <p className="mt-8 text-caption text-steel-600">
+      <p className="mt-8 text-caption text-neutral-600">
         Reference{" "}
-        <span className="font-mono font-medium text-ink-900">
+        <span className="font-medium text-neutral-900">
           {receipt.reference ?? receipt.taskId}
         </span>
       </p>

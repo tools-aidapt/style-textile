@@ -42,7 +42,7 @@ const Avatar = ({ person, size = 7 }: { person: Facelike; size?: 7 | 9 }) => {
         alt=""
         loading="lazy"
         onError={() => setFailed(true)}
-        className={cn(box, "shrink-0 rounded-circle object-cover ring-1 ring-mist-200")}
+        className={cn(box, "shrink-0 rounded-circle object-cover ring-1 ring-neutral-200")}
       />
     );
   }
@@ -52,7 +52,7 @@ const Avatar = ({ person, size = 7 }: { person: Facelike; size?: 7 | 9 }) => {
       aria-hidden="true"
       className={cn(
         box,
-        "flex shrink-0 items-center justify-center rounded-circle bg-teal-50 font-mono text-caption font-medium text-teal-700",
+        "flex shrink-0 items-center justify-center rounded-circle bg-navy-50 text-caption font-medium text-navy-500",
       )}
     >
       {initialsOf(person)}
@@ -66,7 +66,7 @@ const Avatar = ({ person, size = 7 }: { person: Facelike; size?: 7 | 9 }) => {
  * identifying work.
  */
 const Band = ({ label }: { label: string }) => (
-  <span className="shrink-0 rounded-pill bg-mist-50 px-2 py-0.5 text-caption text-steel-600">
+  <span className="shrink-0 rounded-pill bg-neutral-50 px-2 py-0.5 text-caption text-neutral-600">
     {label}
   </span>
 );
@@ -74,9 +74,9 @@ const Band = ({ label }: { label: string }) => (
 const Identity = ({ person }: { person: DirectoryPerson }) => (
   <>
     <span className="min-w-0 flex-1">
-      <span className="block truncate text-ink-900">{person.name}</span>
+      <span className="block truncate text-neutral-900">{person.name}</span>
       {person.email ? (
-        <span className="block truncate text-caption text-steel-500">{person.email}</span>
+        <span className="block truncate text-caption text-neutral-500">{person.email}</span>
       ) : null}
     </span>
     {person.jobTitle ? <Band label={person.jobTitle} /> : null}
@@ -85,13 +85,13 @@ const Identity = ({ person }: { person: DirectoryPerson }) => (
 
 const row = (selected: boolean, active: boolean) =>
   cn(
-    "flex w-full items-center gap-3 border-b border-mist-100 px-3 py-2 text-left text-body-sm last:border-b-0",
-    selected ? "bg-teal-50/60 text-ink-900" : "text-steel-700",
+    "flex w-full items-center gap-3 border-b border-neutral-100 px-3 py-2 text-left text-body-sm last:border-b-0",
+    selected ? "bg-navy-50/60 text-neutral-900" : "text-neutral-700",
     // The active row is where Enter would land. It is a separate state from
     // selected, and from hover, or keyboard and pointer disagree about which
     // row is "the one".
-    active && !selected && "bg-mist-50 text-ink-900",
-    active && selected && "bg-teal-100/70",
+    active && !selected && "bg-neutral-50 text-neutral-900",
+    active && selected && "bg-navy-100/70",
   );
 
 /**
@@ -296,7 +296,7 @@ const Picker = ({
   return (
     <div ref={container} className="relative">
       <Search
-        className="pointer-events-none absolute left-3 top-1/2 z-raised h-4 w-4 -translate-y-1/2 text-steel-400"
+        className="pointer-events-none absolute left-3 top-1/2 z-raised h-4 w-4 -translate-y-1/2 text-neutral-500"
         aria-hidden="true"
       />
       <Input
@@ -343,7 +343,7 @@ const Picker = ({
                 maxHeight: placement.maxHeight,
               }}
               className={cn(
-                "z-dropdown overflow-y-auto rounded-lg border border-mist-200 bg-white shadow-lg [animation-duration:var(--dur-fast)] [animation-timing-function:var(--ease-spring)] animate-in fade-in-0",
+                "z-dropdown overflow-y-auto rounded-lg border border-neutral-200 bg-white shadow-lg [animation-duration:var(--dur-fast)] [animation-timing-function:var(--ease-spring)] animate-in fade-in-0",
                 // Enter from the edge it is attached to, so the list reads as
                 // coming out of the field rather than arriving from nowhere
                 placement.side === "bottom" ? "slide-in-from-top-1" : "slide-in-from-bottom-1",
@@ -390,7 +390,7 @@ const DirectoryState = ({
 }) => {
   if (isLoading) {
     return (
-      <p className="flex items-center gap-2 px-3 py-4 text-caption text-steel-600">
+      <p className="flex items-center gap-2 px-3 py-4 text-caption text-neutral-600">
         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         Loading the directory
       </p>
@@ -398,12 +398,12 @@ const DirectoryState = ({
   }
   if (isUnavailable) {
     return (
-      <p className="px-3 py-4 text-caption text-steel-600">
+      <p className="px-3 py-4 text-caption text-neutral-600">
         The staff directory isn't answering. Reload the page to try again — your draft is safe.
       </p>
     );
   }
-  if (empty) return <p className="px-3 py-4 text-caption text-steel-600">No one matches that search.</p>;
+  if (empty) return <p className="px-3 py-4 text-caption text-neutral-600">No one matches that search.</p>;
   return null;
 };
 
@@ -434,20 +434,20 @@ export const PersonField = ({
   return (
     <FieldShell fieldKey={fieldKey} error={error} labelFor={fieldId(fieldKey)}>
       {selected ? (
-        <div className="flex items-center gap-3 rounded-md border border-teal-400 bg-teal-50/50 px-3 py-2">
+        <div className="flex items-center gap-3 rounded-md border border-navy-500 bg-navy-50/50 px-3 py-2">
           <Avatar person={selected} size={9} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-body-sm font-medium text-ink-900">
+            <span className="block truncate text-body-sm font-medium text-neutral-900">
               {selected.name}
             </span>
             {selected.email ? (
-              <span className="block truncate text-caption text-steel-600">{selected.email}</span>
+              <span className="block truncate text-caption text-neutral-600">{selected.email}</span>
             ) : null}
           </span>
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="press rounded-sm p-1 text-steel-600 hover:bg-white hover:text-ink-900"
+            className="press rounded-sm p-1 text-neutral-600 hover:bg-white hover:text-neutral-900"
             aria-label={`Clear ${selected.name}`}
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -523,7 +523,7 @@ export const PeopleField = ({
                   <Avatar person={person} />
                   <Identity person={person} />
                   {selected ? (
-                    <span className="shrink-0 text-caption font-medium text-teal-700">
+                    <span className="shrink-0 text-caption font-medium text-navy-500">
                       On the panel
                     </span>
                   ) : null}
@@ -540,7 +540,7 @@ export const PeopleField = ({
                 <button
                   type="button"
                   onClick={() => toggle(person.key)}
-                  className="press inline-flex items-center gap-1.5 rounded-pill bg-teal-50 py-1 pl-1 pr-3 text-caption font-medium text-teal-700 hover:bg-teal-100"
+                  className="press inline-flex items-center gap-1.5 rounded-pill bg-navy-50 py-1 pl-1 pr-3 text-caption font-medium text-navy-500 hover:bg-navy-100"
                 >
                   <Avatar person={person} />
                   {person.name}
@@ -587,14 +587,14 @@ export const ReportsToField = ({
   if (value && !selected) {
     return (
       <FieldShell fieldKey={fieldKey} error={error} labelFor={fieldId(fieldKey)}>
-        <div className="flex items-center gap-3 rounded-md border border-teal-400 bg-teal-50/50 px-3 py-2">
-          <span className="min-w-0 flex-1 truncate text-body-sm font-medium text-ink-900">
+        <div className="flex items-center gap-3 rounded-md border border-navy-500 bg-navy-50/50 px-3 py-2">
+          <span className="min-w-0 flex-1 truncate text-body-sm font-medium text-neutral-900">
             {value}
           </span>
           <button
             type="button"
             onClick={() => onChange("")}
-            className="press rounded-sm p-1 text-steel-600 hover:bg-white hover:text-ink-900"
+            className="press rounded-sm p-1 text-neutral-600 hover:bg-white hover:text-neutral-900"
             aria-label={`Clear ${value}`}
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -607,20 +607,20 @@ export const ReportsToField = ({
   return (
     <FieldShell fieldKey={fieldKey} error={error} labelFor={fieldId(fieldKey)}>
       {selected ? (
-        <div className="flex items-center gap-3 rounded-md border border-teal-400 bg-teal-50/50 px-3 py-2">
+        <div className="flex items-center gap-3 rounded-md border border-navy-500 bg-navy-50/50 px-3 py-2">
           <Avatar person={selected} size={9} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-body-sm font-medium text-ink-900">
+            <span className="block truncate text-body-sm font-medium text-neutral-900">
               {selected.name}
             </span>
             {selected.email ? (
-              <span className="block truncate text-caption text-steel-600">{selected.email}</span>
+              <span className="block truncate text-caption text-neutral-600">{selected.email}</span>
             ) : null}
           </span>
           <button
             type="button"
             onClick={() => onChange("")}
-            className="press rounded-sm p-1 text-steel-600 hover:bg-white hover:text-ink-900"
+            className="press rounded-sm p-1 text-neutral-600 hover:bg-white hover:text-neutral-900"
             aria-label={`Clear ${selected.name}`}
           >
             <X className="h-4 w-4" aria-hidden="true" />

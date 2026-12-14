@@ -23,24 +23,24 @@ export const PositionCard = ({ position }: { position: Position }) => {
     <Link
       to={rolePath(position.id)}
       aria-label={`View role: ${position.name}`}
-      className="press ring-outline group relative flex h-full flex-col overflow-hidden rounded-lg border border-mist-200 bg-white p-6 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-base ease-forward hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-lg motion-reduce:hover:translate-y-0"
+      className="press ring-outline group relative flex h-full flex-col overflow-hidden rounded-xl border border-neutral-100 bg-white p-6 text-left shadow-sm transition-[border-color,box-shadow,transform] duration-base ease-forward hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-lg motion-reduce:hover:translate-y-0"
     >
-      {/* Water keyline — the hero colour, present on every card, earned on hover */}
+      {/* Navy keyline, earned on hover */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5 bg-teal-400 opacity-0 transition-opacity duration-base ease-forward group-hover:opacity-100"
+        className="absolute inset-x-0 top-0 h-0.5 bg-navy-500 opacity-0 transition-opacity duration-base ease-forward group-hover:opacity-100"
       />
 
-      <p className="text-overline font-semibold uppercase tracking-wider text-steel-500">
+      <p className="text-overline font-semibold uppercase text-red-600">
         Job title
       </p>
-      <h3 className="mt-2 text-h5 font-bold tracking-snug text-ink-900 transition-colors duration-fast group-hover:text-teal-700">
+      <h3 className="mt-2 text-h5 font-bold tracking-snug text-neutral-900 transition-colors duration-fast group-hover:text-navy-700">
         {position.name}
       </h3>
 
       {position.company ? (
-        <p className="mt-3 flex items-center gap-2 text-body-sm text-steel-600">
-          <Building2 className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+        <p className="mt-3 flex items-center gap-2 text-body-sm text-neutral-600">
+          <Building2 className="h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
           <span className="truncate">{position.company}</span>
         </p>
       ) : null}
@@ -56,19 +56,19 @@ export const PositionCard = ({ position }: { position: Position }) => {
         </div>
       ) : null}
 
-      <dl className="mb-5 mt-5 space-y-2.5 text-body-sm text-steel-600">
+      <dl className="mb-5 mt-5 space-y-2.5 text-body-sm text-neutral-600">
         {position.educationalQualification ? (
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4 shrink-0 text-steel-300" aria-hidden="true" />
+            <GraduationCap className="h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
             <dt className="sr-only">Educational qualification</dt>
             <dd className="truncate">{position.educationalQualification}</dd>
           </div>
         ) : null}
         {position.openings ? (
           <div className="flex items-center gap-2">
-            <Hash className="h-4 w-4 shrink-0 text-steel-300" aria-hidden="true" />
+            <Hash className="h-4 w-4 shrink-0 text-neutral-300" aria-hidden="true" />
             <dt className="sr-only">Openings</dt>
-            <dd className="truncate font-mono tabular-nums">
+            <dd className="truncate tabular-nums">
               {position.openings} {position.openings === "1" ? "opening" : "openings"}
             </dd>
           </div>
@@ -95,7 +95,7 @@ export const PositionCard = ({ position }: { position: Position }) => {
         </div>
       ) : null}
 
-      <div className="mt-auto flex items-center justify-between border-t border-mist-100 pt-4">
+      <div className="mt-auto flex items-center justify-between border-t border-neutral-100 pt-4">
         <ForwardLabel>View role</ForwardLabel>
       </div>
     </Link>

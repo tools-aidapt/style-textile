@@ -2,9 +2,12 @@ import * as React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import kenafricLogo from "@/assets/brand/kenafric-logo.png";
-import kenafricMark from "@/assets/brand/kenafric-mark.png";
-import reinventedByAidapt from "@/assets/brand/reinvented-by-aidapt.png";
+import kenafricLogoReverse from "@/brand/kenafric-logo-reverse.png";
+import kenafricMarkReverse from "@/brand/kenafric-k-reverse.png";
+import reinventedByAidapt from "@/brand/reinvented-by-aidapt.png";
+
+/** Where the footer credit goes. */
+const AIDAPT_URL = "https://aidapt.co";
 
 /**
  * The page chrome, in one place.
@@ -16,9 +19,12 @@ import reinventedByAidapt from "@/assets/brand/reinvented-by-aidapt.png";
  * wordmark now always leads and always goes home, and the trail of where you
  * are reads left to right after it — which is what the brand's chevron means.
  *
- * The header carries a regular material and the content scrolls beneath it. It
- * sits at `z-sticky`, below the overlay layers, so a dialog covers it rather
- * than opening underneath it.
+ * The header is solid Kenafric navy with the reverse logo, and the content
+ * scrolls beneath it. It sits at `z-sticky`, below the overlay layers, so a
+ * dialog covers it rather than opening underneath it.
+ *
+ * The footer closes every page the same way: a hairline, then a small
+ * "Reinvented by Aidapt" credit centred and linked to aidapt.co.
  */
 
 export interface Crumb {
@@ -62,13 +68,13 @@ export const PageShell = ({
           reading the chrome again. */}
       <a
         href="#main"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-6 focus-visible:top-4 focus-visible:z-max focus-visible:rounded-md focus-visible:bg-white focus-visible:px-4 focus-visible:py-2 focus-visible:text-body-sm focus-visible:font-semibold focus-visible:text-teal-700 focus-visible:shadow-md"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-6 focus-visible:top-4 focus-visible:z-max focus-visible:rounded-md focus-visible:bg-white focus-visible:px-4 focus-visible:py-2 focus-visible:text-body-sm focus-visible:font-semibold focus-visible:text-navy-500 focus-visible:shadow-md"
       >
         Skip to content
       </a>
 
       <header className="sticky top-0 z-sticky">
-        <div className="chrome-top">
+        <div className="chrome-top on-navy">
           <div
             className={cn(
               "mx-auto flex h-16 items-center justify-between gap-4 px-6 lg:px-8",
@@ -78,20 +84,24 @@ export const PageShell = ({
             <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 sm:gap-3">
               <Link
                 to="/"
-                aria-label="Kenafric — all open roles"
+                aria-label="Kenafric, all open roles"
                 className="press shrink-0 rounded-sm"
               >
-                {/* The full logo carries its own padding, so it is sized up to
-                    read at the same weight as the mark on a phone. */}
-                <img src={kenafricMark} alt="" className="h-8 w-auto sm:hidden" />
-                <img src={kenafricLogo} alt="Kenafric" className="hidden h-11 w-auto sm:block" />
+                {/* The K mark on a phone, the full reverse logo from `sm` up.
+                    Both are the supplied white-on-navy artwork, never recoloured. */}
+                <img src={kenafricMarkReverse} alt="" className="h-8 w-auto sm:hidden" />
+                <img
+                  src={kenafricLogoReverse}
+                  alt="Kenafric Beverages & Bottling"
+                  className="hidden h-9 w-auto sm:block"
+                />
               </Link>
 
               {crumbs.map((crumb, index) => (
                 <React.Fragment key={`${crumb.label}-${index}`}>
                   <ChevronRight
                     className={cn(
-                      "h-3.5 w-3.5 shrink-0 text-steel-300",
+                      "h-3.5 w-3.5 shrink-0 text-white/50",
                       crumb.compactHidden && "hidden sm:block",
                     )}
                     aria-hidden="true"
@@ -101,7 +111,7 @@ export const PageShell = ({
                       to={crumb.to}
                       className={cn(
                         CRUMB_TEXT,
-                        "press rounded-sm text-steel-600 hover:text-teal-700",
+                        "press rounded-sm text-white/80 underline-offset-4 hover:text-white hover:underline",
                         crumb.compactHidden && "hidden sm:block",
                       )}
                     >
@@ -112,7 +122,7 @@ export const PageShell = ({
                       aria-current="page"
                       className={cn(
                         CRUMB_TEXT,
-                        "text-ink-900",
+                        "text-white",
                         crumb.compactHidden && "hidden sm:block",
                       )}
                     >
@@ -132,8 +142,18 @@ export const PageShell = ({
         {children}
       </main>
 
-      <footer className="mt-auto flex justify-center px-6 pb-2 pt-6">
-        <img src={reinventedByAidapt} alt="Reinvented by Aidapt" className="h-9 w-auto" />
+      <footer className="mt-auto border-t border-neutral-100 bg-white">
+        <div className="mx-auto flex items-center justify-center px-6 py-6">
+          <a
+            href={AIDAPT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Reinvented by Aidapt (opens aidapt.co in a new tab)"
+            className="press flex min-h-11 items-center rounded-md px-3 opacity-80 transition-opacity duration-fast hover:opacity-100"
+          >
+            <img src={reinventedByAidapt} alt="Reinvented by Aidapt" className="h-7 w-auto" />
+          </a>
+        </div>
       </footer>
     </div>
   );
@@ -141,7 +161,7 @@ export const PageShell = ({
 
 /** The section label that sits at the end of the nav. */
 export const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-caption font-medium text-steel-600">{children}</span>
+  <span className="text-caption font-medium text-white/80">{children}</span>
 );
 
 /**
@@ -161,7 +181,7 @@ export const PageNotice = ({
   status,
 }: {
   icon: React.ElementType;
-  /** `fire` is for a failure; the spark marks it without shouting. */
+  /** `fire` is for a failure, in error red rather than the brand red. */
   tone?: "water" | "fire" | "neutral";
   title: string;
   body: string;
@@ -173,23 +193,23 @@ export const PageNotice = ({
 }) => {
   const Title = titleAs;
   const wash =
-    tone === "fire" ? "bg-ember-50" : tone === "neutral" ? "bg-mist-50" : "bg-teal-50";
+    tone === "fire" ? "bg-error-surface" : tone === "neutral" ? "bg-neutral-50" : "bg-navy-50";
   const mark =
-    tone === "fire" ? "text-ember-500" : tone === "neutral" ? "text-steel-600" : "text-teal-400";
+    tone === "fire" ? "text-error-text" : tone === "neutral" ? "text-neutral-600" : "text-navy-500";
 
   return (
-    <div className="rounded-lg border border-mist-200 bg-white px-6 py-16 text-center shadow-sm sm:py-20">
+    <div className="rounded-xl border border-neutral-100 bg-white px-6 py-16 text-center shadow-sm sm:py-20">
       <div className={cn("mx-auto flex h-12 w-12 items-center justify-center rounded-full", wash)}>
         <Icon className={cn("h-5 w-5", mark)} aria-hidden="true" />
       </div>
       <Title
-        className="mt-5 text-h4 font-bold tracking-snug text-ink-900"
+        className="mt-5 text-h4 font-bold tracking-snug text-neutral-900"
         role={status ? "status" : undefined}
       >
         {title}
       </Title>
-      <p className="measure mx-auto mt-2 text-body text-steel-600">{body}</p>
-      {detail ? <p className="mt-4 font-mono text-caption text-steel-500">{detail}</p> : null}
+      <p className="measure mx-auto mt-2 text-body text-neutral-600">{body}</p>
+      {detail ? <p className="mt-4 text-caption text-neutral-500">{detail}</p> : null}
       {actions ? (
         <div className="mt-8 flex flex-wrap justify-center gap-3">{actions}</div>
       ) : null}
