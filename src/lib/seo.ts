@@ -79,7 +79,7 @@ export const positionSummary = (position: Position): string => {
   const facts = [position.company, position.department, position.positionType].filter(Boolean);
   const lead = facts.length ? `${facts.join(" · ")}. ` : "";
   const body = (position.description || "").replace(/\s+/g, " ").trim();
-  return `${lead}${body}`.slice(0, 300).trim() || `Apply for ${position.name} at Aidapt.`;
+  return `${lead}${body}`.slice(0, 300).trim() || `Apply for ${position.name} at Kenafric.`;
 };
 
 const EMPLOYMENT_TYPES: Record<string, string> = {
@@ -114,7 +114,7 @@ export const jobPostingJsonLd = (position: Position, url: string): Record<string
     description: position.description || positionSummary(position),
     hiringOrganization: {
       "@type": "Organization",
-      name: position.company || "Aidapt",
+      name: position.company || "Kenafric",
       sameAs: config.siteUrl,
     },
     directApply: true,

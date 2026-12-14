@@ -32,7 +32,7 @@ describe("positionSummary", () => {
   });
 
   it("falls back to a usable sentence when there is no description", () => {
-    expect(positionSummary(position())).toBe("Apply for AI Operations Lead at Aidapt.");
+    expect(positionSummary(position())).toBe("Apply for AI Operations Lead at Kenafric.");
   });
 
   it("stays within a meta description's useful length", () => {
@@ -51,7 +51,7 @@ describe("jobPostingJsonLd", () => {
     expect(data.title).toBe("AI Operations Lead");
     expect(data.description).toBe("Runs the pod.");
     expect(data.url).toBe(url);
-    expect(data.hiringOrganization).toMatchObject({ name: "Aidapt" });
+    expect(data.hiringOrganization).toMatchObject({ name: "Kenafric" });
   });
 
   it("maps ClickUp's position types onto schema.org employment types", () => {

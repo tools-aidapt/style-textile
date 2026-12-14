@@ -8,7 +8,7 @@ const CareersBoardPage = () => {
 
   useDocumentMeta({
     description:
-      "Open roles at Aidapt, the operator's AI firm. Browse live positions across Operations, Intelligence and Enablement, and apply online.",
+      "Open roles at Kenafric. Browse live positions and apply online.",
     path: "/",
   });
 

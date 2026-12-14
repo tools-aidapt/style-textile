@@ -152,8 +152,7 @@ export const PositionsBoard = ({
           <Eyebrow className="text-teal-700">Careers at KENAFRIC</Eyebrow>
           <h1 className="mt-2.5 text-h3 font-extrabold tracking-tight text-ink-900">Open roles</h1>
           <p className="mt-3 text-body text-steel-700">
-            We are the operator&apos;s AI firm. Every role here works on the AI our clients actually
-            run on, across MEA and APAC.
+            Browse live positions across Kenafric and apply online.
           </p>
         </div>
       </section>
