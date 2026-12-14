@@ -34,12 +34,15 @@ import type { Position } from "./position";
 const MIN_FILL_MS = 4000;
 
 /**
- * Uploads are two files, and WF-02 screens the CV before it answers, which
- * took up to 104 seconds under load on 2026-12-14. At 60 seconds the form gave
- * up while the application was still going through, told the candidate to try
- * again, and the retry became a second card. Generous, but not indefinite.
+ * Uploads are two files, and WF-02 screens the CV before it answers. That took
+ * up to 104 seconds under load on 2026-12-14, and WF-02's own output ceiling
+ * was raised the same day (2026-12-14) to stop AI screening being cut off
+ * mid-answer for a demanding CV or role, which can itself take longer to
+ * finish. At 60 seconds the form gave up while the application was still
+ * going through, told the candidate to try again, and the retry became a
+ * second card. Generous, but not indefinite.
  */
-const SUBMIT_TIMEOUT_MS = 120_000;
+const SUBMIT_TIMEOUT_MS = 180_000;
 
 const digitsOf = (value: string) => value.replace(/\D/g, "");
 
