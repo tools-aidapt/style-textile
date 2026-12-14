@@ -26,6 +26,7 @@ export const FileDrop = ({
   preview = false,
   required = false,
   externalError,
+  contentCheck,
 }: {
   label: string;
   hint: string;
@@ -42,11 +43,27 @@ export const FileDrop = ({
    * message never outlives the problem.
    */
   externalError?: string;
+  /**
+   * A slower check that looks inside the file, past its type and size — on
+   * the resume field, whether a PDF actually has enough readable text to be a
+   * CV. Resolves to an error message to reject the file, or null to accept
+   * it. Runs after the type/size check passes, and `onChange` is only called
+   * once it resolves clean, so the field never "accepts" a file it is about
+   * to reject.
+   */
+  contentCheck?: (candidate: File) => Promise<string | null>;
 }) => {
   const inputId = useId();
   const errorId = `${inputId}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
   const [isOver, setIsOver] = useState(false);
+  const [checking, setChecking] = useState(false);
+  /**
+   * Replacing a file mid-check must not let the OLD check's result land after
+   * the NEW file has already been accepted or rejected — only the most
+   * recent `take()` is allowed to act on what it finds.
+   */
+  const checkToken = useRef(0);
   /**
    * Drag events bubble, so moving the pointer from the zone onto the icon
    * inside it fired dragleave and the highlight flickered off and on for the
@@ -56,7 +73,7 @@ export const FileDrop = ({
   const dragDepth = useRef(0);
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const shownError = error ?? (file ? undefined : externalError);
+  const shownError = error ?? (checking || file ? undefined : externalError);
 
   // Own the object URL's lifecycle — creating one per render leaked them
   useEffect(() => {
@@ -82,9 +99,28 @@ export const FileDrop = ({
     return true;
   };
 
-  const take = (candidate?: File) => {
+  const take = async (candidate?: File) => {
     if (!candidate) return;
-    if (accepted(candidate)) onChange(candidate);
+    if (!accepted(candidate)) return;
+
+    if (!contentCheck) {
+      onChange(candidate);
+      return;
+    }
+
+    const token = (checkToken.current += 1);
+    setChecking(true);
+    const problem = await contentCheck(candidate);
+    // A different file was dropped or picked while this one was being
+    // checked — that newer call owns the field's state now, not this one.
+    if (token !== checkToken.current) return;
+    setChecking(false);
+
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    onChange(candidate);
   };
 
   const clear = () => {
@@ -124,7 +160,7 @@ export const FileDrop = ({
           e.preventDefault();
           dragDepth.current = 0;
           setIsOver(false);
-          take(e.dataTransfer.files?.[0]);
+          void take(e.dataTransfer.files?.[0]);
         }}
         className={cn(
           "rounded-md border border-dashed p-6 text-center transition-colors duration-fast",
@@ -142,10 +178,18 @@ export const FileDrop = ({
           className="sr-only"
           aria-describedby={shownError ? errorId : undefined}
           aria-invalid={shownError ? true : undefined}
-          onChange={(e) => take(e.target.files?.[0])}
+          onChange={(e) => void take(e.target.files?.[0])}
         />
 
-        {file ? (
+        {checking ? (
+          <div className="flex flex-col items-center gap-3 py-1">
+            <div
+              className="h-5 w-5 animate-spin rounded-full border-2 border-neutral-300 border-t-navy-500"
+              aria-hidden="true"
+            />
+            <p className="text-body-sm text-neutral-600">Checking your file…</p>
+          </div>
+        ) : file ? (
           <div className="flex flex-col items-center gap-3">
             {preview && previewUrl ? (
               <img

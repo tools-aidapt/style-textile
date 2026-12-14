@@ -4,6 +4,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApplicationForm } from "./ApplicationForm";
 import type { Position } from "./position";
 
+// These tests are about the submit flow, not about PDF content — the fake
+// "cv" text they upload as a PDF is not a real one, and the real check (its
+// own behaviour is covered in pdfCheck.test.ts and FileDrop.test.tsx) would
+// correctly reject it, same as rasterisePdf's real pdf.js is never exercised
+// under jsdom.
+vi.mock("./pdfCheck", () => ({ checkResumeFile: () => Promise.resolve(null) }));
+
 const position: Position = { id: "abc123", name: "AI Operations Lead" };
 
 /** Fills every text field with something valid, leaving one to be overridden. */

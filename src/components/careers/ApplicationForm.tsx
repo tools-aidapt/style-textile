@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select";
 import { FileDrop } from "./FileDrop";
 import { IMAGE_TYPES, RESUME_TYPES } from "./files";
+import { checkResumeFile } from "./pdfCheck";
 import {
   CURRENCIES,
   DEFAULT_COUNTRY,
@@ -726,6 +727,7 @@ export const ApplicationForm = ({
               accept=".pdf,.docx"
               acceptedTypes={RESUME_TYPES}
               typeError="Please attach a PDF or DOCX file."
+              contentCheck={checkResumeFile}
               file={resumeFile}
               onChange={setResumeFile}
               externalError={fileErrors.resume}
