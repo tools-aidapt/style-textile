@@ -722,10 +722,10 @@ export const ApplicationForm = ({
           <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
             <FileDrop
               label="Resume"
-              hint="PDF, DOC or DOCX, up to 5 MB"
-              accept=".pdf,.doc,.docx"
+              hint="PDF or DOCX, up to 5 MB"
+              accept=".pdf,.docx"
               acceptedTypes={RESUME_TYPES}
-              typeError="Please attach a PDF, DOC or DOCX file."
+              typeError="Please attach a PDF or DOCX file."
               file={resumeFile}
               onChange={setResumeFile}
               externalError={fileErrors.resume}
