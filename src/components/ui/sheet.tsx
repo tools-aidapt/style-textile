@@ -33,7 +33,7 @@ const sheetVariants = cva(
   // (--ease-spring-bounce, damping ~0.8) and the same timing in both
   // directions — opening at 500ms and closing at 300ms made dismissing feel
   // like a different gesture from opening.
-  "fixed z-modal gap-4 border-mist-200 bg-background p-6 shadow-xl [animation-duration:var(--dur-slow)] [animation-timing-function:var(--ease-spring-bounce)] data-[state=open]:animate-in data-[state=closed]:animate-out",
+  "fixed z-modal gap-4 border-neutral-200 bg-background p-6 shadow-xl [animation-duration:var(--dur-slow)] [animation-timing-function:var(--ease-spring-bounce)] data-[state=open]:animate-in data-[state=closed]:animate-out",
   {
     variants: {
       side: {

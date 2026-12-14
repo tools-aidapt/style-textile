@@ -13,8 +13,8 @@ import { questionDomId, renderLabel, type Question } from "@/feedback/schema";
  *
  * - Label and help come from the question spec, never the call site.
  * - Help sits BELOW the control, so every control in a section starts level.
- * - An error is never colour alone — an Ember message under the field, a 2px
- *   Ember keyline down the control, plus `aria-invalid` and `aria-describedby`.
+ * - An error is never colour alone — an error message under the field, a 2px
+ *   error keyline down the control, plus `aria-invalid` and `aria-describedby`.
  * - One column. This is filled on a phone, held in one hand.
  *
  * A question is addressed by its ClickUp field id, which is a UUID and cannot
@@ -27,9 +27,9 @@ const describedBy = (fieldId: string, hasHelp: boolean, hasError: boolean) =>
     .filter(Boolean)
     .join(" ") || undefined;
 
-/** The 2px Ember keyline that marks an errored control. */
+/** The 2px error keyline that marks an errored control. */
 const errorKeyline = (error?: string) =>
-  error ? "border-l-2 border-l-ember-300 pl-[calc(0.75rem-1px)]" : undefined;
+  error ? "border-l-2 border-l-error pl-[calc(0.75rem-1px)]" : undefined;
 
 /**
  * The label, help and error around a control.
@@ -68,11 +68,11 @@ export const QuestionShell = ({
       <LabelTag
         id={`${id}-label`}
         {...(as === "label" ? { htmlFor: id } : {})}
-        className="flex gap-2 text-body-sm font-medium text-ink-900"
+        className="flex gap-2 text-body-sm font-medium text-neutral-900"
       >
         {ordinal ? (
           <span
-            className="shrink-0 font-mono text-caption tabular-nums text-steel-500"
+            className="shrink-0 text-caption tabular-nums text-neutral-500"
             aria-hidden="true"
           >
             {ordinal}.
@@ -84,13 +84,13 @@ export const QuestionShell = ({
               without it would say "On a scale of 1 to 5, how clear were…"
               seven times with nothing to tell them apart. */}
           {question.topic ? (
-            <span className="block text-overline font-semibold uppercase text-steel-600">
+            <span className="block text-overline font-semibold uppercase text-red-600">
               {question.topic}
             </span>
           ) : null}
           {renderLabel(question.label, company)}
           {question.required ? (
-            <span className="ml-1 text-ember-500" aria-hidden="true">
+            <span className="ml-1 text-error-text" aria-hidden="true">
               *
             </span>
           ) : null}
@@ -100,13 +100,13 @@ export const QuestionShell = ({
       {children}
 
       {question.help ? (
-        <p id={`${id}-help`} className="measure text-[0.8125rem] leading-5 text-steel-600">
+        <p id={`${id}-help`} className="measure text-[0.8125rem] leading-5 text-neutral-600">
           {question.help}
         </p>
       ) : null}
 
       {error ? (
-        <p id={`${id}-error`} className="text-[0.8125rem] font-medium leading-5 text-ember-500">
+        <p id={`${id}-error`} className="text-[0.8125rem] font-medium leading-5 text-error-text">
           {error}
         </p>
       ) : null}
@@ -124,8 +124,8 @@ export const QuestionShell = ({
  *
  * Stars fill left to right on hover and on focus as well as on selection,
  * because a rating control that only responds on click gives no clue that
- * three stars means three. The fill is Water rather than the conventional
- * amber: there is no amber in this palette, and Ember is the CTA spark.
+ * three stars means three. The fill is navy rather than the conventional
+ * amber: red is the call to action and amber means warning.
  *
  * The chosen number is also printed beside the stars. Five identical shapes
  * differing only in fill is exactly the case where colour alone is not enough.
@@ -161,7 +161,7 @@ export const StarField = ({
         <div
           className={cn(
             "flex flex-wrap items-center gap-x-3 gap-y-1.5",
-            error && "border-l-2 border-l-ember-300 pl-3",
+            error && "border-l-2 border-l-error pl-3",
           )}
           onMouseLeave={() => setHovered(null)}
         >
@@ -172,7 +172,7 @@ export const StarField = ({
                 <label
                   key={score}
                   onMouseEnter={() => setHovered(score)}
-                  className="press tap-44 flex h-11 w-11 cursor-pointer items-center justify-center rounded-md focus-within:ring-[3px] focus-within:ring-teal-200"
+                  className="press tap-44 flex h-11 w-11 cursor-pointer items-center justify-center rounded-md focus-within:ring-[3px] focus-within:ring-navy-200"
                 >
                   <input
                     type="radio"
@@ -188,7 +188,7 @@ export const StarField = ({
                   <Star
                     className={cn(
                       "h-6 w-6 transition-colors duration-fast",
-                      lit ? "fill-teal-400 text-teal-400" : "fill-transparent text-mist-300",
+                      lit ? "fill-navy-500 text-navy-500" : "fill-transparent text-neutral-300",
                     )}
                     aria-hidden="true"
                   />
@@ -201,8 +201,8 @@ export const StarField = ({
               fill is the textbook case for colour not being enough */}
           <span
             className={cn(
-              "font-mono text-caption tabular-nums",
-              value ? "text-ink-900" : "text-steel-500",
+              "text-caption tabular-nums",
+              value ? "text-neutral-900" : "text-neutral-500",
             )}
           >
             {value ? copy.starValue(value) : copy.starLegend}
@@ -260,7 +260,7 @@ export const ScaleField = ({
       aria-describedby={describedBy(question.id, !!question.help, !!error)}
     >
       <QuestionShell question={question} company={company} error={error} ordinal={ordinal}>
-        <div className={cn("max-w-xs", error && "border-l-2 border-l-ember-300 pl-3")}>
+        <div className={cn("max-w-xs", error && "border-l-2 border-l-error pl-3")}>
           <div className="flex gap-1.5">
             {options.map((option, index) => {
               const checked = value === option;
@@ -283,11 +283,11 @@ export const ScaleField = ({
                   key={option}
                   className={cn(
                     "press tap-44 flex h-11 flex-1 cursor-pointer items-center justify-center rounded-md border bg-white",
-                    "font-mono text-body-sm tabular-nums transition-colors duration-fast",
-                    "focus-within:ring-[3px] focus-within:ring-teal-200",
+                    "text-body-sm tabular-nums transition-colors duration-fast",
+                    "focus-within:ring-[3px] focus-within:ring-navy-200",
                     checked
-                      ? "border-teal-400 bg-teal-400 font-semibold text-ink-900"
-                      : "border-mist-200 text-steel-700 hover:border-mist-300",
+                      ? "border-navy-500 bg-navy-500 font-semibold text-white"
+                      : "border-neutral-200 text-neutral-700 hover:border-neutral-300",
                   )}
                 >
                   <input
@@ -311,7 +311,7 @@ export const ScaleField = ({
 
           {anchors ? (
             <div
-              className="mt-1.5 flex justify-between gap-4 text-caption text-steel-600"
+              className="mt-1.5 flex justify-between gap-4 text-caption text-neutral-600"
               // Already in each end option's accessible name; read out here
               // as well it is the same sentence twice
               aria-hidden="true"
@@ -371,9 +371,9 @@ export const ChoiceField = ({
                 key={option}
                 className={cn(
                   "press tap-44 flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md border bg-white p-3 text-body-sm",
-                  "focus-within:ring-[3px] focus-within:ring-teal-200",
-                  checked ? "border-teal-400 bg-teal-50/50" : "border-mist-200 hover:border-mist-300",
-                  error && "border-l-2 border-l-ember-300",
+                  "focus-within:ring-[3px] focus-within:ring-navy-200",
+                  checked ? "border-navy-500 bg-navy-50/50" : "border-neutral-200 hover:border-neutral-300",
+                  error && "border-l-2 border-l-error",
                 )}
               >
                 <input
@@ -388,12 +388,12 @@ export const ChoiceField = ({
                   aria-hidden="true"
                   className={cn(
                     "flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-circle border transition-colors duration-fast",
-                    checked ? "border-teal-400 bg-teal-400" : "border-mist-300 bg-white",
+                    checked ? "border-navy-500 bg-navy-500" : "border-neutral-300 bg-white",
                   )}
                 >
-                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-ink-900" /> : null}
+                  {checked ? <span className="h-1.5 w-1.5 rounded-circle bg-white" /> : null}
                 </span>
-                <span className="text-ink-900">{option}</span>
+                <span className="text-neutral-900">{option}</span>
               </label>
             );
           })}
@@ -457,7 +457,7 @@ export const LongTextField = ({
       />
       {showCount ? (
         <p
-          className="text-right font-mono text-caption tabular-nums text-steel-500"
+          className="text-right text-caption tabular-nums text-neutral-500"
           // Announced as it changes would read the count out on every
           // keystroke; it is there to be looked at
           aria-live="off"
@@ -488,8 +488,8 @@ export const PrefilledFact = ({
   if (!value) return null;
   return (
     <div className="min-w-0">
-      <dt className="text-caption text-steel-600">{label}</dt>
-      <dd className="mt-0.5 break-words text-body-sm font-medium text-ink-900">{value}</dd>
+      <dt className="text-caption text-neutral-600">{label}</dt>
+      <dd className="mt-0.5 break-words text-body-sm font-medium text-neutral-900">{value}</dd>
     </div>
   );
 };

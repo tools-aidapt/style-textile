@@ -35,14 +35,14 @@ const DrawerContent = React.forwardRef<
         // drag 1:1, carries the release velocity into the dismiss and
         // rubber-bands past the top, which is why a drawer — not a dialog —
         // is the right control for anything a thumb reaches for.
-        "fixed inset-x-0 bottom-0 z-modal mt-24 flex h-auto flex-col rounded-t-xl border border-mist-200 bg-background shadow-xl",
+        "fixed inset-x-0 bottom-0 z-modal mt-24 flex h-auto flex-col rounded-t-xl border border-neutral-200 bg-background shadow-xl",
         className,
       )}
       {...props}
     >
       {/* The grab handle. It states where to take hold of the surface, so
           the gesture is discoverable rather than something you find out. */}
-      <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-pill bg-mist-200" />
+      <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-pill bg-neutral-200" />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>

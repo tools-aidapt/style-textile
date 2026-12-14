@@ -26,8 +26,8 @@ import type { SchemaOption } from "@/requisition/schema";
  *
  * Labels and help text come from the field spec rather than the call site, so
  * a field and the submit-time error summary cannot disagree about what it is
- * called. An error is never colour alone: Ember text below the field and
- * a 2px Ember keyline down the control, plus `aria-invalid` and
+ * called. An error is never colour alone: error text below the field and
+ * a 2px error keyline down the control, plus `aria-invalid` and
  * `aria-describedby` on the input.
  */
 
@@ -61,17 +61,17 @@ export const FieldShell = ({
     <div id={`${id}-field`} className={cn("scroll-mt-28 space-y-1.5", className)}>
       <LabelTag
         {...(as === "label" ? { htmlFor: labelFor ?? id } : {})}
-        className="flex items-baseline gap-2 text-caption font-medium text-ink-900"
+        className="flex items-baseline gap-2 text-caption font-medium text-neutral-900"
       >
         <span>
           {spec.label}
           {spec.required ? (
-            <span className="ml-1 text-ember-500" aria-hidden="true">
+            <span className="ml-1 text-error-text" aria-hidden="true">
               *
             </span>
           ) : null}
         </span>
-        <span className="font-mono text-caption font-normal text-steel-500" aria-hidden="true">
+        <span className="text-caption font-normal text-neutral-500" aria-hidden="true">
           {spec.ref}
         </span>
       </LabelTag>
@@ -93,13 +93,13 @@ export const FieldShell = ({
         application form already orders it.
       */}
       {spec.help ? (
-        <p id={`${id}-help`} className="measure text-[0.75rem] leading-4 text-steel-600">
+        <p id={`${id}-help`} className="measure text-[0.75rem] leading-4 text-neutral-600">
           {spec.help}
         </p>
       ) : null}
 
       {error ? (
-        <p id={`${id}-error`} className="text-[0.75rem] font-medium leading-4 text-ember-500">
+        <p id={`${id}-error`} className="text-[0.75rem] font-medium leading-4 text-error-text">
           {error}
         </p>
       ) : null}
@@ -107,9 +107,9 @@ export const FieldShell = ({
   );
 };
 
-/** The 2px Ember keyline that marks an errored control. */
+/** The 2px error keyline that marks an errored control. */
 const errorKeyline = (error?: string) =>
-  error ? "border-l-2 border-l-ember-300 pl-[calc(0.75rem-1px)]" : undefined;
+  error ? "border-l-2 border-l-error pl-[calc(0.75rem-1px)]" : undefined;
 
 export const TextField = ({
   fieldKey,
@@ -179,7 +179,7 @@ export const TextareaField = ({
 }) => {
   const spec = fieldSpec(fieldKey);
   return (
-    <div className={cn(emphasis && "rounded-md bg-teal-50/60 p-3 ring-1 ring-teal-100", className)}>
+    <div className={cn(emphasis && "rounded-md bg-navy-50/60 p-3 ring-1 ring-navy-100", className)}>
       <FieldShell fieldKey={fieldKey} error={error}>
         <Textarea
           id={fieldId(fieldKey)}
@@ -232,7 +232,7 @@ export const SelectField = ({
             <SelectItem key={option.label} value={option.label}>
               <span>{option.label}</span>
               {option.provisional ? (
-                <span className="ml-2 text-caption text-steel-500">provisional</span>
+                <span className="ml-2 text-caption text-neutral-500">provisional</span>
               ) : null}
             </SelectItem>
           ))}
@@ -263,7 +263,7 @@ const GroupShell = ({
     <legend className="sr-only">{fieldSpec(fieldKey).label}</legend>
     <FieldShell fieldKey={fieldKey} error={error} as="group">
       {children}
-      {note ? <p className="text-[0.75rem] leading-4 text-steel-600">{note}</p> : null}
+      {note ? <p className="text-[0.75rem] leading-4 text-neutral-600">{note}</p> : null}
     </FieldShell>
   </fieldset>
 );
@@ -271,8 +271,8 @@ const GroupShell = ({
 const optionTile = (checked: boolean, invalid: boolean) =>
   cn(
     "press flex cursor-pointer items-start gap-2.5 rounded-md border bg-white p-2.5 text-caption",
-    checked ? "border-teal-400 bg-teal-50/50" : "border-mist-200 hover:border-mist-300",
-    invalid && "border-l-2 border-l-ember-300",
+    checked ? "border-navy-500 bg-navy-50/50" : "border-neutral-200 hover:border-neutral-300",
+    invalid && "border-l-2 border-l-error",
   );
 
 /** The visual box. The real input sits behind it, focusable and announced. */
@@ -282,14 +282,14 @@ const Tick = ({ checked, round }: { checked: boolean; round?: boolean }) => (
     className={cn(
       "mt-px flex h-4 w-4 shrink-0 items-center justify-center border transition-colors duration-fast",
       round ? "rounded-circle" : "rounded-sm",
-      checked ? "border-teal-400 bg-teal-400" : "border-mist-300 bg-white",
+      checked ? "border-navy-500 bg-navy-500" : "border-neutral-300 bg-white",
     )}
   >
     {checked ? (
       round ? (
-        <span className="h-1.5 w-1.5 rounded-circle bg-ink-900" />
+        <span className="h-1.5 w-1.5 rounded-circle bg-white" />
       ) : (
-        <Check className="h-3 w-3 text-ink-900" strokeWidth={3} />
+        <Check className="h-3 w-3 text-white" strokeWidth={3} />
       )
     ) : null}
   </span>
@@ -333,7 +333,7 @@ export const RadioField = ({
               onChange={() => onChange(option.label)}
             />
             <Tick checked={checked} round />
-            <span className="text-ink-900">{option.label}</span>
+            <span className="text-neutral-900">{option.label}</span>
           </label>
         );
       })}
@@ -396,10 +396,10 @@ export const CheckboxField = ({
                 onChange={() => toggle(option.label)}
               />
               <Tick checked={checked} />
-              <span className="min-w-0 text-ink-900">
+              <span className="min-w-0 text-neutral-900">
                 {option.label}
                 {option.note ? (
-                  <span className="ml-2 text-caption text-steel-500">{option.note}</span>
+                  <span className="ml-2 text-caption text-neutral-500">{option.note}</span>
                 ) : null}
               </span>
             </label>
@@ -503,7 +503,7 @@ export const NumberStepper = ({
   };
 
   const stepButton =
-    "press tap-44 flex h-10 w-10 items-center justify-center rounded-md border border-mist-200 bg-white text-ink-900 hover:border-teal-400 hover:bg-teal-50 disabled:cursor-not-allowed disabled:text-steel-300 disabled:hover:border-mist-200 disabled:hover:bg-white";
+    "press tap-44 flex h-10 w-10 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-900 hover:border-navy-700 hover:bg-navy-50 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:border-neutral-200 disabled:hover:bg-white";
 
   const decrement = useHoldRepeat(() => step(-1));
   const increment = useHoldRepeat(() => step(1));
@@ -529,7 +529,7 @@ export const NumberStepper = ({
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(fieldKey, !!spec.help, !!error)}
-          className={cn("w-16 text-center font-mono tabular-nums", errorKeyline(error))}
+          className={cn("w-16 text-center tabular-nums", errorKeyline(error))}
         />
         <button
           type="button"
@@ -588,8 +588,8 @@ export const Reveal = ({
 
 /** A quiet inline note. Conditional rule 1 uses it — a statement, not a field. */
 export const InlineNote = ({ children }: { children: React.ReactNode }) => (
-  <p className="flex gap-2 rounded-md border border-frost-200 bg-frost-50 px-3 py-2 text-caption text-steel-700">
-    <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 -rotate-90 text-teal-400" aria-hidden="true" />
+  <p className="flex gap-2 rounded-md border border-neutral-100 bg-navy-50 px-3 py-2 text-caption text-neutral-700">
+    <ChevronDown className="mt-0.5 h-3.5 w-3.5 shrink-0 -rotate-90 text-navy-500" aria-hidden="true" />
     <span>{children}</span>
   </p>
 );
@@ -682,7 +682,7 @@ export const ListField = ({
         {rows.map((row, index) => (
           <li key={index} className="flex items-center gap-2">
             <span
-              className="w-4 shrink-0 text-right font-mono text-caption tabular-nums text-steel-400"
+              className="w-4 shrink-0 text-right text-caption tabular-nums text-neutral-500"
               aria-hidden="true"
             >
               {index + 1}
@@ -721,7 +721,7 @@ export const ListField = ({
               type="button"
               onClick={() => removeRow(index)}
               disabled={rows.length === 1 && row === ""}
-              className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-steel-500 hover:bg-ember-50 hover:text-ember-500 disabled:text-steel-200 disabled:hover:bg-transparent"
+              className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-neutral-500 hover:bg-error-surface hover:text-error-text disabled:text-neutral-200 disabled:hover:bg-transparent"
               aria-label={`Remove ${itemLabel.toLowerCase()} ${index + 1}`}
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -735,7 +735,7 @@ export const ListField = ({
           <Plus className="h-4 w-4" aria-hidden="true" />
           {addLabel}
         </Button>
-        <p className="font-mono text-caption tabular-nums text-steel-500">
+        <p className="text-caption tabular-nums text-neutral-500">
           {filled} of {MAX_LIST_ITEMS}
         </p>
       </div>

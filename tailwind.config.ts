@@ -2,13 +2,13 @@ import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 /**
- * Aidapt design system, expressed as Tailwind utilities.
+ * Kenafric design system, expressed as Tailwind utilities.
  *
  * The palette below carries literal hexes rather than var() so the
- * opacity modifiers (`bg-teal-400/10`) keep working — Tailwind can
+ * opacity modifiers (`bg-navy-500/10`) keep working — Tailwind can
  * only compute an alpha channel from a value it can parse. The same
- * anchors live as CSS custom properties in src/aidapt/tokens, which
- * remains the source of truth; these are the locked mirrors.
+ * values live as CSS custom properties in src/brand/tokens.css, which
+ * remains the source of truth; these are the mirrors.
  */
 export default {
   darkMode: ["class"],
@@ -74,140 +74,74 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
 
-        /* ---- WATER 水 — the hero, always present ---- */
-        teal: {
-          50: "#DCFEFA",
-          100: "#C0F4EF",
-          200: "#94E3DC",
-          300: "#65CDC5",
-          400: "#11A8A0", // ANCHOR — Aidapt Teal
-          500: "#009A92",
-          600: "#007F78",
-          700: "#00645E",
-          800: "#004843",
-          900: "#002F2C",
+        /* ---- Kenafric: navy leads, red is the accent ---- */
+        navy: {
+          50: "#EEF0F9",
+          100: "#DDE1F2",
+          200: "#BAC1E4",
+          300: "#8F98CF",
+          400: "#5A66B0",
+          500: "#2B388A", // Kenafric navy
+          600: "#25307A",
+          700: "#1D2766",
+          800: "#161E52",
+          900: "#0F153B",
         },
-        cyan: {
-          50: "#D5FEFF",
-          100: "#B5F4FF",
-          200: "#81E2F8",
-          300: "#36C5E0", // ANCHOR — Current Cyan
-          400: "#00B3D2",
-          500: "#0098B8",
-          600: "#007D9C",
-          700: "#00627E",
-          800: "#00465D",
-          900: "#002E40",
+        red: {
+          50: "#FDECEC",
+          100: "#FBD5D6",
+          200: "#F6AAAC",
+          300: "#F07C7F",
+          400: "#EC5155",
+          500: "#E9262A", // Kenafric red (logo)
+          600: "#C81E22", // small red text, pressed buttons
+          700: "#A1181B",
+          800: "#7A1215",
+          900: "#520C0E",
         },
-        deepflow: {
-          50: "#E8F9FF",
-          100: "#D3ECFC",
-          200: "#B2D8EE",
-          300: "#91C0DC",
-          400: "#70A6C5",
-          500: "#538CAB",
-          600: "#3A7290",
-          700: "#245873",
-          800: "#113E54",
-          900: "#062A3B", // ANCHOR — Deep Flow
-        },
-
-        /* ---- WOOD 木 — growth accents, never lead ---- */
-        spring: {
-          100: "#BAF8DE",
-          200: "#8AE8C3",
-          300: "#4FD1A5", // ANCHOR — Spring
-          500: "#00A06F",
-          600: "#008558",
-        },
-        sage: {
-          100: "#C8F3E5",
-          200: "#9AD9C5", // ANCHOR — Sage
-          600: "#007E65",
-        },
-        frost: {
-          50: "#E9FAF6",
-          100: "#D6F0E9", // ANCHOR — Frost
-          200: "#B5DBD1",
+        neutral: {
+          0: "#FFFFFF",
+          50: "#F0F2F5",
+          100: "#E2E5E8",
+          200: "#C9CED4",
+          300: "#8A9099", // input borders and icons, 3.2:1
+          500: "#6B717B", // lightest grey for text, 4.9:1
+          600: "#595E66",
+          700: "#36373B",
+          800: "#141B24",
+          900: "#0C121A", // body ink
         },
 
-        /* ---- EARTH 土 — sparing warmth ---- */
-        sand: {
-          50: "#FDF5E3",
-          100: "#F2E7CC",
-          200: "#E8D8B0", // ANCHOR — Sand
-        },
-        warmmist: {
-          50: "#F9F5EC",
-          100: "#F4EEE0", // ANCHOR — Warm Mist
-        },
-
-        /* ---- FIRE 火 — the spark. CTAs only, ≤5% ---- */
-        ember: {
-          50: "#FFEAD9",
-          100: "#FFD6BC",
-          200: "#FFB691",
-          300: "#FF8A5B", // ANCHOR — Ember
-          400: "#F67138",
-          500: "#DB5100",
-        },
-
-        /* ---- METAL 金 — neutrals, spend generously ---- */
-        ink: {
-          50: "#EEF7FD",
-          100: "#DCEAF2",
-          200: "#C1D5E0",
-          400: "#87A3B3",
-          700: "#3D5663",
-          800: "#283C47",
-          900: "#0A1A22", // ANCHOR — Ink
-        },
-        steel: {
-          50: "#F1F7F9",
-          100: "#E1EAED",
-          200: "#C7D4D9",
-          300: "#ACBCC3",
-          500: "#75878F",
-          600: "#5A6B72", // ANCHOR — Steel
-          700: "#45555B",
-        },
-        mist: {
-          50: "#EDF1F2", // ANCHOR — Mist Grey
-          100: "#E3E9EB",
-          200: "#CBD3D6",
-          300: "#B1BBBE",
-        },
+        /* ---- Status ---- */
+        success: { DEFAULT: "#008558", surface: "#D8FFEF", text: "#006940" },
+        warning: { DEFAULT: "#D98A1E", surface: "#FFF1D6", text: "#823C00" },
+        error: { DEFAULT: "#B3261E", surface: "#FFE8DE", text: "#9C0800" },
+        info: { DEFAULT: "#2B388A", surface: "#EEF0F9", text: "#1D2766" },
       },
 
       fontFamily: {
-        /* Manrope headlines · Inter workhorse · Source Serif 4 for
-           second-level headings and pull quotes only · Plex Mono for data
-           and figures.
-
-           These point at the design-system tokens rather than restating the
-           stacks: the tokens quote "Source Serif 4" correctly, and a family
-           name carrying a digit must be quoted or the whole declaration is
-           invalid and the browser drops it. */
+        /* Montserrat 700/800 for headings and big numbers, Inter for the
+           rest. No serif and no monospace: codes, phones, money and dates
+           are Inter with tabular figures. */
         display: ["var(--font-display)"],
         sans: ["var(--font-sans)"],
-        serif: ["var(--font-serif)"],
-        mono: ["var(--font-mono)"],
       },
 
       fontSize: {
-        /* The tuned ~1.2–1.25 modular ramp, size-specific tracking */
-        overline: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.14em" }],
-        caption: ["0.8125rem", { lineHeight: "1.125rem", letterSpacing: "0.008em" }],
-        "body-sm": ["0.875rem", { lineHeight: "1.375rem" }],
-        body: ["1rem", { lineHeight: "1.625rem" }],
-        "body-lg": ["1.125rem", { lineHeight: "1.875rem" }],
-        h6: ["1.0625rem", { lineHeight: "1.5rem", letterSpacing: "-0.006em" }],
-        h5: ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.006em" }],
-        h4: ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.006em" }],
-        h3: ["1.875rem", { lineHeight: "2.375rem", letterSpacing: "-0.006em" }],
-        h2: ["2.375rem", { lineHeight: "2.75rem", letterSpacing: "-0.014em" }],
-        h1: ["3rem", { lineHeight: "3.375rem", letterSpacing: "-0.014em" }],
-        display: ["4rem", { lineHeight: "4.25rem", letterSpacing: "-0.022em" }],
+        /* Kenafric scale. The legacy step names are kept and mapped onto
+           it, in the same order, so a heading still outranks its section. */
+        overline: ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.08em" }], // label 11
+        caption: ["0.8125rem", { lineHeight: "1.125rem" }], // small 13
+        "body-sm": ["0.875rem", { lineHeight: "1.375rem" }], // body 14
+        body: ["1rem", { lineHeight: "1.5rem" }], // body-lg 16
+        "body-lg": ["1.125rem", { lineHeight: "1.75rem" }],
+        h6: ["1.0625rem", { lineHeight: "1.375rem", letterSpacing: "-0.006em" }], // h3 17
+        h5: ["1.375rem", { lineHeight: "1.75rem", letterSpacing: "-0.01em" }], // h2 22
+        h4: ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.01em" }], // stat 24
+        h3: ["1.75rem", { lineHeight: "2.125rem", letterSpacing: "-0.012em" }], // h1 28
+        h2: ["2.25rem", { lineHeight: "2.625rem", letterSpacing: "-0.014em" }],
+        h1: ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.016em" }], // display 44
+        display: ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.016em" }],
       },
 
       letterSpacing: {
@@ -236,15 +170,15 @@ export default {
       },
 
       boxShadow: {
-        /* Every shadow is tinted toward Deep Flow — elevation is
-           on-brand, never neutral grey */
-        xs: "0 1px 2px rgba(6,42,59,0.06)",
-        sm: "0 1px 2px rgba(6,42,59,0.06), 0 2px 6px rgba(6,42,59,0.06)",
-        md: "0 2px 4px rgba(6,42,59,0.05), 0 6px 16px rgba(6,42,59,0.09)",
-        lg: "0 4px 8px rgba(6,42,59,0.06), 0 16px 32px rgba(6,42,59,0.12)",
-        xl: "0 8px 16px rgba(6,42,59,0.08), 0 28px 56px rgba(6,42,59,0.16)",
-        teal: "0 8px 28px rgba(17,168,160,0.28)", // hero focus only
-        inset: "inset 0 1px 2px rgba(6,42,59,0.08)",
+        /* Soft, tinted with ink — never black. */
+        xs: "0 1px 2px rgba(12,18,26,0.06)",
+        sm: "0 1px 2px rgba(12,18,26,0.06), 0 2px 6px rgba(12,18,26,0.06)",
+        md: "0 2px 4px rgba(12,18,26,0.05), 0 6px 16px rgba(12,18,26,0.09)",
+        lg: "0 4px 8px rgba(12,18,26,0.06), 0 16px 32px rgba(12,18,26,0.12)",
+        xl: "0 8px 16px rgba(12,18,26,0.08), 0 28px 56px rgba(12,18,26,0.16)",
+        brand: "0 8px 28px rgba(43,56,138,0.28)",
+        cta: "0 6px 18px rgba(233,38,42,0.28)",
+        inset: "inset 0 1px 2px rgba(12,18,26,0.08)",
       },
 
       transitionTimingFunction: {
@@ -265,7 +199,8 @@ export default {
       },
 
       spacing: {
-        13: "3.25rem", // 52px — the design system's lg control height
+        12: "3rem", // 48px — the Kenafric lg control height
+        13: "3.25rem",
       },
 
       /* The design system's layer scale, from tokens/elevation.css. Sticky

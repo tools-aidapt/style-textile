@@ -123,14 +123,14 @@ const Field = ({
   className?: string;
 }) => (
   <div className={cn("space-y-2", className)}>
-    <Label htmlFor={id} className="text-body-sm font-medium text-ink-900">
+    <Label htmlFor={id} className="text-body-sm font-medium text-neutral-900">
       {label}
-      <span className="ml-1 text-ember-500" aria-hidden="true">
+      <span className="ml-1 text-error-text" aria-hidden="true">
         *
       </span>
     </Label>
     {children}
-    {hint && !error ? <p className="text-caption text-steel-600">{hint}</p> : null}
+    {hint && !error ? <p className="text-caption text-neutral-600">{hint}</p> : null}
     {error ? (
       <p id={`${id}-error`} role="alert" className="text-body-sm text-destructive">
         {error}
@@ -155,8 +155,8 @@ const PrefixedField = ({
 }) => (
   <div
     className={cn(
-      "flex h-11 w-full items-center rounded-md border border-mist-200 bg-white transition-colors duration-fast",
-      "hover:border-mist-300 focus-within:border-teal-400",
+      "flex h-12 w-full items-center rounded-md border border-input bg-white transition-colors duration-fast",
+      "hover:border-neutral-300 focus-within:border-navy-500",
       invalid && "border-destructive hover:border-destructive",
     )}
   >
@@ -165,11 +165,11 @@ const PrefixedField = ({
 );
 
 /** The hairline between the chooser and the value it qualifies. */
-const PrefixDivider = () => <span className="h-5 w-px shrink-0 bg-mist-200" aria-hidden="true" />;
+const PrefixDivider = () => <span className="h-5 w-px shrink-0 bg-neutral-200" aria-hidden="true" />;
 
 /** The Input, stripped of the chrome PrefixedField now owns. */
 const prefixedInputClass =
-  "h-full flex-1 border-0 bg-transparent pl-2.5 font-mono tabular-nums hover:border-0 focus-visible:border-0";
+  "h-full flex-1 border-0 bg-transparent pl-2.5 tabular-nums hover:border-0 focus-visible:border-0";
 
 /**
  * The chooser itself. Closed, it shows the short code — "KES", "+254" — because
@@ -194,8 +194,8 @@ const PrefixSelect = ({
     <SelectTrigger
       aria-label={label}
       className={cn(
-        "h-full shrink-0 justify-between gap-1 rounded-l-md rounded-r-none border-0 bg-transparent pl-3 pr-2",
-        "font-mono text-caption font-medium text-ink-900 hover:border-0 focus-visible:border-0",
+        "h-full min-w-[5.5rem] shrink-0 justify-between gap-1 rounded-l-md rounded-r-none border-0 bg-transparent pl-3 pr-2 [&>span]:overflow-visible [&>span]:text-clip",
+        "text-caption font-medium text-neutral-900 hover:border-0 focus-visible:border-0",
         width,
       )}
     >
@@ -232,18 +232,18 @@ const SalaryInput = ({
         label="Salary currency"
         value={currency}
         onChange={onCurrencyChange}
-        width="w-[5.25rem]"
+        width="w-[5.5rem]"
       >
         {CURRENCIES.map((c) => (
           <SelectItem key={c.code} value={c.code}>
-            <span className="font-mono font-medium">{c.code}</span>
-            <span className="ml-2 text-steel-600">{c.name}</span>
+            <span className="font-medium">{c.code}</span>
+            <span className="ml-2 text-neutral-600">{c.name}</span>
           </SelectItem>
         ))}
       </PrefixSelect>
     ) : (
       <span
-        className="w-[5.25rem] shrink-0 pl-3 font-mono text-caption font-medium text-steel-500"
+        className="w-[5.5rem] shrink-0 pl-3 text-caption font-medium text-neutral-500"
         aria-hidden="true"
       >
         {currency}
@@ -272,10 +272,10 @@ const SalaryInput = ({
  * clips them, so the band sits flush to its edges.
  */
 const SectionRule = ({ eyebrow, title }: { eyebrow: string; title: string }) => (
-  <div className="surface-sweep-light has-grain -mx-5 -mt-5 border-b border-frost-200 px-5 py-3.5 [--grain-strength:0.35] sm:-mx-6 sm:-mt-6 sm:px-6">
-    <div className="relative z-raised space-y-1">
+  <div className="surface-sweep-light -mx-5 -mt-5 border-b border-neutral-100 px-5 py-3.5 sm:-mx-6 sm:-mt-6 sm:px-6">
+    <div className="space-y-1">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h3 className="text-h6 font-bold tracking-snug text-ink-900">{title}</h3>
+      <h3 className="text-h6 font-bold tracking-snug text-neutral-900">{title}</h3>
     </div>
   </div>
 );
@@ -474,15 +474,15 @@ export const ApplicationForm = ({
       <div
         id="apply"
         role="status"
-        className="scroll-mt-24 rounded-lg border border-mist-200 bg-white p-8 text-center shadow-sm sm:p-12"
+        className="scroll-mt-24 rounded-lg border border-neutral-200 bg-white p-8 text-center shadow-sm sm:p-12"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mist-50">
-          <Info className="h-6 w-6 text-steel-600" aria-hidden="true" />
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-50">
+          <Info className="h-6 w-6 text-neutral-600" aria-hidden="true" />
         </div>
-        <h2 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">You have already applied</h2>
-        <p className="measure mx-auto mt-3 text-body text-steel-600">
+        <h2 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">You have already applied</h2>
+        <p className="measure mx-auto mt-3 text-body text-neutral-600">
           We already have an application from this email address for{" "}
-          <span className="font-medium text-ink-900">{position.name}</span>. Your first application
+          <span className="font-medium text-neutral-900">{position.name}</span>. Your first application
           is on file and under review, so there is no need to apply again.
         </p>
 
@@ -503,18 +503,18 @@ export const ApplicationForm = ({
     return (
       <div
         id="apply"
-        className="scroll-mt-24 rounded-lg border border-mist-200 bg-white p-8 text-center shadow-sm sm:p-12"
+        className="scroll-mt-24 rounded-lg border border-neutral-200 bg-white p-8 text-center shadow-sm sm:p-12"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50">
-          <Check className="h-6 w-6 text-teal-400" aria-hidden="true" />
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-navy-50">
+          <Check className="h-6 w-6 text-navy-500" aria-hidden="true" />
         </div>
-        <h2 className="mt-6 text-h4 font-bold tracking-snug text-ink-900">Application received</h2>
-        <p className="measure mx-auto mt-3 text-body text-steel-600">
-          Thank you. Your application for <span className="font-medium text-ink-900">{position.name}</span>{" "}
+        <h2 className="mt-6 text-h4 font-bold tracking-snug text-neutral-900">Application received</h2>
+        <p className="measure mx-auto mt-3 text-body text-neutral-600">
+          Thank you. Your application for <span className="font-medium text-neutral-900">{position.name}</span>{" "}
           is with our recruitment team. If your experience matches the role, we will be in touch about
           next steps.
         </p>
-        <p className="mt-6 text-caption text-steel-500">
+        <p className="mt-6 text-caption text-neutral-500">
           Keep an eye on the inbox you gave us, including the spam folder.
         </p>
 
@@ -532,21 +532,21 @@ export const ApplicationForm = ({
   return (
     <div
       id="apply"
-      className="scroll-mt-24 overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm"
+      className="scroll-mt-24 overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm"
     >
-      {/* Water keyline — the hero anchor on this surface */}
-      <div className="h-0.5 bg-teal-400" aria-hidden="true" />
+      {/* Navy keyline across the top of the form card */}
+      <div className="h-0.5 bg-navy-500" aria-hidden="true" />
 
-      <div className="surface-sweep-light has-grain border-b border-frost-200 p-5 [--grain-strength:0.35] sm:p-6">
+      <div className="surface-sweep-light border-b border-neutral-100 p-5 sm:p-6">
         <div className="relative z-raised">
-          <h2 className="text-h4 font-bold tracking-snug text-ink-900">Apply for this role</h2>
-          <p className="mt-2 text-body text-steel-600">
+          <h2 className="text-h4 font-bold tracking-snug text-neutral-900">Apply for this role</h2>
+          <p className="mt-2 text-body text-neutral-600">
             Seven fields and two files. Everything marked with an asterisk is required.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="divide-y divide-mist-100">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="divide-y divide-neutral-100">
         <input type="hidden" {...register("openPosition")} />
 
         {/* Honeypot. Hidden from people and from assistive technology, so
@@ -600,12 +600,12 @@ export const ApplicationForm = ({
                   onChange={(v) =>
                     setValue("mobileCountry", v, { shouldValidate: true })
                   }
-                  width="w-[5.25rem]"
+                  width="w-[5.5rem]"
                 >
                   {DIAL_CODES.map((c) => (
                     <SelectItem key={c.country} value={c.country}>
-                      <span className="font-mono font-medium">{c.dial}</span>
-                      <span className="ml-2 text-steel-600">{c.name}</span>
+                      <span className="font-medium">{c.dial}</span>
+                      <span className="ml-2 text-neutral-600">{c.name}</span>
                     </SelectItem>
                   ))}
                 </PrefixSelect>
@@ -676,7 +676,7 @@ export const ApplicationForm = ({
                 placeholder="30"
                 aria-invalid={errors.noticePeriod ? true : undefined}
                 aria-describedby={errors.noticePeriod ? "noticePeriod-error" : undefined}
-                className="font-mono tabular-nums"
+                className="tabular-nums"
                 {...register("noticePeriod")}
               />
             </Field>
@@ -729,16 +729,16 @@ export const ApplicationForm = ({
           </div>
         </fieldset>
 
-        {/* Action bar. The single Ember CTA on the page — Fire is the spark,
-            and it marks the one action that matters. */}
-        <div className="flex flex-col gap-4 bg-mist-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        {/* Action bar. The single red call to action on the page, marking the
+            one action that matters. */}
+        <div className="flex flex-col gap-4 bg-neutral-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           {/* The same quiet meter the job description uses for reading
               progress: a filling hairline and a count. Two different visual
               languages for "how far through am I" on one page was one too
               many, and a bare fraction gave no sense of the distance left. */}
           <div className="flex items-center gap-3">
             <div
-              className="h-1 w-28 overflow-hidden rounded-pill bg-mist-100"
+              className="h-1 w-28 overflow-hidden rounded-pill bg-neutral-100"
               role="progressbar"
               aria-valuenow={completed}
               aria-valuemin={0}
@@ -746,12 +746,12 @@ export const ApplicationForm = ({
               aria-label="Fields completed"
             >
               <div
-                className="h-full rounded-pill bg-teal-400 transition-[width] duration-slow ease-forward"
+                className="h-full rounded-pill bg-navy-500 transition-[width] duration-slow ease-forward"
                 style={{ width: `${(completed / total) * 100}%` }}
               />
             </div>
-            <p className="text-body-sm text-steel-600" role="status" aria-live="polite">
-              <span className="font-mono font-medium tabular-nums text-ink-900">
+            <p className="text-body-sm text-neutral-600" role="status" aria-live="polite">
+              <span className="font-medium tabular-nums text-neutral-900">
                 {completed}/{total}
               </span>{" "}
               complete

@@ -122,8 +122,8 @@ export const CropFrame = ({
         aria-label="Crop your photo. Drag to move, plus and minus to zoom."
         tabIndex={0}
         className={cn(
-          "relative aspect-square w-full max-w-[18rem] touch-none select-none overflow-hidden rounded-md border border-mist-200 bg-mist-50",
-          "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-teal-200",
+          "relative aspect-square w-full max-w-[18rem] touch-none select-none overflow-hidden rounded-md border border-neutral-200 bg-neutral-50",
+          "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-navy-200",
         )}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture?.(event.pointerId);
@@ -190,7 +190,7 @@ export const CropFrame = ({
       </div>
 
       <div className="flex max-w-[18rem] items-center gap-3">
-        <span className="text-caption text-steel-600" aria-hidden="true">
+        <span className="text-caption text-neutral-600" aria-hidden="true">
           Zoom
         </span>
         <input
@@ -200,7 +200,7 @@ export const CropFrame = ({
           step={0.05}
           value={crop.zoom}
           onChange={(event) => setZoom(Number(event.target.value))}
-          className="h-9 flex-1 accent-teal-400"
+          className="h-9 flex-1 accent-navy-500"
           aria-label="Zoom"
         />
       </div>

@@ -86,7 +86,7 @@ export const ResponsibilityRepeater = ({
       <div
         className={cn(
           "overflow-hidden rounded-lg border bg-white",
-          error ? "border-l-2 border-mist-200 border-l-ember-300" : "border-mist-200",
+          error ? "border-l-2 border-neutral-200 border-l-error" : "border-neutral-200",
         )}
       >
         {/*
@@ -101,10 +101,10 @@ export const ResponsibilityRepeater = ({
           second. The columns need no accessible name of their own: every cell
           below carries its own label.
         */}
-        <div className="hidden grid-cols-[2rem_1fr_1fr_5.5rem] items-baseline gap-3 border-b border-mist-100 bg-mist-50 px-3 py-2.5 lg:grid">
+        <div className="hidden grid-cols-[2rem_1fr_1fr_5.5rem] items-baseline gap-3 border-b border-neutral-100 bg-neutral-50 px-3 py-2.5 lg:grid">
           <span aria-hidden="true" />
-          <span className="min-w-0 text-caption font-medium text-steel-700">Key responsibility</span>
-          <span className="min-w-0 text-caption font-medium text-steel-700">
+          <span className="min-w-0 text-caption font-medium text-neutral-700">Key responsibility</span>
+          <span className="min-w-0 text-caption font-medium text-neutral-700">
             Outcome – indicator of success
           </span>
           <span aria-hidden="true" />
@@ -136,9 +136,9 @@ export const ResponsibilityRepeater = ({
                   setOverIndex(null);
                 }}
                 className={cn(
-                  "grid grid-cols-1 items-start gap-3 border-b border-mist-100 p-3 last:border-b-0 lg:grid-cols-[2rem_1fr_1fr_5.5rem]",
+                  "grid grid-cols-1 items-start gap-3 border-b border-neutral-100 p-3 last:border-b-0 lg:grid-cols-[2rem_1fr_1fr_5.5rem]",
                   dragIndex === index && "opacity-60",
-                  isOver && "bg-teal-50/60",
+                  isOver && "bg-navy-50/60",
                 )}
               >
                 <div
@@ -148,7 +148,7 @@ export const ResponsibilityRepeater = ({
                     setDragIndex(null);
                     setOverIndex(null);
                   }}
-                  className="hidden h-11 cursor-grab items-center justify-center rounded-sm text-steel-400 hover:text-steel-600 active:cursor-grabbing lg:flex"
+                  className="hidden h-11 cursor-grab items-center justify-center rounded-sm text-neutral-500 hover:text-neutral-600 active:cursor-grabbing lg:flex"
                   aria-hidden="true"
                 >
                   <GripVertical className="h-4 w-4" />
@@ -157,7 +157,7 @@ export const ResponsibilityRepeater = ({
                 <div className="min-w-0 space-y-1">
                   <label
                     htmlFor={responsibilityId}
-                    className="block text-caption font-medium text-steel-700 lg:sr-only"
+                    className="block text-caption font-medium text-neutral-700 lg:sr-only"
                   >
                     Key responsibility, row {index + 1}
                   </label>
@@ -175,10 +175,10 @@ export const ResponsibilityRepeater = ({
                     placeholder={index === 0 ? "Manage the depot stock ledger" : ""}
                     aria-invalid={rowError?.responsibility ? true : undefined}
                     aria-describedby={rowError?.responsibility ? `${row.id}-r-error` : undefined}
-                    className={cn(CELL, rowError?.responsibility && "border-l-2 border-l-ember-300")}
+                    className={cn(CELL, rowError?.responsibility && "border-l-2 border-l-error")}
                   />
                   {rowError?.responsibility ? (
-                    <p id={`${row.id}-r-error`} className="text-caption font-medium text-ember-500">
+                    <p id={`${row.id}-r-error`} className="text-caption font-medium text-error-text">
                       {rowError.responsibility}
                     </p>
                   ) : null}
@@ -187,7 +187,7 @@ export const ResponsibilityRepeater = ({
                 <div className="min-w-0 space-y-1">
                   <label
                     htmlFor={outcomeId}
-                    className="block text-caption font-medium text-steel-700 lg:sr-only"
+                    className="block text-caption font-medium text-neutral-700 lg:sr-only"
                   >
                     Outcome, row {index + 1}
                   </label>
@@ -209,10 +209,10 @@ export const ResponsibilityRepeater = ({
                     placeholder={index === 0 ? "Zero unexplained variance at month end" : ""}
                     aria-invalid={rowError?.outcome ? true : undefined}
                     aria-describedby={rowError?.outcome ? `${row.id}-o-error` : undefined}
-                    className={cn(CELL, rowError?.outcome && "border-l-2 border-l-ember-300")}
+                    className={cn(CELL, rowError?.outcome && "border-l-2 border-l-error")}
                   />
                   {rowError?.outcome ? (
-                    <p id={`${row.id}-o-error`} className="text-caption font-medium text-ember-500">
+                    <p id={`${row.id}-o-error`} className="text-caption font-medium text-error-text">
                       {rowError.outcome}
                     </p>
                   ) : null}
@@ -223,7 +223,7 @@ export const ResponsibilityRepeater = ({
                     type="button"
                     onClick={() => move(index, index - 1)}
                     disabled={index === 0}
-                    className="press rounded-sm p-2 text-steel-500 hover:bg-mist-50 hover:text-ink-900 disabled:text-steel-200 disabled:hover:bg-transparent"
+                    className="press rounded-sm p-2 text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 disabled:text-neutral-200 disabled:hover:bg-transparent"
                     aria-label={`Move row ${index + 1} up`}
                   >
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export const ResponsibilityRepeater = ({
                     type="button"
                     onClick={() => move(index, index + 1)}
                     disabled={index === rows.length - 1}
-                    className="press rounded-sm p-2 text-steel-500 hover:bg-mist-50 hover:text-ink-900 disabled:text-steel-200 disabled:hover:bg-transparent"
+                    className="press rounded-sm p-2 text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 disabled:text-neutral-200 disabled:hover:bg-transparent"
                     aria-label={`Move row ${index + 1} down`}
                   >
                     <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -241,7 +241,7 @@ export const ResponsibilityRepeater = ({
                     type="button"
                     onClick={() => removeRow(index)}
                     disabled={rows.length === 1}
-                    className="press rounded-sm p-2 text-steel-500 hover:bg-ember-50 hover:text-ember-500 disabled:text-steel-200 disabled:hover:bg-transparent"
+                    className="press rounded-sm p-2 text-neutral-500 hover:bg-error-surface hover:text-error-text disabled:text-neutral-200 disabled:hover:bg-transparent"
                     aria-label={`Remove row ${index + 1}`}
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -252,14 +252,14 @@ export const ResponsibilityRepeater = ({
           })}
         </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 bg-mist-50 px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 bg-neutral-50 px-3 py-2">
           <Button type="button" variant="ghost" size="sm" onClick={() => addRow(true)} disabled={atMax}>
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add row
           </Button>
-          <p className="font-mono text-caption tabular-nums text-steel-600">
+          <p className="text-caption tabular-nums text-neutral-600">
             {rows.length} of {MAX_ROWS} rows
-            <span className="ml-2 text-steel-500">{done} complete</span>
+            <span className="ml-2 text-neutral-500">{done} complete</span>
           </p>
         </div>
       </div>

@@ -13,12 +13,12 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
       <input
         type={type}
         className={cn(
-          "flex h-11 w-full rounded-md border border-mist-200 bg-white px-3 py-2 font-sans text-body text-ink-900 transition-colors duration-fast",
-          "placeholder:text-steel-400 hover:border-mist-300",
-          "focus-visible:border-teal-400 focus-visible:outline-none",
+          "flex h-12 w-full rounded-md border border-input bg-white px-3 py-2 font-sans text-body text-neutral-900 transition-colors duration-fast",
+          "placeholder:text-neutral-500 hover:border-neutral-600",
+          "focus-visible:border-navy-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500/30",
           "aria-[invalid=true]:border-destructive",
-          "disabled:cursor-not-allowed disabled:bg-mist-50 disabled:text-steel-500",
-          "file:border-0 file:bg-transparent file:text-body-sm file:font-medium file:text-ink-900",
+          "disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-500",
+          "file:border-0 file:bg-transparent file:text-body-sm file:font-medium file:text-neutral-900",
           className,
         )}
         ref={ref}

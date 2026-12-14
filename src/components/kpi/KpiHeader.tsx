@@ -15,7 +15,7 @@ export const Panel = ({
   className?: string;
 }) => (
   <section
-    className={cn("overflow-hidden rounded-lg border border-mist-200 bg-white shadow-sm", className)}
+    className={cn("overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm", className)}
   >
     <div className="p-5 sm:p-6">{children}</div>
   </section>
@@ -61,13 +61,13 @@ export const KpiHeader = ({
       </dl>
 
       {end ? (
-        <p className="measure mt-5 text-body-sm text-ink-900">
+        <p className="measure mt-5 text-body-sm text-neutral-900">
           These KPIs are reviewed on or before <strong className="font-semibold">{end}</strong>.
         </p>
       ) : null}
 
-      <p className="measure mt-4 flex gap-2.5 text-[0.8125rem] leading-5 text-steel-600">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+      <p className="measure mt-4 flex gap-2.5 text-[0.8125rem] leading-5 text-neutral-600">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
         <span>{privacyNote}</span>
       </p>
     </Panel>
@@ -88,17 +88,17 @@ export const KpiHeader = ({
 export const AgreedSet = ({ kpis }: { kpis: AgreedKpi[] }) => (
   <Panel>
     <Eyebrow>{copy.review.agreedHeading}</Eyebrow>
-    <p className="measure mt-2 text-body-sm text-steel-600">{copy.review.agreedIntro}</p>
+    <p className="measure mt-2 text-body-sm text-neutral-600">{copy.review.agreedIntro}</p>
 
     <div className="mt-5 hidden overflow-x-auto lg:block">
       <table className="w-full border-collapse text-left">
         <thead>
-          <tr className="border-b border-mist-200">
+          <tr className="border-b border-neutral-200">
             {["Key result area", "KPI", "How it is measured", "Target", "Weight"].map((head) => (
               <th
                 key={head}
                 scope="col"
-                className="py-2 pr-4 text-caption font-medium text-steel-700 last:pr-0"
+                className="py-2 pr-4 text-caption font-medium text-neutral-700 last:pr-0"
               >
                 {head}
               </th>
@@ -107,25 +107,25 @@ export const AgreedSet = ({ kpis }: { kpis: AgreedKpi[] }) => (
         </thead>
         <tbody>
           {kpis.map((kpi) => (
-            <tr key={kpi.taskId} className="border-b border-mist-100 last:border-b-0">
-              <td className="py-3 pr-4 align-top text-body-sm text-steel-700">
+            <tr key={kpi.taskId} className="border-b border-neutral-100 last:border-b-0">
+              <td className="py-3 pr-4 align-top text-body-sm text-neutral-700">
                 {kpi.keyResultArea}
               </td>
-              <td className="py-3 pr-4 align-top text-body-sm font-medium text-ink-900">
+              <td className="py-3 pr-4 align-top text-body-sm font-medium text-neutral-900">
                 {kpi.kpi}
               </td>
-              <td className="py-3 pr-4 align-top text-[0.8125rem] leading-5 text-steel-600">
+              <td className="py-3 pr-4 align-top text-[0.8125rem] leading-5 text-neutral-600">
                 {kpi.howMeasured}
               </td>
-              <td className="py-3 pr-4 align-top text-body-sm text-steel-700">
+              <td className="py-3 pr-4 align-top text-body-sm text-neutral-700">
                 {kpi.target}
                 {kpi.targetFigure !== null ? (
-                  <span className="mt-0.5 block font-mono text-caption tabular-nums text-steel-600">
+                  <span className="mt-0.5 block text-caption tabular-nums text-neutral-600">
                     {kpi.targetFigure.toLocaleString()} {kpi.unitOfMeasure ?? ""}
                   </span>
                 ) : null}
               </td>
-              <td className="py-3 align-top font-mono text-body-sm tabular-nums text-ink-900">
+              <td className="py-3 align-top text-body-sm tabular-nums text-neutral-900">
                 {kpi.weight}%
               </td>
             </tr>
@@ -136,14 +136,14 @@ export const AgreedSet = ({ kpis }: { kpis: AgreedKpi[] }) => (
 
     <ul className="mt-5 space-y-3 lg:hidden">
       {kpis.map((kpi) => (
-        <li key={kpi.taskId} className="rounded-md border border-mist-200 p-3">
-          <p className="text-overline font-semibold uppercase text-steel-600">
+        <li key={kpi.taskId} className="rounded-md border border-neutral-200 p-3">
+          <p className="text-overline font-semibold uppercase text-red-600">
             {kpi.keyResultArea}
           </p>
-          <p className="mt-1 text-body-sm font-medium text-ink-900">{kpi.kpi}</p>
-          <p className="mt-1.5 text-[0.8125rem] leading-5 text-steel-600">{kpi.howMeasured}</p>
-          <p className="mt-1.5 text-[0.8125rem] leading-5 text-steel-700">{kpi.target}</p>
-          <p className="mt-1.5 font-mono text-caption tabular-nums text-steel-600">
+          <p className="mt-1 text-body-sm font-medium text-neutral-900">{kpi.kpi}</p>
+          <p className="mt-1.5 text-[0.8125rem] leading-5 text-neutral-600">{kpi.howMeasured}</p>
+          <p className="mt-1.5 text-[0.8125rem] leading-5 text-neutral-700">{kpi.target}</p>
+          <p className="mt-1.5 text-caption tabular-nums text-neutral-600">
             {kpi.targetFigure !== null
               ? `${kpi.targetFigure.toLocaleString()} ${kpi.unitOfMeasure ?? ""} · `
               : ""}

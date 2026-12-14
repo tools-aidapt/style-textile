@@ -87,30 +87,30 @@ const OutcomeList = ({ items }: { items: { text: string; outcome?: string }[] })
     {items.map((item, j) => (
       <li
         key={j}
-        className="overflow-hidden rounded-lg border border-mist-200 bg-white transition-colors duration-fast hover:border-teal-200"
+        className="overflow-hidden rounded-lg border border-neutral-200 bg-white transition-colors duration-fast hover:border-navy-200"
       >
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {/* The responsibility */}
           <div className="flex gap-3 p-4">
             <span
-              className="mt-px inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-teal-50 font-mono text-caption font-medium tabular-nums text-teal-700"
+              className="mt-px inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-navy-50 text-caption font-medium tabular-nums text-navy-500"
               aria-hidden="true"
             >
               {j + 1}
             </span>
-            <p className="text-body-sm font-semibold leading-relaxed text-ink-900">{item.text}</p>
+            <p className="text-body-sm font-semibold leading-relaxed text-neutral-900">{item.text}</p>
           </div>
 
           {/* The outcome, on the same row and visibly the answer to it */}
           {item.outcome ? (
-            <div className="flex gap-2.5 border-t border-mist-100 bg-mist-50/60 p-4 md:border-l md:border-t-0">
+            <div className="flex gap-2.5 border-t border-neutral-100 bg-neutral-50/60 p-4 md:border-l md:border-t-0">
               <ArrowRight
-                className="mt-0.5 hidden h-4 w-4 shrink-0 text-teal-400 md:block"
+                className="mt-0.5 hidden h-4 w-4 shrink-0 text-navy-500 md:block"
                 aria-hidden="true"
               />
-              <Target className="mt-0.5 h-4 w-4 shrink-0 text-teal-400 md:hidden" aria-hidden="true" />
-              <p className="text-caption leading-relaxed text-steel-600">
-                <span className="mr-1 font-semibold uppercase tracking-wider text-teal-700">
+              <Target className="mt-0.5 h-4 w-4 shrink-0 text-navy-500 md:hidden" aria-hidden="true" />
+              <p className="text-caption leading-relaxed text-neutral-600">
+                <span className="mr-1 font-semibold uppercase tracking-wider text-navy-500">
                   Outcome
                 </span>
                 {item.outcome}
@@ -142,10 +142,10 @@ const ItemList = ({
       {items.map((item, j) => (
         <li
           key={j}
-          className="flex items-start gap-3 rounded-lg border border-mist-200 bg-white px-4 py-3 transition-colors duration-fast hover:border-teal-200"
+          className="flex items-start gap-3 rounded-lg border border-neutral-200 bg-white px-4 py-3 transition-colors duration-fast hover:border-navy-200"
         >
-          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-teal-500" aria-hidden="true" />
-          <p className="text-body-sm leading-relaxed text-ink-900">{item.text}</p>
+          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden="true" />
+          <p className="text-body-sm leading-relaxed text-neutral-900">{item.text}</p>
         </li>
       ))}
     </ul>
@@ -158,7 +158,7 @@ const Blocks = ({ blocks, style }: { blocks: Block[]; style: SectionStyle }) => 
     {blocks.map((block, i) => {
       if (block.kind === "para") {
         return (
-          <p key={i} className="text-body-sm leading-relaxed text-steel-700">
+          <p key={i} className="text-body-sm leading-relaxed text-neutral-700">
             {block.text}
           </p>
         );
@@ -202,17 +202,17 @@ const SectionCard = ({
 }) => {
   const Icon = style.icon;
   return (
-    <section className="group relative overflow-hidden rounded-xl border border-mist-200 bg-white shadow-sm transition-[border-color,box-shadow] duration-base ease-forward hover:border-teal-200 hover:shadow-md">
-      {/* The water keyline grows in on hover, as on the board's cards */}
+    <section className="group relative overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-[border-color,box-shadow] duration-base ease-forward hover:border-navy-200 hover:shadow-md">
+      {/* The navy keyline grows in on hover, as on the board's cards */}
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-0.5 bg-teal-400 opacity-0 transition-opacity duration-base ease-forward group-hover:opacity-100"
+        className="absolute inset-y-0 left-0 w-0.5 bg-navy-500 opacity-0 transition-opacity duration-base ease-forward group-hover:opacity-100"
       />
-      <div className="flex items-center gap-3 border-b border-mist-100 px-5 py-4 sm:px-6">
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-600 transition-colors duration-fast group-hover:bg-teal-100">
+      <div className="flex items-center gap-3 border-b border-neutral-100 px-5 py-4 sm:px-6">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy-600 transition-colors duration-fast group-hover:bg-navy-100">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
-        <h2 className="font-display text-h5 font-bold tracking-snug text-ink-900">{title}</h2>
+        <h2 className="font-display text-h5 font-bold tracking-snug text-neutral-900">{title}</h2>
       </div>
       <div className="px-5 py-5 sm:px-6">{children}</div>
     </section>
@@ -349,7 +349,7 @@ export const JobDescription = ({
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex items-center gap-3">
           <div
-            className="h-1 w-28 overflow-hidden rounded-pill bg-mist-100"
+            className="h-1 w-28 overflow-hidden rounded-pill bg-neutral-100"
             role="progressbar"
             aria-valuenow={read.size}
             aria-valuemin={0}
@@ -357,23 +357,23 @@ export const JobDescription = ({
             aria-label="Sections read"
           >
             <div
-              className="h-full rounded-pill bg-teal-400 transition-[width] duration-slow ease-forward"
+              className="h-full rounded-pill bg-navy-500 transition-[width] duration-slow ease-forward"
               style={{ width: `${(read.size / sections.length) * 100}%` }}
             />
           </div>
-          <p className="text-caption text-steel-600" aria-live="polite">
+          <p className="text-caption text-neutral-600" aria-live="polite">
             {complete ? (
-              <span className="inline-flex items-center gap-1.5 font-medium text-teal-700">
+              <span className="inline-flex items-center gap-1.5 font-medium text-navy-500">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 Full description read
               </span>
             ) : (
               <>
-                <span className="font-mono font-medium tabular-nums text-ink-900">
+                <span className="font-medium tabular-nums text-neutral-900">
                   {read.size}
                 </span>{" "}
                 of{" "}
-                <span className="font-mono font-medium tabular-nums text-ink-900">
+                <span className="font-medium tabular-nums text-neutral-900">
                   {sections.length}
                 </span>{" "}
                 sections read
@@ -385,7 +385,7 @@ export const JobDescription = ({
         <button
           type="button"
           onClick={toggleAll}
-          className="press tap-44 -mx-2 inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-caption font-medium text-teal-700 transition-colors duration-fast hover:bg-teal-50"
+          className="press tap-44 -mx-2 inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-caption font-medium text-navy-500 transition-colors duration-fast hover:bg-navy-50"
         >
           {allOpen ? (
             <ChevronsDownUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -410,29 +410,29 @@ export const JobDescription = ({
             <AccordionPrimitive.Item
               key={section.id}
               value={section.id}
-              className="ring-outline group overflow-hidden rounded-lg border border-mist-200 bg-white transition-colors duration-fast data-[state=open]:border-teal-200 hover:border-teal-200"
+              className="ring-outline group overflow-hidden rounded-lg border border-neutral-200 bg-white transition-colors duration-fast data-[state=open]:border-navy-200 hover:border-navy-200"
             >
               <AccordionPrimitive.Header>
-                <AccordionPrimitive.Trigger className="press flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-fast hover:bg-teal-50/60 data-[state=open]:bg-teal-50/40 focus-visible:outline-none">
-                  {/* Water keyline grows forward on hover and stays while open */}
+                <AccordionPrimitive.Trigger className="press flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-fast hover:bg-navy-50/60 data-[state=open]:bg-navy-50/40 focus-visible:outline-none">
+                  {/* Navy keyline grows forward on hover and stays while open */}
                   <span
                     aria-hidden="true"
-                    className="h-6 w-0.5 shrink-0 rounded-pill bg-teal-400 opacity-0 transition-all duration-base ease-forward group-hover:opacity-100 group-data-[state=open]:opacity-100"
+                    className="h-6 w-0.5 shrink-0 rounded-pill bg-navy-500 opacity-0 transition-all duration-base ease-forward group-hover:opacity-100 group-data-[state=open]:opacity-100"
                   />
 
                   {/* Fixed square, so every title starts on the same x whatever
                       the icon's own drawn width */}
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-600 transition-colors duration-fast group-data-[state=open]:bg-teal-100">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy-600 transition-colors duration-fast group-data-[state=open]:bg-navy-100">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-body font-semibold tracking-snug text-ink-900">
+                    <span className="block font-display text-body font-semibold tracking-snug text-neutral-900">
                       {section.title}
                     </span>
                     {section.points > 0 ? (
-                      <span className="mt-0.5 block text-caption text-steel-600">
-                        <span className="font-mono tabular-nums">{section.points}</span>{" "}
+                      <span className="mt-0.5 block text-caption text-neutral-600">
+                        <span className="tabular-nums">{section.points}</span>{" "}
                         {section.points === 1 ? "point" : "points"}
                       </span>
                     ) : null}
@@ -440,16 +440,16 @@ export const JobDescription = ({
 
                   {isRead ? (
                     <span
-                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-circle bg-teal-50"
+                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-circle bg-navy-50"
                       title="Read"
                     >
-                      <Check className="h-3 w-3 text-teal-600" aria-hidden="true" />
+                      <Check className="h-3 w-3 text-navy-600" aria-hidden="true" />
                       <span className="sr-only">Read</span>
                     </span>
                   ) : null}
 
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-steel-500 transition-transform duration-base ease-chevron group-data-[state=open]:rotate-180"
+                    className="h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-base ease-chevron group-data-[state=open]:rotate-180"
                     aria-hidden="true"
                   />
                 </AccordionPrimitive.Trigger>
@@ -462,7 +462,7 @@ export const JobDescription = ({
                   "motion-reduce:animate-none",
                 )}
               >
-                <div className="border-t border-mist-100 bg-mist-50/40 px-4 pb-5 pt-4 sm:pl-[4.625rem]">
+                <div className="border-t border-neutral-100 bg-neutral-50/40 px-4 pb-5 pt-4 sm:pl-[4.625rem]">
                   <Blocks blocks={section.blocks} style={style} />
                 </div>
               </AccordionPrimitive.Content>

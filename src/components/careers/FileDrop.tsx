@@ -95,10 +95,10 @@ export const FileDrop = ({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={inputId} className="block text-body-sm font-medium text-ink-900">
+      <label htmlFor={inputId} className="block text-body-sm font-medium text-neutral-900">
         {label}
         {required ? (
-          <span className="ml-1 text-ember-500" aria-hidden="true">
+          <span className="ml-1 text-error-text" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -129,8 +129,8 @@ export const FileDrop = ({
         className={cn(
           "rounded-md border border-dashed p-6 text-center transition-colors duration-fast",
           isOver
-            ? "border-teal-400 bg-teal-50 ring-2 ring-teal-200"
-            : "border-mist-200 bg-mist-50/50 hover:border-mist-300",
+            ? "border-navy-500 bg-navy-50 ring-2 ring-navy-200"
+            : "border-neutral-200 bg-neutral-50/50 hover:border-neutral-300",
           shownError && "border-destructive bg-destructive/5",
         )}
       >
@@ -154,17 +154,17 @@ export const FileDrop = ({
                 className="h-24 w-24 rounded-md object-cover shadow-sm"
               />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50">
-                <FileText className="h-5 w-5 text-teal-400" aria-hidden="true" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-50">
+                <FileText className="h-5 w-5 text-navy-500" aria-hidden="true" />
               </div>
             )}
 
             <div className="min-w-0">
-              <p className="flex items-center justify-center gap-1.5 text-body-sm font-medium text-ink-900">
-                <Check className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+              <p className="flex items-center justify-center gap-1.5 text-body-sm font-medium text-neutral-900">
+                <Check className="h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
                 <span className="truncate">{file.name}</span>
               </p>
-              <p className="mt-0.5 font-mono text-caption tabular-nums text-steel-600">
+              <p className="mt-0.5 text-caption tabular-nums text-neutral-600">
                 {formatSize(file.size)}
               </p>
             </div>
@@ -175,7 +175,7 @@ export const FileDrop = ({
                 variant="ghost"
                 size="sm"
                 onClick={() => inputRef.current?.click()}
-                className="text-teal-700"
+                className="text-navy-500"
               >
                 Replace
               </Button>
@@ -184,7 +184,7 @@ export const FileDrop = ({
                 variant="ghost"
                 size="sm"
                 onClick={clear}
-                className="text-steel-600"
+                className="text-neutral-600"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 Remove
@@ -193,11 +193,11 @@ export const FileDrop = ({
           </div>
         ) : (
           <label htmlFor={inputId} className="block cursor-pointer">
-            <Upload className="mx-auto h-6 w-6 text-steel-500" aria-hidden="true" />
-            <p className="mt-3 text-body-sm text-steel-600">
-              Drop a file here, or <span className="font-semibold text-teal-700">browse</span>
+            <Upload className="mx-auto h-6 w-6 text-neutral-500" aria-hidden="true" />
+            <p className="mt-3 text-body-sm text-neutral-600">
+              Drop a file here, or <span className="font-semibold text-navy-500">browse</span>
             </p>
-            <p className="mt-1 text-caption text-steel-500">{hint}</p>
+            <p className="mt-1 text-caption text-neutral-500">{hint}</p>
           </label>
         )}
       </div>

@@ -38,18 +38,18 @@ const OnboardingPage = () => {
       mainClassName="pb-20"
     >
       <div className="mx-auto w-full max-w-form">
-        {/* The one landmark gradient: cropped, Water-led, grain-welded, and
+        {/* The one landmark tile: flat navy 50 with a navy top bar, and
             deliberately shallow — every row it takes is a row of the form
             pushed below the fold on a 360px screen. */}
-        <section className="surface-flow-light has-grain mt-5 overflow-hidden rounded-lg border border-frost-200 [--grain-strength:0.5] print:hidden">
-          <div className="relative z-raised px-5 py-4 sm:px-6 sm:py-5">
-            <p className="text-overline font-semibold uppercase text-steel-600">
+        <section className="surface-flow-light mt-5 overflow-hidden rounded-lg border border-neutral-100 print:hidden">
+          <div className="px-5 py-4 sm:px-6 sm:py-5">
+            <p className="text-overline font-semibold uppercase text-red-600">
               Kenafric Group · New joiner
             </p>
-            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-ink-900">
+            <h1 className="mt-1 max-w-measure text-h5 font-extrabold tracking-tight text-neutral-900">
               {session?.fullName ? `Welcome, ${session.fullName.split(" ")[0]}` : copy.pageTitle}
             </h1>
-            <p className="measure mt-1.5 text-caption text-steel-700">{copy.pageIntro}</p>
+            <p className="measure mt-1.5 text-caption text-neutral-700">{copy.pageIntro}</p>
           </div>
         </section>
 

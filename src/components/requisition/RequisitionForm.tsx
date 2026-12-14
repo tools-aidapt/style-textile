@@ -102,33 +102,20 @@ const Card = ({
      * It was clipping the people pickers' option lists: a combobox in section
      * B opened downward and was cut off at the card's bottom edge, showing a
      * row and a half. The only thing the clip was doing was rounding the
-     * gradient header's top corners, which the header can do itself — 11px,
+     * header band's top corners, which the header can do itself — 11px,
      * because the section's own 12px radius has a 1px border inside it.
      */
-    className="scroll-mt-24 rounded-lg border border-mist-200 bg-white shadow-sm [animation-duration:var(--dur-base)] [animation-timing-function:var(--ease-entrance)] animate-in fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none"
+    className="scroll-mt-24 rounded-lg border border-neutral-100 bg-white shadow-sm [animation-duration:var(--dur-base)] [animation-timing-function:var(--ease-entrance)] animate-in fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none"
   >
-    {/*
-      The header earns a gradient, and it is the diagonal sweep rather than the
-      flow gradient the page hero carries.
-
-      The sweep is the system's panel-strength recipe — frost into white at
-      135°, which over a wide short strip reads as a wash on the leading edge
-      fading out to the right, so it carries the eye forward the way the
-      chevron does. The richer flow gradient is a landmark, used once on a
-      view; six of them under one hero would be six things competing to be the
-      focal point, and the section title is not the focal point of a form.
-
-      Grain is welded over it at a third strength: every gradient in the system
-      carries film grain, and on a band this shallow full strength reads as
-      noise rather than texture. The hairline moves to frost so the header's
-      bottom edge belongs to the surface above it rather than cutting it off.
-    */}
-    <header className="surface-sweep-light has-grain rounded-t-[11px] border-b border-frost-200 px-4 py-3 [--grain-strength:0.35] sm:px-5">
+    {/* A flat neutral band: the section title is not the focal point of a form,
+        so the header stays quiet. 11px top radius, because the section's own
+        12px radius has a 1px border inside it. */}
+    <header className="surface-sweep-light rounded-t-[11px] border-b border-neutral-100 px-4 py-3 sm:px-5">
       <div className="relative z-raised">
-        <p className="text-overline font-semibold uppercase text-steel-600">Section {letter}</p>
-        <h2 className="mt-0.5 text-h6 font-bold tracking-snug text-ink-900">{title}</h2>
+        <p className="text-overline font-semibold uppercase text-red-600">Section {letter}</p>
+        <h2 className="mt-0.5 text-h6 font-bold tracking-snug text-neutral-900">{title}</h2>
         {intro ? (
-          <p className="measure mt-1 text-[0.75rem] leading-4 text-steel-700">{intro}</p>
+          <p className="measure mt-1 text-[0.75rem] leading-4 text-neutral-700">{intro}</p>
         ) : null}
       </div>
     </header>
@@ -531,8 +518,8 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
         made-up requisition reaches ClickUp.
       */}
       {canPrefill ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-mist-200 bg-mist-50 px-4 py-2">
-          <p className="text-caption text-steel-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-neutral-200 bg-neutral-50 px-4 py-2">
+          <p className="text-caption text-neutral-600">
             Sample content is available for reviewing this form. It is not real, and this control
             does not exist in production.
           </p>
@@ -552,8 +539,8 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
 
       {/* The draft bar. Quiet, and always offering the way out. */}
       {restored ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-frost-200 bg-frost-50 px-4 py-2">
-          <p className="text-caption text-steel-700">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-neutral-100 bg-navy-50 px-4 py-2">
+          <p className="text-caption text-neutral-700">
             Draft from {relativeTime(restored)} restored
           </p>
           <div className="flex items-center gap-2">
@@ -565,7 +552,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                 setTouched(new Set());
                 setRestored(null);
               }}
-              className="press tap-44 inline-flex min-h-9 items-center gap-1.5 rounded-md px-1 text-caption font-medium text-teal-700 hover:underline"
+              className="press tap-44 inline-flex min-h-9 items-center gap-1.5 rounded-md px-1 text-caption font-medium text-navy-500 hover:underline"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Discard it
@@ -573,7 +560,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
             <button
               type="button"
               onClick={() => setRestored(null)}
-              className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-steel-600 hover:bg-white/60 hover:text-ink-900"
+              className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-neutral-600 hover:bg-white/60 hover:text-neutral-900"
               aria-label="Dismiss"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -655,8 +642,11 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                 <Reveal
                   when={needsReplacementDetails(values)}
                   className={cn(
-                    "sm:col-span-2",
-                    !needsReplacementDetails(values) && "col-start-1 row-start-1",
+                    // `col-[1/span_2]` sets start and span together. A bare
+                    // `sm:col-span-2` resets the start to auto, which dropped
+                    // this out of its cell and left phantom grid tracks.
+                    "sm:col-[1/span_2]",
+                    !needsReplacementDetails(values) && "row-start-1",
                   )}
                 >
                   <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
@@ -707,7 +697,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                     "-mt-4 sm:mt-6",
                     needsReplacementDetails(values)
                       ? "lg:col-start-3 lg:-mt-4"
-                      : "sm:col-start-2 sm:row-start-1 lg:col-span-2",
+                      : "sm:col-[2/span_2] sm:row-start-1",
                   )}
                 >
                   <InlineNote>
@@ -961,7 +951,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                 onEditField={editField}
               />
 
-              <div className="space-y-5 rounded-lg border border-mist-200 bg-white p-4 shadow-sm sm:p-5">
+              <div className="space-y-5 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
                 {/* Advisories: a warning the manager can acknowledge and submit
                     anyway. A rejected submission means retyping four long-text
                     fields, and the next requisition arrives by email instead. */}
@@ -973,19 +963,19 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                         className={cn(
                           "rounded-md border px-4 py-3",
                           advisory.needsAck
-                            ? "border-sand-200 bg-warmmist-50"
-                            : "border-mist-200 bg-mist-50",
+                            ? "border-neutral-200 bg-neutral-50"
+                            : "border-neutral-200 bg-neutral-50",
                         )}
                       >
-                        <p className="flex gap-2 text-caption text-ink-900">
+                        <p className="flex gap-2 text-caption text-neutral-900">
                           <AlertTriangle
-                            className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                             aria-hidden="true"
                           />
                           <span>{advisory.message}</span>
                         </p>
                         {advisory.needsAck ? (
-                          <label className="mt-1 flex min-h-10 cursor-pointer items-center gap-2 pl-6 text-[0.75rem] text-steel-700">
+                          <label className="mt-1 flex min-h-10 cursor-pointer items-center gap-2 pl-6 text-[0.75rem] text-neutral-700">
                             <input
                               type="checkbox"
                               checked={acknowledged.includes(advisory.id)}
@@ -996,7 +986,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                                     : current.filter((id) => id !== advisory.id),
                                 )
                               }
-                              className="h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-mist-300 accent-teal-400"
+                              className="h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-neutral-300 accent-navy-500"
                             />
                             I've checked this and it's right
                           </label>
@@ -1010,14 +1000,14 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                 {looseIssues.length > 0 ? (
                   <div
                     role="alert"
-                    className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-4 py-3"
+                    className="rounded-md border-l-2 border-error bg-error-surface px-4 py-3"
                   >
-                    <p className="text-caption font-medium text-ink-900">
+                    <p className="text-caption font-medium text-neutral-900">
                       The requisition was not accepted
                     </p>
                     <ul className="mt-1 space-y-1">
                       {looseIssues.map((issue) => (
-                        <li key={`${issue.path}-${issue.code}`} className="text-caption text-steel-700">
+                        <li key={`${issue.path}-${issue.code}`} className="text-caption text-neutral-700">
                           {issue.message}
                         </li>
                       ))}
@@ -1028,7 +1018,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                 {state.status === "failed" ? (
                   <div
                     role="alert"
-                    className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-4 py-3 text-caption text-ink-900"
+                    className="rounded-md border-l-2 border-error bg-error-surface px-4 py-3 text-caption text-neutral-900"
                   >
                     <p>{state.message}</p>
                     {/* A retry reuses the same submissionId, so it cannot raise a
@@ -1055,7 +1045,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
       </div>
 
       {/* ---- Footer: always visible, never scrolled past -------------- */}
-      <div className="mt-4 shrink-0 border-t border-mist-200 pt-4">
+      <div className="mt-4 shrink-0 border-t border-neutral-200 pt-4">
         {step < STEP_REVIEW ? (
           <div className="flex items-center justify-between gap-3">
             <Button
@@ -1094,7 +1084,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
               <div className="min-w-0 text-caption">
                 {attempted && invalidFields.length > 0 ? (
                   <div className="space-y-1">
-                    <p className="font-medium text-ember-500">
+                    <p className="font-medium text-error-text">
                       {invalidFields.length} field{invalidFields.length === 1 ? "" : "s"} need
                       {invalidFields.length === 1 ? "s" : ""} attention
                     </p>
@@ -1104,7 +1094,7 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                           <button
                             type="button"
                             onClick={() => editField(key)}
-                            className="press tap-44 inline-flex min-h-8 items-center text-caption font-medium text-teal-700 hover:underline"
+                            className="press tap-44 inline-flex min-h-8 items-center text-caption font-medium text-navy-500 hover:underline"
                           >
                             {fieldSpec(key).label}
                           </button>
@@ -1113,18 +1103,18 @@ export const RequisitionForm = ({ schema }: { schema: RequisitionSchema }) => {
                     </ul>
                   </div>
                 ) : standing.length > 0 && attempted ? (
-                  <p className="text-steel-700">
+                  <p className="text-neutral-700">
                     Confirm the {standing.length === 1 ? "warning" : "warnings"} above, then submit.
                   </p>
                 ) : (
-                  <p className="text-steel-600">
+                  <p className="text-neutral-600">
                     HR reviews this, then the HR Head, then the Director.
                   </p>
                 )}
               </div>
             </div>
 
-            {/* The one Ember CTA on the page — Fire is the spark */}
+            {/* The one red CTA on the page */}
             <Button type="submit" variant="cta" size="lg" disabled={busy} className="w-full sm:w-auto">
               {busy ? (
                 <>

@@ -207,7 +207,7 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
 
         <ol className="mt-6 space-y-4">
           {kpis.map((kpi, index) => (
-            <li key={kpi.taskId} className="rounded-lg border border-mist-200 p-4 sm:p-5">
+            <li key={kpi.taskId} className="rounded-lg border border-neutral-200 p-4 sm:p-5">
               <ReviewRow
                 kpi={kpi}
                 index={index + 1}
@@ -237,14 +237,14 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
              * manager paraphrasing from memory loses them.
              */}
             <Eyebrow>{copy.review.talentHeading}</Eyebrow>
-            <p className="measure mt-2 text-body-sm text-steel-600">{copy.review.talentIntro}</p>
+            <p className="measure mt-2 text-body-sm text-neutral-600">{copy.review.talentIntro}</p>
 
             <div className="mt-6 space-y-6">
               <fieldset>
-                <legend className="text-caption font-medium text-ink-900">
+                <legend className="text-caption font-medium text-neutral-900">
                   {copy.review.capacityLabel}
                 </legend>
-                <p className="measure mt-1 text-[0.75rem] leading-4 text-steel-600">
+                <p className="measure mt-1 text-[0.75rem] leading-4 text-neutral-600">
                   {copy.review.capacityHelp}
                 </p>
                 <div className="mt-3 space-y-3">
@@ -262,10 +262,10 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
               </fieldset>
 
               <fieldset>
-                <legend className="text-caption font-medium text-ink-900">
+                <legend className="text-caption font-medium text-neutral-900">
                   {copy.review.aspirationsLabel}
                 </legend>
-                <p className="measure mt-1 text-[0.75rem] leading-4 text-steel-600">
+                <p className="measure mt-1 text-[0.75rem] leading-4 text-neutral-600">
                   {copy.review.aspirationsHelp}
                 </p>
                 <div className="mt-3 space-y-3">
@@ -331,9 +331,9 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
             <Eyebrow>{copy.review.totalsHeading}</Eyebrow>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-caption text-steel-600">{copy.review.totalWeighted}</dt>
+                <dt className="text-caption text-neutral-600">{copy.review.totalWeighted}</dt>
                 <dd
-                  className="mt-0.5 font-mono text-h5 font-semibold tabular-nums text-ink-900"
+                  className="mt-0.5 text-h5 font-semibold tabular-nums text-neutral-900"
                   aria-live="polite"
                 >
                   {totals.weighted === null
@@ -343,8 +343,8 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
               </div>
               {context.hr ? (
                 <div>
-                  <dt className="text-caption text-steel-600">{copy.review.totalFinal}</dt>
-                  <dd className="mt-0.5 font-mono text-h5 font-semibold tabular-nums text-ink-900">
+                  <dt className="text-caption text-neutral-600">{copy.review.totalFinal}</dt>
+                  <dd className="mt-0.5 text-h5 font-semibold tabular-nums text-neutral-900">
                     {finalScore === null
                       ? copy.review.scorePending
                       : `${finalScore} / ${totals.weightBasis}`}
@@ -354,7 +354,7 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
             </dl>
 
             {totals.weighted === null ? (
-              <p className="mt-3 text-body-sm text-steel-700">{copy.review.totalPending}</p>
+              <p className="mt-3 text-body-sm text-neutral-700">{copy.review.totalPending}</p>
             ) : null}
 
             {/*
@@ -363,13 +363,13 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
              * reads 62 as out of 100 when it is out of 80.
              */}
             {totals.weightBasis !== 100 ? (
-              <p className="measure mt-3 text-body-sm text-ember-500">
+              <p className="measure mt-3 text-body-sm text-error-text">
                 {copy.review.totalBasis(totals.weightBasis)}
               </p>
             ) : null}
 
-            <p className="measure mt-4 flex gap-2.5 text-[0.8125rem] leading-5 text-steel-600">
-              <PenLine className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+            <p className="measure mt-4 flex gap-2.5 text-[0.8125rem] leading-5 text-neutral-600">
+              <PenLine className="mt-0.5 h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />
               <span>{copy.review.signOffNote}</span>
             </p>
           </Panel>
@@ -379,22 +379,22 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
       <Panel>
         <div aria-live="polite">
           {attempted && missing.length ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">
+                <p className="text-body-sm font-semibold text-neutral-900">
                   {copy.incompleteHeading(missing.length)}
                 </p>
-                <p className="mt-1 text-[0.8125rem] leading-5 text-steel-700">
+                <p className="mt-1 text-[0.8125rem] leading-5 text-neutral-700">
                   {copy.incompleteBody}
                 </p>
                 <button
                   type="button"
                   onClick={() => focusKey(missing[0])}
-                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-teal-700 underline underline-offset-4"
+                  className="press mt-2 rounded-sm text-[0.8125rem] font-semibold text-navy-500 underline underline-offset-4"
                 >
                   {copy.incompleteJump}
                 </button>
@@ -403,10 +403,10 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
           ) : null}
 
           {looseIssues.length ? (
-            <div className="mb-5 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <ul className="space-y-1.5">
                 {looseIssues.map((issue, index) => (
-                  <li key={index} className="text-body-sm text-ink-900">
+                  <li key={index} className="text-body-sm text-neutral-900">
                     {issue.message}
                   </li>
                 ))}
@@ -415,14 +415,14 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
           ) : null}
 
           {state.status === "failed" ? (
-            <div className="mb-5 flex gap-3 rounded-md border border-ember-200 bg-ember-50/50 p-4">
+            <div className="mb-5 flex gap-3 rounded-md border border-error/30 bg-error-surface/50 p-4">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="text-body-sm font-semibold text-ink-900">{copy.failedHeading}</p>
-                <p className="measure mt-1 text-[0.8125rem] leading-5 text-steel-700">
+                <p className="text-body-sm font-semibold text-neutral-900">{copy.failedHeading}</p>
+                <p className="measure mt-1 text-[0.8125rem] leading-5 text-neutral-700">
                   {state.message}
                 </p>
               </div>
@@ -431,7 +431,7 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-caption tabular-nums text-steel-600">
+          <p className="text-caption tabular-nums text-neutral-600">
             {kpis.length} KPIs · {totals.weightBasis}% of weight
           </p>
           <Button type="submit" size="lg" disabled={busy}>
@@ -444,7 +444,7 @@ export const ReviewForm = ({ token, context }: { token: string; context: KpiCont
           </Button>
         </div>
 
-        <p className="mt-3 text-caption text-steel-500">{copy.requiredNote}</p>
+        <p className="mt-3 text-caption text-neutral-500">{copy.requiredNote}</p>
       </Panel>
     </form>
   );
@@ -488,12 +488,12 @@ const ReviewRow = ({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-overline font-semibold uppercase text-steel-600">
+        <p className="text-overline font-semibold uppercase text-red-600">
           {index}. {kpi.keyResultArea}
         </p>
-        <p className="mt-1 text-body-sm font-semibold text-ink-900">{kpi.kpi}</p>
-        <p className="mt-1 text-[0.8125rem] leading-5 text-steel-600">{kpi.target}</p>
-        <p className="mt-1 font-mono text-caption tabular-nums text-steel-600">
+        <p className="mt-1 text-body-sm font-semibold text-neutral-900">{kpi.kpi}</p>
+        <p className="mt-1 text-[0.8125rem] leading-5 text-neutral-600">{kpi.target}</p>
+        <p className="mt-1 text-caption tabular-nums text-neutral-600">
           {kpi.targetFigure !== null
             ? `Target ${kpi.targetFigure.toLocaleString()} ${kpi.unitOfMeasure ?? ""} · `
             : `${kpi.measurementType} · `}
@@ -508,12 +508,12 @@ const ReviewRow = ({
          * because the mid note and the final note are both evidence.
          */}
         {final && (kpi.progress || kpi.midReviewNotes) ? (
-          <div className="mt-3 rounded-md border border-mist-200 bg-mist-50 p-3">
-            <p className="text-caption font-medium text-steel-700">
+          <div className="mt-3 rounded-md border border-neutral-200 bg-neutral-50 p-3">
+            <p className="text-caption font-medium text-neutral-700">
               At the mid review{kpi.progress ? `: ${kpi.progress}` : ""}
             </p>
             {kpi.midReviewNotes ? (
-              <p className="measure mt-1 text-[0.8125rem] leading-5 text-steel-600">
+              <p className="measure mt-1 text-[0.8125rem] leading-5 text-neutral-600">
                 {kpi.midReviewNotes}
               </p>
             ) : null}
@@ -544,15 +544,15 @@ const ReviewRow = ({
                * 30 against a target of 45 sees 67% before they rate it a 4.
                */}
               <div className="self-end">
-                <p className="text-caption font-medium text-ink-900">{copy.review.scoreLabel}</p>
+                <p className="text-caption font-medium text-neutral-900">{copy.review.scoreLabel}</p>
                 <p
-                  className="mt-1.5 flex h-11 items-center rounded-md border border-mist-200 bg-mist-50 px-3 font-mono text-body tabular-nums text-ink-900"
+                  className="mt-1.5 flex h-11 items-center rounded-md border border-neutral-200 bg-neutral-50 px-3 text-body tabular-nums text-neutral-900"
                   aria-live="polite"
                 >
                   {asPercent(score?.score ?? null) ?? copy.review.scorePending}
                 </p>
                 {score?.uncapped ? (
-                  <p className="mt-1 text-[0.75rem] leading-4 text-steel-600">
+                  <p className="mt-1 text-[0.75rem] leading-4 text-neutral-600">
                     {copy.review.scoreCapped(`${Math.round(score.uncapped * 100)}%`)}
                   </p>
                 ) : null}

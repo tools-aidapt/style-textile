@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Briefcase, Building2, ChevronRight, MapPin } from "lucide-react";
+import { ArrowRight, Briefcase, Building2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PageShell, SectionLabel } from "@/components/AppShell";
@@ -11,7 +11,7 @@ import { deadlineNote, type Position } from "./position";
 
 /** The way to the form. One component, so the masthead and the close agree. */
 const ApplyNow = ({ position, size }: { position: Position; size?: "lg" }) => (
-  <Button asChild size={size} className="group">
+  <Button asChild variant="cta" size={size} className="group w-full sm:w-auto">
     <Link to={applyPath(position.id)}>
       Apply now
       <ArrowRight
@@ -45,26 +45,23 @@ export const PositionDetail = ({ position }: { position: Position }) => {
       mainClassName="pb-16"
     >
       {/* The landmark tile: what the role is, and the way in */}
-      <section className="surface-flow-light has-grain mt-6 overflow-hidden rounded-xl border border-frost-200 [--grain-strength:0.5] lg:mt-8">
-        <div className="relative z-raised flex flex-col gap-6 px-6 py-8 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
+      <section className="surface-flow-light mt-6 overflow-hidden rounded-xl border border-neutral-100 lg:mt-8">
+        <div className="flex flex-col gap-6 px-6 py-8 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <p className="flex items-center gap-1 text-overline font-semibold uppercase tracking-wider text-teal-700">
-              <ChevronRight className="h-3 w-3" aria-hidden="true" />
-              Job title
-            </p>
-            <h1 className="mt-2 text-balance text-h2 font-extrabold tracking-tighter text-ink-900">
+            <p className="text-overline font-semibold uppercase text-red-600">Job title</p>
+            <h1 className="mt-2 text-balance text-h3 font-extrabold tracking-tighter text-neutral-900 sm:text-h2">
               {position.name}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               {position.company ? (
-                <p className="flex items-center gap-2 text-body text-steel-700">
-                  <Building2 className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                <p className="flex items-center gap-2 text-body text-neutral-700">
+                  <Building2 className="h-4 w-4 text-navy-600" aria-hidden="true" />
                   {position.company}
                 </p>
               ) : null}
               {position.location ? (
-                <p className="flex items-center gap-2 text-body text-steel-700">
-                  <MapPin className="h-4 w-4 text-teal-500" aria-hidden="true" />
+                <p className="flex items-center gap-2 text-body text-neutral-700">
+                  <MapPin className="h-4 w-4 text-navy-600" aria-hidden="true" />
                   {position.location}
                 </p>
               ) : null}
@@ -102,12 +99,12 @@ export const PositionDetail = ({ position }: { position: Position }) => {
       </div>
 
       {/* The close: having read it, the next step is right here */}
-      <section className="flex flex-col items-start gap-4 rounded-xl border border-teal-100 bg-teal-50/60 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <section className="flex flex-col items-start gap-4 rounded-xl border border-navy-100 bg-navy-50/60 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
-          <h2 className="font-display text-h5 font-bold tracking-snug text-ink-900">
+          <h2 className="font-display text-h5 font-bold tracking-snug text-neutral-900">
             Ready to apply?
           </h2>
-          <p className="mt-1 text-body-sm text-steel-600">
+          <p className="mt-1 text-body-sm text-neutral-600">
             It takes a few minutes: your details, your CV, and a few questions.
             {position.applicationDeadline ? ` Applications close on ${position.applicationDeadline}.` : ""}
           </p>

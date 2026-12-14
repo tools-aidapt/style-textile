@@ -66,16 +66,16 @@ const Card = ({
 }) => (
   <section
     id={`section-${id}`}
-    className="scroll-mt-32 rounded-lg border border-mist-200 bg-white shadow-sm"
+    className="scroll-mt-32 rounded-lg border border-neutral-200 bg-white shadow-sm"
   >
-    <header className="surface-sweep-light has-grain rounded-t-[11px] border-b border-frost-200 px-4 py-3 [--grain-strength:0.35] sm:px-5">
+    <header className="surface-sweep-light rounded-t-[11px] border-b border-neutral-100 px-4 py-3 sm:px-5">
       <div className="relative z-raised">
         {letter ? (
-          <p className="text-overline font-semibold uppercase text-steel-600">Section {letter}</p>
+          <p className="text-overline font-semibold uppercase text-red-600">Section {letter}</p>
         ) : null}
-        <h2 className="mt-0.5 text-h6 font-bold tracking-snug text-ink-900">{title}</h2>
+        <h2 className="mt-0.5 text-h6 font-bold tracking-snug text-neutral-900">{title}</h2>
         {intro ? (
-          <p className="measure mt-1 text-[0.8125rem] leading-5 text-steel-700">{intro}</p>
+          <p className="measure mt-1 text-[0.8125rem] leading-5 text-neutral-700">{intro}</p>
         ) : null}
       </div>
     </header>
@@ -94,19 +94,19 @@ const ConfirmPanel = ({ session }: { session: OnboardingSession }) => {
   if (rows.length === 0) return null;
 
   return (
-    <div className="rounded-md border border-frost-200 bg-frost-50/60 p-3.5">
-      <p className="text-overline font-semibold uppercase text-steel-600">
+    <div className="rounded-md border border-neutral-100 bg-navy-50/60 p-3.5">
+      <p className="text-overline font-semibold uppercase text-red-600">
         {copy.confirmHeading}
       </p>
       <dl className="mt-2 space-y-1.5">
         {rows.map((row) => (
           <div key={row.label} className="flex flex-wrap items-baseline gap-x-2">
-            <dt className="text-caption text-steel-600">{row.label}</dt>
-            <dd className="text-body-sm font-medium text-ink-900">{row.value}</dd>
+            <dt className="text-caption text-neutral-600">{row.label}</dt>
+            <dd className="text-body-sm font-medium text-neutral-900">{row.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-caption text-steel-600">{copy.confirmFooter}</p>
+      <p className="mt-2 text-caption text-neutral-600">{copy.confirmFooter}</p>
     </div>
   );
 };
@@ -122,15 +122,15 @@ const ReviewRow = ({
 }) => (
   <div className="flex items-baseline justify-between gap-3 py-2">
     <div className="min-w-0">
-      <p className="text-caption text-steel-600">{label}</p>
-      <p className="whitespace-pre-wrap break-words text-body-sm text-ink-900">
-        {value || <span className="text-steel-400">Not answered</span>}
+      <p className="text-caption text-neutral-600">{label}</p>
+      <p className="whitespace-pre-wrap break-words text-body-sm text-neutral-900">
+        {value || <span className="text-neutral-500">Not answered</span>}
       </p>
     </div>
     <button
       type="button"
       onClick={onEdit}
-      className="press tap-44 inline-flex min-h-9 shrink-0 items-center gap-1 text-caption font-medium text-teal-700 hover:underline print:hidden"
+      className="press tap-44 inline-flex min-h-9 shrink-0 items-center gap-1 text-caption font-medium text-navy-500 hover:underline print:hidden"
     >
       <Pencil className="h-3 w-3" aria-hidden="true" />
       Edit
@@ -385,13 +385,13 @@ export const OnboardingForm = ({
 
       <form onSubmit={onSubmit} noValidate className="form-dense min-w-0 space-y-5">
         {restoredAt ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-frost-200 bg-frost-50 px-4 py-2.5 print:hidden">
-            <p className="text-caption text-steel-700">{copy.restore(relativeTime(restoredAt))}</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-neutral-100 bg-navy-50 px-4 py-2.5 print:hidden">
+            <p className="text-caption text-neutral-700">{copy.restore(relativeTime(restoredAt))}</p>
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="shrink-0 text-steel-600"
+              className="shrink-0 text-neutral-600"
               onClick={() => {
                 if (!window.confirm(copy.discardConfirm)) return;
                 setValues(emptyValues());
@@ -408,9 +408,9 @@ export const OnboardingForm = ({
         {uploads.isRestoring ? (
           <p
             role="status"
-            className="flex items-center gap-2 rounded-md border border-mist-200 bg-mist-50 px-4 py-2.5 text-caption text-steel-700 print:hidden"
+            className="flex items-center gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-caption text-neutral-700 print:hidden"
           >
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-400" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-navy-500" aria-hidden="true" />
             {copy.restoring}
           </p>
         ) : null}
@@ -419,9 +419,9 @@ export const OnboardingForm = ({
         {uploads.offline ? (
           <div
             role="status"
-            className="flex gap-2 rounded-md border border-sand-200 bg-warmmist-50 px-4 py-2.5 text-caption text-ink-900 print:hidden"
+            className="flex gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-caption text-neutral-900 print:hidden"
           >
-            <CloudOff className="mt-0.5 h-4 w-4 shrink-0 text-steel-600" aria-hidden="true" />
+            <CloudOff className="mt-0.5 h-4 w-4 shrink-0 text-neutral-600" aria-hidden="true" />
             <span>{copy.offline}</span>
           </div>
         ) : null}
@@ -562,7 +562,7 @@ export const OnboardingForm = ({
 
         {/* ---- Check and submit ---------------------------------------- */}
         <Card id="review" letter="" title="Check and submit">
-          <div className="divide-y divide-mist-100">
+          <div className="divide-y divide-neutral-100">
             {FIELDS.filter((field) => field.key !== "consent").map((field) => (
               <ReviewRow
                 key={field.key}
@@ -574,8 +574,8 @@ export const OnboardingForm = ({
           </div>
 
           <div>
-            <p className="text-overline font-semibold uppercase text-steel-600">Documents</p>
-            <ul className="mt-1 divide-y divide-mist-100">
+            <p className="text-overline font-semibold uppercase text-red-600">Documents</p>
+            <ul className="mt-1 divide-y divide-neutral-100">
               {[...requirements.map((item) => item.spec.key), "passport-photo" as DocumentKey].map(
                 (key) => {
                   const entry = entryFor(uploads.entries, key);
@@ -592,9 +592,9 @@ export const OnboardingForm = ({
                   return (
                     <li key={key} className="flex items-baseline justify-between gap-3 py-2">
                       <div className="min-w-0">
-                        <p className="text-body-sm text-ink-900">{documentSpec(key).label}</p>
+                        <p className="text-body-sm text-neutral-900">{documentSpec(key).label}</p>
                         {entry.output ? (
-                          <p className="break-all font-mono text-caption text-steel-600">
+                          <p className="break-all text-caption text-neutral-600">
                             {entry.output.filename}
                           </p>
                         ) : null}
@@ -608,7 +608,7 @@ export const OnboardingForm = ({
                                 .getElementById(documentTileId(key))
                                 ?.scrollIntoView({ behavior: "smooth", block: "center" })
                         }
-                        className="press shrink-0 text-caption font-medium text-teal-700 hover:underline print:hidden"
+                        className="press shrink-0 text-caption font-medium text-navy-500 hover:underline print:hidden"
                       >
                         {state}
                       </button>
@@ -628,19 +628,19 @@ export const OnboardingForm = ({
                   className={cn(
                     "rounded-md border px-4 py-3",
                     advisory.needsAck
-                      ? "border-sand-200 bg-warmmist-50"
-                      : "border-mist-200 bg-mist-50",
+                      ? "border-neutral-200 bg-neutral-50"
+                      : "border-neutral-200 bg-neutral-50",
                   )}
                 >
-                  <p className="flex gap-2 text-caption text-ink-900">
+                  <p className="flex gap-2 text-caption text-neutral-900">
                     <AlertTriangle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-ember-500"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-error-text"
                       aria-hidden="true"
                     />
                     <span>{advisory.message}</span>
                   </p>
                   {advisory.needsAck ? (
-                    <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 pl-6 text-[0.8125rem] text-steel-700">
+                    <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2 pl-6 text-[0.8125rem] text-neutral-700">
                       <input
                         type="checkbox"
                         checked={acknowledged.includes(advisory.id)}
@@ -651,7 +651,7 @@ export const OnboardingForm = ({
                               : current.filter((id) => id !== advisory.id),
                           )
                         }
-                        className="h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-mist-300 accent-teal-400"
+                        className="h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-neutral-300 accent-navy-500"
                       />
                       I've checked this and I want to carry on
                     </label>
@@ -664,9 +664,9 @@ export const OnboardingForm = ({
           {/* ---- consent --------------------------------------------- */}
           <div
             id={`${"onboarding-consent"}-field`}
-            className="scroll-mt-32 rounded-md border border-mist-200 bg-mist-50/60 p-3.5"
+            className="scroll-mt-32 rounded-md border border-neutral-200 bg-neutral-50/60 p-3.5"
           >
-            <label className="flex cursor-pointer gap-3 text-body-sm text-ink-900">
+            <label className="flex cursor-pointer gap-3 text-body-sm text-neutral-900">
               {/* Never pre-ticked, and never implied by submitting */}
               <input
                 id="onboarding-consent"
@@ -679,7 +679,7 @@ export const OnboardingForm = ({
                 }}
                 aria-invalid={visible.consent ? true : undefined}
                 aria-describedby={visible.consent ? "onboarding-consent-error" : undefined}
-                className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-mist-300 accent-teal-400"
+                className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 rounded-sm border-neutral-300 accent-navy-500"
               />
               <span>{copy.consent}</span>
             </label>
@@ -688,7 +688,7 @@ export const OnboardingForm = ({
                 href={PRIVACY_NOTICE_URL}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="font-medium text-teal-700 underline underline-offset-4"
+                className="font-medium text-navy-500 underline underline-offset-4"
               >
                 {copy.privacyLink}
               </a>
@@ -696,7 +696,7 @@ export const OnboardingForm = ({
             {visible.consent ? (
               <p
                 id="onboarding-consent-error"
-                className="mt-2 pl-8 text-[0.8125rem] font-medium text-ember-500"
+                className="mt-2 pl-8 text-[0.8125rem] font-medium text-error-text"
               >
                 {visible.consent}
               </p>
@@ -707,12 +707,12 @@ export const OnboardingForm = ({
           {state.status === "rejected" ? (
             <div
               role="alert"
-              className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-4 py-3"
+              className="rounded-md border-l-2 border-error bg-error-surface px-4 py-3"
             >
-              <p className="text-caption font-medium text-ink-900">This wasn't accepted</p>
+              <p className="text-caption font-medium text-neutral-900">This wasn't accepted</p>
               <ul className="mt-1 space-y-1">
                 {state.issues.map((issue) => (
-                  <li key={`${issue.path}-${issue.code}`} className="text-caption text-steel-700">
+                  <li key={`${issue.path}-${issue.code}`} className="text-caption text-neutral-700">
                     {issue.message}
                   </li>
                 ))}
@@ -723,7 +723,7 @@ export const OnboardingForm = ({
           {state.status === "failed" ? (
             <div
               role="alert"
-              className="rounded-md border-l-2 border-ember-300 bg-ember-50 px-4 py-3 text-caption text-ink-900"
+              className="rounded-md border-l-2 border-error bg-error-surface px-4 py-3 text-caption text-neutral-900"
             >
               <p className="font-medium">{copy.failureHeading}</p>
               <p className="mt-1">{state.message}</p>
@@ -745,7 +745,7 @@ export const OnboardingForm = ({
             <div className="min-w-0 text-caption">
               {attempted && blocking.length > 0 ? (
                 <div className="space-y-1">
-                  <p className="font-medium text-ember-500">{blocking[0].message}</p>
+                  <p className="font-medium text-error-text">{blocking[0].message}</p>
                   {blocking[0].documents?.length ? (
                     <ul className="flex flex-wrap gap-x-3 gap-y-1">
                       {blocking[0].documents.map((key) => (
@@ -757,7 +757,7 @@ export const OnboardingForm = ({
                                 .getElementById(documentTileId(key))
                                 ?.scrollIntoView({ behavior: "smooth", block: "center" })
                             }
-                            className="press tap-44 inline-flex min-h-8 items-center font-medium text-teal-700 hover:underline"
+                            className="press tap-44 inline-flex min-h-8 items-center font-medium text-navy-500 hover:underline"
                           >
                             {documentSpec(key).label}
                           </button>
@@ -767,23 +767,23 @@ export const OnboardingForm = ({
                   ) : null}
                 </div>
               ) : attempted && Object.keys(errors).length > 0 ? (
-                <p className="font-medium text-ember-500">
+                <p className="font-medium text-error-text">
                   {Object.keys(errors).length} answer
                   {Object.keys(errors).length === 1 ? "" : "s"} need attention
                 </p>
               ) : attempted && standing.length > 0 ? (
-                <p className="text-steel-700">
+                <p className="text-neutral-700">
                   Confirm the {standing.length === 1 ? "warning" : "warnings"} above, then submit.
                 </p>
               ) : (
-                <p className="text-steel-600">
+                <p className="text-neutral-600">
                   HR checks your documents after you submit. They'll email you if anything needs
                   redoing.
                 </p>
               )}
             </div>
 
-            {/* The one Ember CTA on the page */}
+            {/* The one red CTA on the page */}
             <Button
               type="submit"
               variant="cta"
@@ -814,7 +814,7 @@ export const OnboardingForm = ({
           {state.status === "submitting" ? (
             <div className="space-y-2">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-caption font-medium text-ink-900">
+                <p className="text-caption font-medium text-neutral-900">
                   {state.progress >= 0.99
                     ? copy.sendingSettling
                     : copy.sendingProgress(
@@ -822,10 +822,10 @@ export const OnboardingForm = ({
                         formatSize(totalBytes(uploads.entries)),
                       )}
                 </p>
-                <p className="text-caption text-steel-600">{copy.sendingWarning}</p>
+                <p className="text-caption text-neutral-600">{copy.sendingWarning}</p>
               </div>
               <div
-                className="h-1.5 w-full overflow-hidden rounded-full bg-mist-100"
+                className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-100"
                 role="progressbar"
                 aria-label="Sending your documents"
                 aria-valuemin={0}
@@ -833,7 +833,7 @@ export const OnboardingForm = ({
                 aria-valuenow={Math.round(state.progress * 100)}
               >
                 <div
-                  className="h-full rounded-full bg-teal-400 transition-[width] duration-base ease-out"
+                  className="h-full rounded-full bg-navy-500 transition-[width] duration-base ease-out"
                   style={{ width: `${Math.max(2, Math.round(state.progress * 100))}%` }}
                 />
               </div>
