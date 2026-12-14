@@ -2,8 +2,7 @@ import * as React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import kenafricLogoReverse from "@/brand/kenafric-logo-reverse.png";
-import kenafricMarkReverse from "@/brand/kenafric-k-reverse.png";
+import kenafricLogo from "@/brand/kenafric-logo-header.png";
 import reinventedByAidapt from "@/brand/reinvented-by-aidapt.png";
 
 /** Where the footer credit goes. */
@@ -87,14 +86,7 @@ export const PageShell = ({
                 aria-label="Kenafric, all open roles"
                 className="press shrink-0 rounded-sm"
               >
-                {/* The K mark on a phone, the full reverse logo from `sm` up.
-                    Both are the supplied white-on-navy artwork, never recoloured. */}
-                <img src={kenafricMarkReverse} alt="" className="h-8 w-auto sm:hidden" />
-                <img
-                  src={kenafricLogoReverse}
-                  alt="Kenafric Beverages & Bottling"
-                  className="hidden h-9 w-auto sm:block"
-                />
+                <img src={kenafricLogo} alt="Kenafric" className="h-8 w-auto sm:h-10" />
               </Link>
 
               {crumbs.map((crumb, index) => (
