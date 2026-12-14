@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { config } from "./config";
 import type { Position } from "@/components/careers/position";
 
-const BASE_TITLE = "Careers at Aidapt";
+const BASE_TITLE = "Careers at KENAFRIC";
 
 const upsertMeta = (selector: string, attrs: Record<string, string>) => {
   let el = document.head.querySelector<HTMLMetaElement>(selector);

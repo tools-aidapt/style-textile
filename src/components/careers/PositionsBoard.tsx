@@ -149,7 +149,7 @@ export const PositionsBoard = ({
           role, the thing the page is for, below the fold. */}
       <section className="surface-flow-light has-grain mt-6 overflow-hidden rounded-xl border border-frost-200 [--grain-strength:0.5] lg:mt-8">
         <div className="relative z-raised px-6 py-7 sm:px-10 sm:py-9">
-          <Eyebrow className="text-teal-700">Careers at Aidapt</Eyebrow>
+          <Eyebrow className="text-teal-700">Careers at KENAFRIC</Eyebrow>
           <h1 className="mt-2.5 text-h3 font-extrabold tracking-tight text-ink-900">Open roles</h1>
           <p className="mt-3 text-body text-steel-700">
             We are the operator&apos;s AI firm. Every role here works on the AI our clients actually

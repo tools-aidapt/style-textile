@@ -60,7 +60,7 @@ describe("deep-linking to a role", () => {
     renderAt("/roles/abc123");
 
     await screen.findByRole("heading", { name: "AI Operations Lead", level: 1 });
-    expect(document.title).toBe("AI Operations Lead — Careers at Aidapt");
+    expect(document.title).toBe("AI Operations Lead — Careers at KENAFRIC");
   });
 
   it("publishes JobPosting structured data for the role", async () => {
